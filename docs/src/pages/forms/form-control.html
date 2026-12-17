@@ -1,0 +1,226 @@
+<!--
+title: Form control
+description: Text inputs, textareas, file and color inputs with a 3:1 border, square corners and a solid focus ring.
+section: Forms
+order: 2
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works in Bitlariat</h2>
+<p>
+  <code>.form-control</code> is Bootstrap's class. Bitlariat changes the colours, corners and focus style.
+</p>
+<ul>
+  <li>The field sits on <code>--bs-body-bg</code>. Its 1px border uses <code>--bs-secondary-color</code> (<code>#525252</code> in light mode), which clears 3:1 against the page (WCAG 1.4.11).</li>
+  <li>Corners are square at every size.</li>
+  <li>Text uses <code>--bs-body-color</code>. Placeholder text is <code>#525252</code>.</li>
+  <li>On focus the border turns black (white in dark mode) and two rings appear: a gap in the page colour, then a solid ring in <code>--bs-focus-ring-color</code>.</li>
+  <li>Disabled fields take <code>--bs-secondary-bg</code> as their background.</li>
+  <li>The file selector button uses <code>--bs-tertiary-bg</code> and darkens to <code>--bs-secondary-bg</code> on hover.</li>
+</ul>
+<p>Nothing here needs a script. <a href="validation.html">Validation</a> covers the valid and invalid states.</p>
+
+<h2 id="example">Example</h2>
+<x-example>
+  <div class="mb-3">
+    <label for="form-control-email" class="form-label">Email address</label>
+    <input type="email" class="form-control" id="form-control-email" placeholder="name@example.com" />
+  </div>
+  <div class="mb-3">
+    <label for="form-control-textarea" class="form-label">Example textarea</label>
+    <textarea class="form-control" id="form-control-textarea" rows="3"></textarea>
+  </div>
+</x-example>
+
+<h2 id="sizing">Sizing</h2>
+<p>
+  Set heights with <code>.form-control-lg</code> and <code>.form-control-sm</code>. Large uses
+  <code>1.25rem</code> text with <code>.5rem 1rem</code> padding. Small uses <code>.875rem</code> text with
+  <code>.25rem .5rem</code> padding. Corners stay square at every size.
+</p>
+<x-example>
+  <input class="form-control form-control-lg mb-3" type="text" id="form-control-lg" placeholder=".form-control-lg" aria-label=".form-control-lg example" />
+  <input class="form-control mb-3" type="text" id="form-control-default" placeholder="Default input" aria-label="default input example" />
+  <input class="form-control form-control-sm" type="text" id="form-control-sm" placeholder=".form-control-sm" aria-label=".form-control-sm example" />
+</x-example>
+
+<h2 id="form-text">Form text</h2>
+<p>
+  Create block or inline form text with <code>.form-text</code>. Link it to the control with
+  <code>aria-describedby</code> so screen readers announce it when the control gets focus.
+</p>
+<x-example>
+  <label for="form-control-pw" class="form-label">Password</label>
+  <input type="password" id="form-control-pw" class="form-control" aria-describedby="form-control-pw-help" />
+  <div id="form-control-pw-help" class="form-text">
+    Your password must be 8-20 characters long, contain letters and numbers, and must not contain spaces,
+    special characters, or emoji.
+  </div>
+</x-example>
+<p>Inline text can use any inline HTML element with the <code>.form-text</code> class.</p>
+<x-example>
+  <div class="row g-3 align-items-center">
+    <div class="col-auto">
+      <label for="form-control-pw-inline" class="col-form-label">Password</label>
+    </div>
+    <div class="col-auto">
+      <input type="password" id="form-control-pw-inline" class="form-control" aria-describedby="form-control-pw-inline-help" />
+    </div>
+    <div class="col-auto">
+      <span id="form-control-pw-inline-help" class="form-text">Must be 8-20 characters long.</span>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="disabled">Disabled</h2>
+<p>
+  Add the <code>disabled</code> attribute to an input. The field turns gray, ignores pointer events and cannot
+  take focus.
+</p>
+<x-example>
+  <input class="form-control mb-3" type="text" id="form-control-disabled" placeholder="Disabled input" aria-label="Disabled input example" disabled />
+  <input class="form-control" type="text" id="form-control-disabled-ro" value="Disabled readonly input" aria-label="Disabled input example" disabled readonly />
+</x-example>
+
+<h2 id="readonly">Readonly</h2>
+<p>
+  Add the <code>readonly</code> attribute to stop the user changing the value. Readonly inputs can still take
+  focus and the user can select their text. Disabled inputs cannot. Bitlariat keeps readonly fields on the
+  normal background so the two states look different.
+</p>
+<x-example>
+  <input class="form-control" type="text" id="form-control-readonly" value="Readonly input here..." aria-label="readonly input example" readonly />
+</x-example>
+
+<h2 id="readonly-plain-text">Readonly plain text</h2>
+<p>
+  To show an <code>&lt;input readonly&gt;</code> as plain text, replace <code>.form-control</code> with
+  <code>.form-control-plaintext</code>. The class removes the background and border but keeps the padding and
+  line height, so the text lines up with nearby fields.
+</p>
+<x-example>
+  <div class="mb-3 row">
+    <label for="form-control-static-email" class="col-sm-2 col-form-label">Email</label>
+    <div class="col-sm-10">
+      <input type="text" readonly class="form-control-plaintext" id="form-control-static-email" value="email@example.com" />
+    </div>
+  </div>
+  <div class="mb-3 row">
+    <label for="form-control-input-pw" class="col-sm-2 col-form-label">Password</label>
+    <div class="col-sm-10">
+      <input type="password" class="form-control" id="form-control-input-pw" />
+    </div>
+  </div>
+</x-example>
+<x-example>
+  <form class="row g-3">
+    <div class="col-auto">
+      <label for="form-control-static-email-2" class="visually-hidden">Email</label>
+      <input type="text" readonly class="form-control-plaintext" id="form-control-static-email-2" value="email@example.com" />
+    </div>
+    <div class="col-auto">
+      <label for="form-control-input-pw-2" class="visually-hidden">Password</label>
+      <input type="password" class="form-control" id="form-control-input-pw-2" placeholder="Password" />
+    </div>
+    <div class="col-auto">
+      <button type="submit" class="btn btn-primary mb-3">Confirm identity</button>
+    </div>
+  </form>
+</x-example>
+
+<h2 id="file-input">File input</h2>
+<p>
+  A file input is <code>.form-control</code> with <code>type="file"</code>. Bootstrap restyles the browser's
+  button through <code>::file-selector-button</code>. The button shares the field's border and uses
+  <code>--bs-tertiary-bg</code>.
+</p>
+<x-example>
+  <div class="mb-3">
+    <label for="form-control-file" class="form-label">Default file input example</label>
+    <input class="form-control" type="file" id="form-control-file" />
+  </div>
+  <div class="mb-3">
+    <label for="form-control-file-multiple" class="form-label">Multiple files input example</label>
+    <input class="form-control" type="file" id="form-control-file-multiple" multiple />
+  </div>
+  <div class="mb-3">
+    <label for="form-control-file-disabled" class="form-label">Disabled file input example</label>
+    <input class="form-control" type="file" id="form-control-file-disabled" disabled />
+  </div>
+  <div class="mb-3">
+    <label for="form-control-file-sm" class="form-label">Small file input example</label>
+    <input class="form-control form-control-sm" id="form-control-file-sm" type="file" />
+  </div>
+  <div>
+    <label for="form-control-file-lg" class="form-label">Large file input example</label>
+    <input class="form-control form-control-lg" id="form-control-file-lg" type="file" />
+  </div>
+</x-example>
+
+<h2 id="color">Color</h2>
+<p>
+  Set <code>type="color"</code> and add <code>.form-control-color</code>. The class sets a 3rem width and
+  square corners on the swatch. Use the sizing classes to match other controls.
+</p>
+<x-example>
+  <label for="form-control-color" class="form-label">Color picker</label>
+  <input type="color" class="form-control form-control-color" id="form-control-color" value="#0050d8" title="Choose your color" />
+</x-example>
+
+<h2 id="datalists">Datalists</h2>
+<p>
+  A datalist is a group of <code>&lt;option&gt;</code>s that the user can pick from, and autocomplete from,
+  inside an <code>&lt;input&gt;</code>. The browser draws the suggestion list. Bitlariat does not style it,
+  and it needs no script.
+</p>
+<x-example>
+  <label for="form-control-datalist" class="form-label">Datalist example</label>
+  <input class="form-control" list="form-control-datalist-options" id="form-control-datalist" placeholder="Type to search..." />
+  <datalist id="form-control-datalist-options">
+    <option value="San Francisco"></option>
+    <option value="New York"></option>
+    <option value="Seattle"></option>
+    <option value="Los Angeles"></option>
+    <option value="Chicago"></option>
+  </datalist>
+</x-example>
+
+<h2 id="css">CSS</h2>
+<p>
+  Bootstrap 5.3 compiles <code>.form-control</code> from Sass. There are no
+  <code>--bs-form-control-*</code> custom properties. The control reads these global variables, so changing
+  them in a <code>[data-bs-theme]</code> region changes the field:
+</p>
+<table class="table table-sm">
+  <thead><tr><th scope="col">Variable</th><th scope="col">Used for</th></tr></thead>
+  <tbody>
+    <tr><td><code>--bs-body-bg</code></td><td>Field background</td></tr>
+    <tr><td><code>--bs-body-color</code></td><td>Text, and the file selector button text</td></tr>
+    <tr><td><code>--bs-secondary-color</code></td><td>Border</td></tr>
+    <tr><td><code>--bs-secondary-bg</code></td><td>Disabled background, file selector hover</td></tr>
+    <tr><td><code>--bs-tertiary-bg</code></td><td>File selector button background</td></tr>
+    <tr><td><code>--bs-border-width</code></td><td>Border width</td></tr>
+    <tr><td><code>--bs-border-radius</code></td><td>Corner radius (0)</td></tr>
+    <tr><td><code>--bs-focus-ring-color</code></td><td>Outer focus ring</td></tr>
+  </tbody>
+</table>
+
+<h2 id="sass-variables">Sass variables</h2>
+<p>Set in <code>scss/_variables.scss</code>:</p>
+<x-code lang="scss">
+$input-bg: var(--#{$prefix}body-bg);
+$input-border-color: var(--#{$prefix}secondary-color); // 3:1 boundary (WCAG 1.4.11)
+$input-placeholder-color: $bl-gray-600;
+$input-box-shadow: none;
+$input-focus-border-color: $bl-black;
+$input-btn-focus-box-shadow: $focus-ring-box-shadow;
+$input-transition: border-color $bl-duration-fast linear;
+$border-radius: $bl-radius;                            // 0
+$focus-ring-box-shadow:
+  0 0 0 0.125rem var(--#{$prefix}body-bg),
+  0 0 0 0.3125rem var(--#{$prefix}focus-ring-color);
+</x-code>
+<p>
+  The other <code>$input-*</code> variables, such as <code>$input-padding-y</code>,
+  <code>$input-font-size</code> and <code>$input-disabled-bg</code>, keep Bootstrap's defaults.
+</p>

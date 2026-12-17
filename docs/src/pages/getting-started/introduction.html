@@ -1,0 +1,124 @@
+<!--
+title: Introduction
+description: What Bitlariat is, what it changes from stock Bootstrap, and how to install it.
+section: Getting started
+order: 1
+-->
+<x-toc></x-toc>
+
+<h2 id="what-it-is">What it is</h2>
+<p>
+  Bitlariat is a Sass build of <strong>Bootstrap 5.3.9</strong> meant as a starting point for other designs. It
+  keeps Bootstrap's class names, markup and <code>--bs-*</code> custom properties, and changes three things:
+</p>
+<ol>
+  <li>
+    <strong>Neutral defaults.</strong> Black and white, plain hues for status colours, square corners, system
+    fonts, no component shadows and short transitions. See <a href="../customize/color.html">Color</a>.
+  </li>
+  <li>
+    <strong>No JavaScript.</strong> Collapse, dropdown, modal, offcanvas, tabs, toast, tooltip, popover,
+    carousel, scrollspy, alert dismiss and form validation run on native HTML and CSS. See
+    <a href="no-javascript.html">No JavaScript</a>.
+  </li>
+  <li>
+    <strong>A small extension layer.</strong> Generic icons (<code>.icon .icon-NAME</code>), an accessibility layer,
+    a token layer (<code>--color-*</code>, <code>--space-*</code> and others) and three utilities
+    (<code>.transition-*</code>, <code>.snap-*</code>, <code>.cv-*</code>).
+  </li>
+</ol>
+<p>
+  Downstream themes bring their own variables, components, icons, logos and JavaScript. Some add a framework,
+  WebGL or canvas. Every Bitlariat variable is <code>!default</code>, so a theme sets its values before the
+  import and they win. See <a href="../customize/theming.html">Theming</a>.
+</p>
+
+<h2 id="install">Install</h2>
+<x-code lang="bash">
+npm install @bitlariat/bootstrap bootstrap@5.3.9
+</x-code>
+<p>Link the compiled CSS. The package has no fonts, images or scripts to copy.</p>
+<x-code lang="html">
+<link rel="stylesheet" href="node_modules/@bitlariat/bootstrap/dist/bitlariat.min.css" />
+</x-code>
+<p>
+  Add <code>&lt;meta name="color-scheme" content="light dark"&gt;</code> so form controls and scrollbars follow
+  the color mode.
+</p>
+
+<h2 id="sass">Use the Sass source</h2>
+<p>
+  To change the defaults, compile <code>scss/bitlariat.scss</code> from your own entry file. Set variables before
+  the import. Sass needs <code>node_modules</code> on its load path, because the entry imports
+  <code>bootstrap/scss/...</code>.
+</p>
+<x-code lang="scss">
+// theme.scss
+$primary: #0050d8;
+$bl-radius: 0.25rem;
+
+@import "@bitlariat/bootstrap/scss/bitlariat";
+</x-code>
+<x-code lang="bash">
+npx sass --load-path=node_modules theme.scss dist/theme.css
+</x-code>
+<p>See <a href="../customize/sass.html">Sass</a> for the import order and the deprecation flags.</p>
+
+<h2 id="whats-different">What is different from stock Bootstrap</h2>
+<table class="table">
+  <thead>
+    <tr><th scope="col">Area</th><th scope="col">Stock Bootstrap</th><th scope="col">Bitlariat</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Primary</td><td>Blue <code>#0d6efd</code></td><td><code>#000</code> in light mode, <code>#fff</code> in dark</td></tr>
+    <tr><td>Dark mode body</td><td><code>#212529</code></td><td><code>#000</code> with <code>#fff</code> text</td></tr>
+    <tr><td>Border radius</td><td>0.375 rem default</td><td>0 for every size; <code>.rounded-pill</code> stays 50 rem</td></tr>
+    <tr><td>Component shadows</td><td>Off, focus glow on</td><td>Off; focus is a solid two-ring outline</td></tr>
+    <tr><td>Transitions</td><td>0.15 s to 0.35 s (collapse)</td><td>100 ms, 150 ms and 250 ms</td></tr>
+    <tr><td>Color modes</td><td><code>data-bs-theme</code> only</td><td><code>data-bs-theme</code>, <code>prefers-color-scheme</code>, and a no-JS radio toggle</td></tr>
+    <tr><td>Form validation</td><td><code>.was-validated</code> added by JS</td><td><code>:user-invalid</code> and <code>:user-valid</code>; the classes still work</td></tr>
+    <tr><td>Interactive components</td><td>JavaScript plugins</td><td><code>&lt;details&gt;</code>, <code>&lt;dialog&gt;</code>, Popover API, scroll-snap, scroll-driven animations</td></tr>
+    <tr><td>CSS grid</td><td>Off</td><td>On (<code>.grid</code>, <code>.g-col-*</code>)</td></tr>
+    <tr><td>Negative margins</td><td>Off</td><td>On (<code>.mt-n2</code> and so on)</td></tr>
+    <tr><td>Icons</td><td>None (Bootstrap Icons is separate)</td><td>38 mask-image icons, <code>.icon .icon-NAME</code>. <a href="../content/icons.html">Icons</a></td></tr>
+  </tbody>
+</table>
+<p>Spacers (0 to 5), breakpoints and the z-index scale are Bootstrap's defaults.</p>
+
+<h2 id="performance">Performance</h2>
+<ul>
+  <li>One CSS file. <code>bitlariat.min.css</code> is about 42 kB gzipped. Stock <code>bootstrap.min.css</code> is about 31 kB.</li>
+  <li>No JavaScript, no web fonts, no remote requests. Icons are inline SVG data URLs.</li>
+  <li>No <code>backdrop-filter</code>. Modals dim the page with a flat <code>::backdrop</code>.</li>
+  <li>The heavy interactive parts are native elements, so the browser does the work.</li>
+</ul>
+
+<h2 id="browser-support">Browser support</h2>
+<p>
+  Bitlariat targets current evergreen browsers: the last two versions of Chrome, Edge, Firefox and Safari. The
+  baseline needs <code>:has()</code> and the Popover API.
+</p>
+<p>
+  Some parts use newer CSS and fall back when it is missing: anchor positioning, <code>::details-content</code>,
+  CSS scroll markers and buttons, and scroll-driven animations. Without them a popover centers in the viewport,
+  a collapse opens without animation, a carousel shows hand-written indicators, and scrollspy is a plain list of
+  links. Each component page lists what it uses.
+</p>
+
+<h2 id="package-layout">Package layout</h2>
+<x-code lang="bash">
+@bitlariat/bootstrap/
+  dist/bitlariat.css            compiled, expanded
+  dist/bitlariat.min.css        compiled, minified
+  scss/bitlariat.scss           entry, sets the import order
+  scss/_palette.scss            $bl-* grays, hues, fonts, motion, shadows, radius
+  scss/_variables.scss          Bootstrap overrides (light)
+  scss/_variables-dark.scss     Bootstrap overrides (dark)
+  scss/_maps.scss               $bl-theme-colors extension point
+  scss/_mixins.scss             color-mode and validation mixins
+  scss/_utilities.scss          .transition-*, .snap-*, .cv-*
+  scss/_tokens.scss             --color-*, --space-*, --radius-* and other tokens
+  scss/_icons.scss              .icon and .icon-NAME
+  scss/_a11y.scss               forced colors, reduced motion, link underlines
+  scss/components/*.scss        the no-JS component layer
+</x-code>

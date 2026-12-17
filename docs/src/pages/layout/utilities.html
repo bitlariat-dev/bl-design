@@ -1,0 +1,103 @@
+<!--
+title: Utilities for layout
+description: Responsive utility classes for display, flexbox, spacing and visibility.
+section: Layout
+order: 8
+-->
+<x-toc></x-toc>
+
+<p>
+  Bitlariat includes Bootstrap's utility classes for showing, hiding, aligning and spacing content. This page
+  lists the ones used most for layout. Each section links to the full reference.
+</p>
+
+<h2 id="changing-display">Changing display</h2>
+<p>
+  Use the <a href="../utilities/display.html">display utilities</a> for responsively toggling common values
+  of the <code>display</code> property. Mix it with the grid system, content or components to show or hide
+  them across specific viewports.
+</p>
+<x-example>
+  <div class="d-inline border bg-body-tertiary p-2">d-inline</div>
+  <div class="d-inline border bg-body-tertiary p-2">d-inline</div>
+  <div class="d-block border bg-body-tertiary p-2 mt-2">d-block</div>
+  <div class="d-none d-md-block border bg-body-tertiary p-2 mt-2">d-none d-md-block, hidden below md</div>
+</x-example>
+<p>The pattern is <code>.d-{value}</code> for all breakpoints and <code>.d-{breakpoint}-{value}</code> from a breakpoint upward.</p>
+
+<h2 id="flexbox-options">Flexbox options</h2>
+<p>
+  Bootstrap is built with flexbox, but not every element's <code>display</code> is
+  <code>display: flex</code>. That would add many overrides and change default browser behavior. Most <a href="../components/card.html">components</a> are built with flexbox enabled.
+</p>
+<p>
+  Should you need to add <code>display: flex</code> to an element, do so with <code>.d-flex</code> or one of
+  the responsive variants (for example <code>.d-sm-flex</code>, <code>.d-md-flex</code>). You need this class or
+  <code>display</code> value to allow the use of the extra
+  <a href="../utilities/flex.html">flexbox utilities</a> for sizing, alignment, spacing and more.
+</p>
+<x-example>
+  <div class="d-flex justify-content-between align-items-center gap-3 border bg-body-tertiary p-3">
+    <span>Flex item 1</span>
+    <span>Flex item 2</span>
+    <span>Flex item 3</span>
+  </div>
+</x-example>
+<p>The <a href="../helpers/stacks.html">stack helpers</a> (<code>.vstack</code>, <code>.hstack</code>) wrap the most common flex recipes in one class.</p>
+
+<h2 id="margin-and-padding">Margin and padding</h2>
+<p>
+  Use the <a href="../utilities/spacing.html">margin and padding utilities</a> to control how elements and
+  components are spaced and sized. Bitlariat uses Bootstrap's default scale of six steps, 0 through 5.
+  <code>.m-3</code> is 1rem and <code>.m-5</code> is 3rem.
+</p>
+<table class="table table-sm">
+  <thead><tr><th scope="col">Step</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">rem</th><td>0</td><td>.25</td><td>.5</td><td>1</td><td>1.5</td><td>3</td></tr>
+    <tr><th scope="row">px</th><td>0</td><td>4</td><td>8</td><td>16</td><td>24</td><td>48</td></tr>
+  </tbody>
+</table>
+<p>
+  Spacing utilities are responsive (<code>.mt-md-4</code>) and include <code>auto</code> margins
+  (<code>.mx-auto</code>). Bitlariat enables <strong>negative margins</strong>. <code>.mt-n1</code> through
+  <code>.mt-n5</code> pull an element back by the same scale.
+</p>
+<x-example>
+  <div class="border bg-body-tertiary p-3">
+    <div class="border bg-body-secondary p-2 mt-n3 mx-n3">.mt-n3 .mx-n3 cancels the parent's padding</div>
+    <p class="mt-3 mb-0">Content below, pushed down with <code>.mt-3</code>.</p>
+  </div>
+</x-example>
+<p>
+  Gaps between flex and grid children use the same scale through <code>.gap-{0-5}</code>,
+  <code>.row-gap-*</code> and <code>.column-gap-*</code>.
+</p>
+
+<h2 id="toggle-visibility">Toggle visibility</h2>
+<p>
+  When toggling <code>display</code> is not needed, you can toggle the <code>visibility</code> of an element
+  with the <a href="../utilities/visibility.html">visibility utilities</a>. Invisible elements still take up
+  space, but are hidden from view and from assistive technology.
+</p>
+<x-example>
+  <div class="d-flex gap-2">
+    <div class="border bg-body-tertiary p-3">Visible</div>
+    <div class="invisible border bg-body-tertiary p-3">Invisible, but still here</div>
+    <div class="border bg-body-tertiary p-3">Visible</div>
+  </div>
+</x-example>
+<p>
+  For content that should be read by screen readers but not seen, use the
+  <a href="../helpers/visually-hidden.html">visually hidden</a> helper instead.
+</p>
+
+<h2 id="related">Related pages</h2>
+<ul>
+  <li><a href="../utilities/position.html">Position</a>: <code>.position-*</code>, <code>.top-0</code>, <code>.translate-middle</code>. See also the <a href="../helpers/position.html">sticky and fixed helpers</a>.</li>
+  <li><a href="../utilities/sizing.html">Sizing</a>: <code>.w-25</code> to <code>.w-100</code>, <code>.vh-100</code>, <code>.mw-100</code>.</li>
+  <li><a href="../utilities/overflow.html">Overflow</a>: stop wide content from spilling out of a container.</li>
+  <li><a href="../utilities/float.html">Float</a> and the <a href="../helpers/clearfix.html">clearfix</a>.</li>
+  <li><a href="z-index.html">Z-index</a>: the stacking scale and <code>.z-*</code>.</li>
+  <li><a href="../utilities/api.html">Utility API</a>: add your own utilities or change the spacing map.</li>
+</ul>

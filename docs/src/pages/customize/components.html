@@ -1,0 +1,189 @@
+<!--
+title: Components
+description: Extend Bitlariat. Add a theme colour, add utilities through the API, and build a component with no JavaScript.
+section: Customize
+order: 7
+-->
+<x-toc></x-toc>
+
+<h2 id="three-ways-to-extend">Three ways to extend</h2>
+<ol>
+  <li><strong>Add a theme colour.</strong> Pass it in <code>$bl-theme-colors</code> and every <code>.btn-*</code>, <code>.bg-*</code> and <code>.alert-*</code> class appears.</li>
+  <li><strong>Add a utility.</strong> Merge into <code>$utilities</code> and the API generates the classes, responsive variants included.</li>
+  <li><strong>Add a component.</strong> Start from a native element, add enhancements inside <code>@supports</code>, and skip the script.</li>
+</ol>
+<p>All three happen in Sass, before or between the imports. See <a href="sass.html#import-parts">Import parts</a> for where each hook sits. For a full downstream theme, see <a href="theming.html">Theming</a>.</p>
+
+<h2 id="adding-a-theme-color">Adding a theme colour</h2>
+<p>
+  Set <code>$bl-theme-colors</code> before importing Bitlariat. <code>scss/_maps.scss</code> runs after Bootstrap's
+  variables and before Bootstrap's maps. It merges each entry into <code>$theme-colors</code>, the six
+  emphasis and subtle maps, the three utility maps Bootstrap hard-codes, and <code>$table-variants</code>.
+</p>
+<x-code lang="scss">
+$bl-theme-colors: (
+  "brand": #e10600,
+  "accent": #0b7285,
+);
+
+@import "@bitlariat/bootstrap/scss/bitlariat";
+</x-code>
+<p>Each key produces:</p>
+<ul>
+  <li><code>.btn-brand</code>, <code>.btn-outline-brand</code></li>
+  <li><code>.bg-brand</code>, <code>.text-brand</code>, <code>.text-bg-brand</code>, <code>.border-brand</code>, <code>.link-brand</code></li>
+  <li><code>.text-brand-emphasis</code>, <code>.bg-brand-subtle</code>, <code>.border-brand-subtle</code></li>
+  <li><code>.alert-brand</code>, <code>.list-group-item-brand</code>, <code>.table-brand</code>, <code>.focus-ring-brand</code></li>
+  <li><code>--bs-brand</code>, <code>--bs-brand-rgb</code>, <code>--bs-brand-text-emphasis</code>, <code>--bs-brand-bg-subtle</code>, <code>--bs-brand-border-subtle</code>, with dark-mode values</li>
+</ul>
+<p>
+  The shades use Bootstrap's formula: text emphasis is the colour shaded 60% (tinted 40% in dark), the subtle
+  background is tinted 80% (shaded 80% in dark), the subtle border tinted 60% (shaded 40% in dark).
+  <code>color-contrast()</code> picks black or white for button text. Check that the colour itself reaches 4.5:1
+  if you use <code>.text-brand</code> on the page background.
+</p>
+<p>To set your own emphasis or subtle shades, <a href="sass.html#import-parts">import parts</a> and merge into the maps between <code>@bitlariat/bootstrap/scss/maps</code> and <code>bootstrap/scss/maps</code>. <code>_maps.scss</code> rebuilds these maps, so values set before it are lost.</p>
+<x-code lang="scss">
+$theme-colors-text: map-merge($theme-colors-text, ("brand": #7a0300));
+$theme-colors-text-dark: map-merge($theme-colors-text-dark, ("brand": #ff8a80));
+</x-code>
+
+<h2 id="adding-utilities">Adding utilities</h2>
+<p>
+  <code>scss/_utilities.scss</code> loads after Bootstrap's <code>_utilities.scss</code> and before the API, so a
+  <code>map-merge</code> there extends an existing utility or adds a new one. Bitlariat adds three:
+</p>
+<x-code lang="scss">
+$utilities: map-merge($utilities, (
+  "transition": (
+    property: transition,
+    class: transition,
+    values: (
+      base: var(--#{$prefix}transition-base),
+      fade: var(--#{$prefix}transition-fade),
+      none: none,
+    ),
+  ),
+  "scroll-snap": (
+    property: scroll-snap-type,
+    class: snap,
+    values: (x: x mandatory, y: y mandatory, both: both mandatory, none: none),
+  ),
+  "content-visibility": (
+    property: content-visibility,
+    class: cv,
+    values: (auto: auto, visible: visible),
+  ),
+));
+</x-code>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Class</th><th scope="col">Declaration</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>.transition-base</code>, <code>.transition-fade</code>, <code>.transition-none</code></td><td><code>transition: var(--bs-transition-base)</code>, <code>var(--bs-transition-fade)</code>, <code>none</code></td></tr>
+    <tr><td><code>.snap-x</code>, <code>.snap-y</code>, <code>.snap-both</code>, <code>.snap-none</code></td><td><code>scroll-snap-type: x mandatory</code>, <code>y mandatory</code>, <code>both mandatory</code>, <code>none</code></td></tr>
+    <tr><td><code>.cv-auto</code>, <code>.cv-visible</code></td><td><code>content-visibility: auto</code>, <code>visible</code></td></tr>
+  </tbody>
+</table>
+<p><code>.cv-auto</code> lets the browser skip layout and paint for off-screen sections. Pair it with <code>contain-intrinsic-size</code> so the scrollbar does not jump.</p>
+<x-example>
+  <div class="d-flex gap-2 mb-3">
+    <button type="button" class="btn btn-outline-primary transition-base">.transition-base</button>
+    <button type="button" class="btn btn-outline-primary transition-none">.transition-none</button>
+  </div>
+  <div class="d-flex overflow-auto snap-x gap-3">
+    <div class="flex-shrink-0 w-75 p-4 text-bg-dark" style="scroll-snap-align: start">.snap-x item 1</div>
+    <div class="flex-shrink-0 w-75 p-4 text-bg-secondary" style="scroll-snap-align: start">Item 2</div>
+    <div class="flex-shrink-0 w-75 p-4 text-bg-light border" style="scroll-snap-align: start">Item 3</div>
+  </div>
+</x-example>
+<p>None of these are responsive. Add <code>responsive: true</code> to an entry to get <code>.snap-md-x</code> and the rest. The API reference is on <a href="../utilities/api.html">Utilities API</a>.</p>
+<x-code lang="scss">
+// Your own: a text-shadow utility
+$utilities: map-merge($utilities, (
+  "text-shadow": (
+    property: text-shadow,
+    class: text-shadow,
+    values: (
+      sm: 0 1px 2px rgba(0, 0, 0, 0.25),
+      none: none,
+    ),
+  ),
+));
+</x-code>
+
+<h2 id="building-a-component">Building a no-JS component</h2>
+<p>Every file in <code>scss/components/</code> follows the same steps.</p>
+<ol>
+  <li><strong>Pick the native element</strong> that already has the behaviour: <code>&lt;details&gt;</code> for toggling, the <code>popover</code> attribute for overlays, <code>&lt;dialog&gt;</code> for dismissal, radios for exclusive state, scroll-snap for sliding.</li>
+  <li><strong>Style the baseline</strong> with widely supported CSS. It must work alone.</li>
+  <li><strong>Add enhancements inside <code>@supports</code></strong>. Browsers that pass the test get the animation or positioning. Others skip the block.</li>
+  <li><strong>Use the shared transition variables</strong> so reduced motion turns your animation off.</li>
+  <li><strong>Expose component variables</strong> so a theme can restyle with CSS alone.</li>
+</ol>
+<p>Example: a "spoiler" block that hides an answer until the reader opens it.</p>
+<x-code lang="scss">
+// _spoiler.scss
+.spoiler {
+  --#{$prefix}spoiler-bg: var(--#{$prefix}tertiary-bg);
+  --#{$prefix}spoiler-border: var(--#{$prefix}border-color);
+
+  border: var(--#{$prefix}border-width) solid var(--#{$prefix}spoiler-border);
+  border-radius: var(--#{$prefix}border-radius);
+  background: var(--#{$prefix}spoiler-bg);
+}
+
+// 1-2. Baseline: a <details> whose summary is a small outline button
+.spoiler > summary {
+  @extend .btn;
+  @extend .btn-sm;
+  @extend .btn-outline-secondary;
+
+  margin: var(--space-3);
+  list-style: none;
+
+  &::-webkit-details-marker { display: none; }
+}
+
+.spoiler-body {
+  padding: 0 var(--space-3) var(--space-3);
+}
+
+// 3. Enhancement: animate the reveal where ::details-content exists
+@supports selector(details::details-content) {
+  .spoiler { interpolate-size: allow-keywords; }
+
+  .spoiler::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      var(--#{$prefix}transition-collapse),
+      content-visibility var(--duration-slow) var(--ease-standard);
+    transition-behavior: allow-discrete;
+  }
+
+  .spoiler[open]::details-content { height: auto; }
+}
+
+// 4. --bs-transition-collapse is `none` under prefers-reduced-motion
+</x-code>
+<p>The same idea in markup, using the collapse styles Bitlariat already ships:</p>
+<x-example>
+  <details class="collapse border bg-body-tertiary" id="cmp-spoiler">
+    <summary class="btn btn-sm btn-outline-secondary m-3">Show the answer</summary>
+    <div class="px-3 pb-3">
+      <p class="mb-1">The answer is 42.</p>
+      <p class="mb-0 text-body-secondary small">The collapse animates where the browser supports <code>::details-content</code>.</p>
+    </div>
+  </details>
+</x-example>
+<p>Before you ship a component:</p>
+<ul>
+  <li>Does it work with every <code>@supports</code> block deleted?</li>
+  <li>Can a keyboard reach and operate it with no extra attributes?</li>
+  <li>Does it read <code>--bs-*</code> variables or tokens rather than hex values, so it follows <a href="color-modes.html">color modes</a>?</li>
+  <li>Did you add new properties or pseudo-elements to <code>.stylelintrc.json</code>?</li>
+  <li>Is the markup in the file's header comment?</li>
+</ul>
+<p>Files to copy from: <code>components/_transitions.scss</code> for <code>::details-content</code>, <code>components/_popover.scss</code> for anchor positioning with a centred fallback, <code>components/_toast.scss</code> for <code>@starting-style</code>, <code>components/_tabs.scss</code> for index pairing with <code>:has()</code>. See <a href="../getting-started/no-javascript.html">No JavaScript</a>.</p>

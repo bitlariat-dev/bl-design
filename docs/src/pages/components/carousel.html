@@ -1,0 +1,279 @@
+<!--
+title: Carousel
+description: A slideshow built on a scroll-snap track. Swipe, scroll or follow an indicator link. Newer engines generate the controls.
+section: Components
+order: 17
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  The carousel is a horizontal scroll container. <code>.carousel-inner</code> scrolls with
+  <code>scroll-snap-type: x mandatory</code>, and each <code>.carousel-item</code> is a full-width snap point.
+  Users swipe, scroll with a wheel or trackpad, press the arrow keys when the track has focus, or follow an
+  indicator link to a slide's <code>id</code>.
+</p>
+<ul>
+  <li>Scroll snapping and fragment links work in every engine. The scrollbar is hidden but the track still scrolls.</li>
+  <li>Engines with CSS scroll buttons and markers (<code>::scroll-button()</code>, <code>::scroll-marker</code>) generate the previous and next arrows and the indicators. Bitlariat then hides the <code>.carousel-indicators</code> you wrote. <code>:target-current</code> highlights the current marker.</li>
+  <li><code>.carousel-fade</code> crossfades slides with a scroll-driven animation where the engine supports it.</li>
+</ul>
+<x-callout type="warning">
+  The CSS carousel has no autoplay, no <code>data-bs-slide</code> controls and no <code>.active</code> slide
+  class. Indicators are links, not buttons. Engines without scroll markers do not highlight the current slide.
+  A carousel with <code>data-bs-ride</code> is left to Bootstrap's JS. See
+  <a href="#javascript-carousel">Bootstrap's JavaScript carousel</a>.
+</x-callout>
+
+<h2 id="basic-examples">Basic examples</h2>
+<h3 id="slides-only">Slides only</h3>
+<p>The minimum markup is a <code>.carousel</code>, a <code>.carousel-inner</code> track and <code>.carousel-item</code> slides. Scroll sideways or swipe.</p>
+<x-example>
+  <div class="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item" id="carousel-basic-1">
+        <svg class="d-block w-100" width="800" height="400" viewBox="0 0 800 400" role="img" aria-label="First slide"><rect width="100%" height="100%" fill="var(--bs-gray-700)"/><text x="50%" y="50%" fill="var(--bs-gray-100)" dy=".3em" text-anchor="middle" font-size="48">First slide</text></svg>
+      </div>
+      <div class="carousel-item" id="carousel-basic-2">
+        <svg class="d-block w-100" width="800" height="400" viewBox="0 0 800 400" role="img" aria-label="Second slide"><rect width="100%" height="100%" fill="var(--bs-gray-600)"/><text x="50%" y="50%" fill="var(--bs-gray-100)" dy=".3em" text-anchor="middle" font-size="48">Second slide</text></svg>
+      </div>
+      <div class="carousel-item" id="carousel-basic-3">
+        <svg class="d-block w-100" width="800" height="400" viewBox="0 0 800 400" role="img" aria-label="Third slide"><rect width="100%" height="100%" fill="var(--bs-gray-800)"/><text x="50%" y="50%" fill="var(--bs-gray-100)" dy=".3em" text-anchor="middle" font-size="48">Third slide</text></svg>
+      </div>
+    </div>
+  </div>
+</x-example>
+
+<h3 id="with-controls">With controls</h3>
+<p>
+  Where the engine supports <code>::scroll-button()</code>, it generates the previous and next arrows. You add
+  nothing to the markup. They are real buttons, named "Previous" and "Next", and they are disabled at each end
+  of the track. Engines without scroll buttons show the slides only.
+</p>
+<x-example>
+  <div class="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item" id="carousel-controls-1">
+        <svg class="d-block w-100" width="800" height="400" viewBox="0 0 800 400" role="img" aria-label="First slide"><rect width="100%" height="100%" fill="var(--bs-gray-700)"/><text x="50%" y="50%" fill="var(--bs-gray-100)" dy=".3em" text-anchor="middle" font-size="48">First slide</text></svg>
+      </div>
+      <div class="carousel-item" id="carousel-controls-2">
+        <svg class="d-block w-100" width="800" height="400" viewBox="0 0 800 400" role="img" aria-label="Second slide"><rect width="100%" height="100%" fill="var(--bs-gray-600)"/><text x="50%" y="50%" fill="var(--bs-gray-100)" dy=".3em" text-anchor="middle" font-size="48">Second slide</text></svg>
+      </div>
+      <div class="carousel-item" id="carousel-controls-3">
+        <svg class="d-block w-100" width="800" height="400" viewBox="0 0 800 400" role="img" aria-label="Third slide"><rect width="100%" height="100%" fill="var(--bs-gray-800)"/><text x="50%" y="50%" fill="var(--bs-gray-100)" dy=".3em" text-anchor="middle" font-size="48">Third slide</text></svg>
+      </div>
+    </div>
+  </div>
+</x-example>
+<x-callout type="info">
+  The upstream <code>.carousel-control-prev</code> and <code>.carousel-control-next</code> classes still style
+  a link you write yourself. A link points at one fixed slide, so it cannot mean "the next one". Bitlariat
+  hides these controls when the engine generates its own buttons.
+</x-callout>
+
+<h3 id="with-indicators">With indicators</h3>
+<p>
+  Add a <code>.carousel-indicators</code> block with one link per slide, each pointing at the slide's
+  <code>id</code>. Where the engine supports <code>::scroll-marker</code>, Bitlariat hides these links and the
+  generated markers take their place. Generated markers show the current slide.
+</p>
+<x-example>
+  <div class="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item" id="carousel-ind-1">
+        <svg class="d-block w-100" width="800" height="400" viewBox="0 0 800 400" role="img" aria-label="First slide"><rect width="100%" height="100%" fill="var(--bs-gray-700)"/><text x="50%" y="50%" fill="var(--bs-gray-100)" dy=".3em" text-anchor="middle" font-size="48">First slide</text></svg>
+      </div>
+      <div class="carousel-item" id="carousel-ind-2">
+        <svg class="d-block w-100" width="800" height="400" viewBox="0 0 800 400" role="img" aria-label="Second slide"><rect width="100%" height="100%" fill="var(--bs-gray-600)"/><text x="50%" y="50%" fill="var(--bs-gray-100)" dy=".3em" text-anchor="middle" font-size="48">Second slide</text></svg>
+      </div>
+      <div class="carousel-item" id="carousel-ind-3">
+        <svg class="d-block w-100" width="800" height="400" viewBox="0 0 800 400" role="img" aria-label="Third slide"><rect width="100%" height="100%" fill="var(--bs-gray-800)"/><text x="50%" y="50%" fill="var(--bs-gray-100)" dy=".3em" text-anchor="middle" font-size="48">Third slide</text></svg>
+      </div>
+    </div>
+    <div class="carousel-indicators">
+      <a href="#carousel-ind-1" aria-label="Slide 1"></a>
+      <a href="#carousel-ind-2" aria-label="Slide 2"></a>
+      <a href="#carousel-ind-3" aria-label="Slide 3"></a>
+    </div>
+  </div>
+</x-example>
+
+<h3 id="with-captions">With captions</h3>
+<p>
+  Add <code>.carousel-caption</code> inside a slide. Hide it on small screens with <code>.d-none</code> and
+  <code>.d-md-block</code>, as upstream does.
+</p>
+<x-example>
+  <div class="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item" id="carousel-cap-1">
+        <svg class="d-block w-100" width="800" height="400" viewBox="0 0 800 400" role="img" aria-label="First slide"><rect width="100%" height="100%" fill="var(--bs-gray-700)"/><text x="50%" y="50%" fill="var(--bs-gray-100)" dy=".3em" text-anchor="middle" font-size="48">First slide</text></svg>
+        <div class="carousel-caption d-none d-md-block">
+          <h5>First slide label</h5>
+          <p>Some representative placeholder content for the first slide.</p>
+        </div>
+      </div>
+      <div class="carousel-item" id="carousel-cap-2">
+        <svg class="d-block w-100" width="800" height="400" viewBox="0 0 800 400" role="img" aria-label="Second slide"><rect width="100%" height="100%" fill="var(--bs-gray-600)"/><text x="50%" y="50%" fill="var(--bs-gray-100)" dy=".3em" text-anchor="middle" font-size="48">Second slide</text></svg>
+        <div class="carousel-caption d-none d-md-block">
+          <h5>Second slide label</h5>
+          <p>Some representative placeholder content for the second slide.</p>
+        </div>
+      </div>
+      <div class="carousel-item" id="carousel-cap-3">
+        <svg class="d-block w-100" width="800" height="400" viewBox="0 0 800 400" role="img" aria-label="Third slide"><rect width="100%" height="100%" fill="var(--bs-gray-800)"/><text x="50%" y="50%" fill="var(--bs-gray-100)" dy=".3em" text-anchor="middle" font-size="48">Third slide</text></svg>
+        <div class="carousel-caption d-none d-md-block">
+          <h5>Third slide label</h5>
+          <p>Some representative placeholder content for the third slide.</p>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-indicators">
+      <a href="#carousel-cap-1" aria-label="Slide 1"></a>
+      <a href="#carousel-cap-2" aria-label="Slide 2"></a>
+      <a href="#carousel-cap-3" aria-label="Slide 3"></a>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="crossfade">Crossfade</h2>
+<p>
+  <code>.carousel-fade</code> fades each slide in and out as it crosses the viewport, using a scroll-driven
+  animation (<code>animation-timeline: view(inline)</code>). The slides still scroll. Without scroll-driven
+  animations the carousel slides without fading.
+</p>
+<x-example>
+  <div class="carousel carousel-fade">
+    <div class="carousel-inner">
+      <div class="carousel-item" id="carousel-fade-1">
+        <svg class="d-block w-100" width="800" height="400" viewBox="0 0 800 400" role="img" aria-label="First slide"><rect width="100%" height="100%" fill="var(--bs-gray-700)"/><text x="50%" y="50%" fill="var(--bs-gray-100)" dy=".3em" text-anchor="middle" font-size="48">First slide</text></svg>
+      </div>
+      <div class="carousel-item" id="carousel-fade-2">
+        <svg class="d-block w-100" width="800" height="400" viewBox="0 0 800 400" role="img" aria-label="Second slide"><rect width="100%" height="100%" fill="var(--bs-gray-600)"/><text x="50%" y="50%" fill="var(--bs-gray-100)" dy=".3em" text-anchor="middle" font-size="48">Second slide</text></svg>
+      </div>
+      <div class="carousel-item" id="carousel-fade-3">
+        <svg class="d-block w-100" width="800" height="400" viewBox="0 0 800 400" role="img" aria-label="Third slide"><rect width="100%" height="100%" fill="var(--bs-gray-800)"/><text x="50%" y="50%" fill="var(--bs-gray-100)" dy=".3em" text-anchor="middle" font-size="48">Third slide</text></svg>
+      </div>
+    </div>
+    <div class="carousel-indicators">
+      <a href="#carousel-fade-1" aria-label="Slide 1"></a>
+      <a href="#carousel-fade-2" aria-label="Slide 2"></a>
+      <a href="#carousel-fade-3" aria-label="Slide 3"></a>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="autoplay">Autoplay</h2>
+<p>
+  The CSS carousel has no autoplay. Advancing slides on a timer needs a script. Motion the user did not start
+  also has to come with a pause control under WCAG 2.2.2, so leaving it out avoids that requirement.
+</p>
+
+<h2 id="javascript-carousel">Bootstrap's JavaScript carousel</h2>
+<p>
+  A <code>.carousel</code> with <code>data-bs-ride</code> is upstream's JavaScript carousel. Bitlariat does not
+  turn it into a scroll track. If a theme loads Bootstrap's JS, it slides, autoplays and responds to
+  <code>data-bs-slide</code> controls as upstream documents. Without the JS it shows only the
+  <code>.active</code> slide. See <a href="../getting-started/compatibility.html">Compatibility</a>.
+</p>
+<x-example>
+  <div id="carousel-js" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <svg class="d-block w-100" width="800" height="400" viewBox="0 0 800 400" role="img" aria-label="First slide"><rect width="100%" height="100%" fill="var(--bs-gray-700)"/><text x="50%" y="50%" fill="var(--bs-gray-100)" dy=".3em" text-anchor="middle" font-size="48">First slide</text></svg>
+      </div>
+      <div class="carousel-item">
+        <svg class="d-block w-100" width="800" height="400" viewBox="0 0 800 400" role="img" aria-label="Second slide"><rect width="100%" height="100%" fill="var(--bs-gray-600)"/><text x="50%" y="50%" fill="var(--bs-gray-100)" dy=".3em" text-anchor="middle" font-size="48">Second slide</text></svg>
+      </div>
+      <div class="carousel-item">
+        <svg class="d-block w-100" width="800" height="400" viewBox="0 0 800 400" role="img" aria-label="Third slide"><rect width="100%" height="100%" fill="var(--bs-gray-800)"/><text x="50%" y="50%" fill="var(--bs-gray-100)" dy=".3em" text-anchor="middle" font-size="48">Third slide</text></svg>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carousel-js" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carousel-js" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+</x-example>
+
+<h2 id="dark-variant">Dark variant</h2>
+<p>
+  <code>.carousel-dark</code> turns the generated arrows, the indicators and the captions black for light
+  slides. Bootstrap 5.3 deprecates this class in favour of <code>data-bs-theme="dark"</code> on the carousel.
+  Both work here.
+</p>
+<x-example>
+  <div class="carousel carousel-dark">
+    <div class="carousel-inner">
+      <div class="carousel-item" id="carousel-dark-1">
+        <svg class="d-block w-100" width="800" height="400" viewBox="0 0 800 400" role="img" aria-label="First slide"><rect width="100%" height="100%" fill="var(--bs-gray-100)"/><text x="50%" y="50%" fill="var(--bs-gray-800)" dy=".3em" text-anchor="middle" font-size="48">First slide</text></svg>
+        <div class="carousel-caption d-none d-md-block">
+          <h5>First slide label</h5>
+          <p>Some representative placeholder content for the first slide.</p>
+        </div>
+      </div>
+      <div class="carousel-item" id="carousel-dark-2">
+        <svg class="d-block w-100" width="800" height="400" viewBox="0 0 800 400" role="img" aria-label="Second slide"><rect width="100%" height="100%" fill="var(--bs-gray-200)"/><text x="50%" y="50%" fill="var(--bs-gray-800)" dy=".3em" text-anchor="middle" font-size="48">Second slide</text></svg>
+        <div class="carousel-caption d-none d-md-block">
+          <h5>Second slide label</h5>
+          <p>Some representative placeholder content for the second slide.</p>
+        </div>
+      </div>
+      <div class="carousel-item" id="carousel-dark-3">
+        <svg class="d-block w-100" width="800" height="400" viewBox="0 0 800 400" role="img" aria-label="Third slide"><rect width="100%" height="100%" fill="var(--bs-gray-300)"/><text x="50%" y="50%" fill="var(--bs-gray-800)" dy=".3em" text-anchor="middle" font-size="48">Third slide</text></svg>
+        <div class="carousel-caption d-none d-md-block">
+          <h5>Third slide label</h5>
+          <p>Some representative placeholder content for the third slide.</p>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-indicators">
+      <a href="#carousel-dark-1" aria-label="Slide 1"></a>
+      <a href="#carousel-dark-2" aria-label="Slide 2"></a>
+      <a href="#carousel-dark-3" aria-label="Slide 3"></a>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+  <li>Give every slide image an accessible name: <code>alt</code> on an image, or <code>role="img"</code> and <code>aria-label</code> on an SVG.</li>
+  <li>The track is a scroll container. Keyboard users can focus it and scroll with the arrow keys. Generated scroll buttons take focus and are announced as "Previous" and "Next".</li>
+  <li>Indicator links need an <code>aria-label</code>. Their text is moved off-screen.</li>
+  <li>There is no autoplay, so there is no pause control to provide.</li>
+  <li>Under <code>prefers-reduced-motion: reduce</code> scrolling is instant.</li>
+</ul>
+
+<h2 id="css">CSS</h2>
+<h3 id="css-variables">Variables</h3>
+<p>Bootstrap's carousel variables apply. Bitlariat adds <code>--bs-carousel-control-icon-filter</code> for the generated controls.</p>
+<x-code lang="scss">
+:root {
+  --bs-carousel-indicator-active-bg: #fff;
+  --bs-carousel-caption-color: #fff;
+  --bs-carousel-control-icon-filter: ;
+}
+
+.carousel-dark {
+  --bs-carousel-indicator-active-bg: #000;
+  --bs-carousel-caption-color: #000;
+  --bs-carousel-control-icon-filter: invert(1) grayscale(100);
+}
+</x-code>
+<h3 id="css-selectors">Selectors</h3>
+<p>From <code>scss/components/_carousel.scss</code>. All of them skip carousels with <code>data-bs-ride</code>.</p>
+<x-code lang="scss">
+.carousel-inner                               // flex track, scroll-snap-type: x mandatory, scrollbar hidden
+.carousel-item                                // flex: 0 0 100%, scroll-snap-align: start
+.carousel-indicators > a                      // indicator links you write
+.carousel-inner::scroll-button(left)          // generated "Previous" (progressive)
+.carousel-inner::scroll-button(right)         // generated "Next"
+.carousel-inner::scroll-marker-group          // generated indicator row
+.carousel-item::scroll-marker                 // one marker per slide
+.carousel-item::scroll-marker:target-current  // the current marker
+.carousel-fade .carousel-item                 // animation-timeline: view(inline) (progressive)
+</x-code>

@@ -1,0 +1,105 @@
+<!--
+title: Icon link
+description: Place an icon next to link text, and move it on hover.
+section: Helpers
+order: 5
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  <code>.icon-link</code> is an inline-flex link with a <code>0.375rem</code> gap, a faded underline
+  (<code>--bs-link-opacity</code> defaults to <code>.5</code>) and an underline offset of <code>.25em</code>.
+</p>
+<p>
+  Bitlariat does not ship Bootstrap Icons. Use its own <a href="../content/icons.html">icon classes</a>
+  instead: <code>&lt;span class="icon icon-arrow-right" aria-hidden="true"&gt;&lt;/span&gt;</code>. An icon is
+  <code>1em</code> square and takes <code>currentcolor</code>. Mark decorative icons
+  <code>aria-hidden="true"</code>. The <code>.icon</code> class is unrelated to <code>.icon-link</code>. The two
+  just share a prefix.
+</p>
+<x-example>
+  <a class="icon-link" href="#!">
+    <span class="icon icon-check" aria-hidden="true"></span>
+    Icon link
+  </a>
+</x-example>
+<p>Icons can go on either side of the text.</p>
+<x-example>
+  <a class="icon-link" href="#!">
+    Icon link
+    <span class="icon icon-arrow-right" aria-hidden="true"></span>
+  </a>
+</x-example>
+
+<h2 id="style-on-hover">Style on hover</h2>
+<p>
+  Add <code>.icon-link-hover</code> to move an icon <code>.25em</code> to the right on hover and
+  <code>:focus-visible</code>. Bootstrap applies the transform only to a child with the <code>.bi</code> class.
+  Add <code>.bi</code> next to <code>.icon</code> to opt in. The motion is off under
+  <code>prefers-reduced-motion</code>.
+</p>
+<x-example>
+  <a class="icon-link icon-link-hover" href="#!">
+    Icon link
+    <span class="bi icon icon-arrow-right" aria-hidden="true"></span>
+  </a>
+</x-example>
+
+<h2 id="customize">Customize</h2>
+<p>
+  Change the direction or distance with <code>--bs-icon-link-transform</code>. Here the icon moves up and to the
+  right.
+</p>
+<x-example>
+  <a class="icon-link icon-link-hover" style="--bs-icon-link-transform: translate3d(0, -.125rem, 0)" href="#!">
+    <span class="bi icon icon-upload" aria-hidden="true"></span>
+    Icon link
+  </a>
+</x-example>
+<p>Put the icon first and move it left for a back link.</p>
+<x-example>
+  <a class="icon-link icon-link-hover" style="--bs-icon-link-transform: translate3d(-.25em, 0, 0)" href="#!">
+    <span class="bi icon icon-arrow-left" aria-hidden="true"></span>
+    Back
+  </a>
+</x-example>
+
+<h2 id="utilities">Utilities</h2>
+<p>
+  The icon takes <code>currentcolor</code>, so the <a href="colored-links.html">colored link</a> helpers and the
+  <a href="../utilities/link.html">link utilities</a> change both the text and the icon.
+</p>
+<x-example>
+  <a class="icon-link icon-link-hover link-success link-underline-success link-underline-opacity-25" href="#!">
+    Icon link
+    <span class="bi icon icon-arrow-right" aria-hidden="true"></span>
+  </a>
+</x-example>
+
+<h2 id="css">CSS</h2>
+<x-code lang="css">
+.icon-link {
+  display: inline-flex;
+  gap: 0.375rem;
+  align-items: center;
+  text-decoration-color: rgba(var(--bs-link-color-rgb), var(--bs-link-opacity, 0.5));
+  text-underline-offset: 0.25em;
+  backface-visibility: hidden;
+}
+.icon-link > .bi {
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  fill: currentcolor;
+  transition: 0.2s ease-in-out transform;
+}
+.icon-link-hover:hover > .bi,
+.icon-link-hover:focus-visible > .bi {
+  transform: var(--bs-icon-link-transform, translate3d(0.25em, 0, 0));
+}
+</x-code>
+<p>
+  The transition is Bootstrap's fixed <code>0.2s ease-in-out</code>. It does not use
+  <code>--bs-transition-base</code>.
+</p>

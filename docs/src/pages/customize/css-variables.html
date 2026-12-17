@@ -1,0 +1,117 @@
+<!--
+title: CSS variables
+description: The custom properties Bitlariat adds, the component variables it keeps, and how to override either without Sass.
+section: Customize
+order: 6
+-->
+<x-toc></x-toc>
+
+<h2 id="root-variables">Root variables</h2>
+<p>
+  Bootstrap 5.3 publishes its globals as <code>--bs-*</code> custom properties on <code>:root</code>. Bitlariat keeps
+  every one of them with neutral values. The test suite checks that each <code>--bs-*</code> property in
+  <code>bootstrap.css</code> is also declared in <code>bitlariat.css</code>. Bitlariat adds these:
+</p>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Added</th><th scope="col">Values</th><th scope="col">Source</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>--bs-gray-50</code></td><td><code>#fafafa</code>, the lightest gray step</td><td><code>scss/_maps.scss</code></td></tr>
+    <tr><td><code>--bs-font-display</code></td><td>The system sans stack; themes set <code>$bl-font-display</code></td><td><code>scss/_tokens.scss</code></td></tr>
+    <tr><td><code>--bs-transition-base</code>, <code>--bs-transition-fade</code>, <code>--bs-transition-collapse</code></td><td><code>all 150ms ...</code>, <code>opacity 100ms linear</code>, <code>height 250ms ...</code>; all <code>none</code> under reduced motion</td><td><code>scss/_tokens.scss</code>, <code>scss/_a11y.scss</code></td></tr>
+    <tr><td><code>--color-*</code>, <code>--font-*</code>, <code>--line-height-*</code>, <code>--space-*</code>, <code>--radius-*</code>, <code>--shadow-*</code>, <code>--duration-*</code>, <code>--ease-*</code>, <code>--z-*</code></td><td>Tokens for code outside Bootstrap's classes</td><td><code>scss/_tokens.scss</code></td></tr>
+    <tr><td><code>--bs-{name}</code> and the rest, per entry in <code>$bl-theme-colors</code></td><td>A theme's extra colours</td><td><code>scss/_maps.scss</code></td></tr>
+  </tbody>
+</table>
+<p>The full token list with values is on <a href="tokens.html">Tokens</a>.</p>
+
+<h2 id="dark-mode-overrides">Dark-mode overrides</h2>
+<p>Besides Bootstrap's dark set (body, emphasis, secondary, tertiary, link, border, code, highlight, form valid and invalid), Bitlariat redeclares these in dark mode because Bootstrap leaves them fixed:</p>
+<x-code lang="css">
+[data-bs-theme="dark"] {
+  --bs-primary: #fff;
+  --bs-primary-rgb: 255, 255, 255;
+  --bs-focus-ring-color: #fff;
+  --bs-box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+  --bs-box-shadow-sm: 0 0 0 1px rgba(255, 255, 255, 0.15);
+  --bs-box-shadow-lg: 0 0 0 1px rgba(255, 255, 255, 0.25);
+  --color-accent-fg: #000;
+}
+</x-code>
+<p>A shadow on black is invisible, so dark-mode shadows are 1 px white outlines. Anything that reads <code>var(--bs-primary)</code> or <code>rgba(var(--bs-primary-rgb), ...)</code> follows the mode. See <a href="color-modes.html">Color modes</a>.</p>
+
+<h2 id="component-variables">Component variables</h2>
+<p>
+  Every Bootstrap component declares its own <code>--bs-{component}-*</code> set on its base class
+  (<code>.btn</code>, <code>.card</code>, <code>.modal</code>, <code>.nav</code> and so on). Bitlariat keeps the names and
+  changes the values through Sass: <code>--bs-btn-border-radius</code> is <code>0</code>,
+  <code>--bs-btn-focus-box-shadow</code> is the two-ring focus style, and so on. Bootstrap's component docs remain
+  the reference for the names.
+</p>
+<p>Variables the no-JS component layer adds:</p>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Variable</th><th scope="col">On</th><th scope="col">Default</th><th scope="col">Purpose</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>--bs-scrollspy-offset</code></td><td><code>.scrollspy</code></td><td><code>0px</code></td><td>Top inset for the section timelines; match a sticky header. <a href="../components/scrollspy.html">Scrollspy</a></td></tr>
+    <tr><td><code>--bs-toast-offset</code></td><td><code>.toast[popover]</code></td><td><code>1rem</code></td><td>Distance from the viewport edge. <a href="../components/toasts.html">Toasts</a></td></tr>
+    <tr><td><code>--bs-toast-delay</code></td><td><code>.toast-autohide</code></td><td><code>5s</code></td><td>Time before the auto-hide fade. <a href="../components/toasts.html">Toasts</a></td></tr>
+    <tr><td><code>--bs-tooltip-*</code></td><td><code>[data-bs-toggle="tooltip"]</code></td><td>Bootstrap's values</td><td>Declared on the host element, since there is no generated <code>.tooltip</code>. <a href="../components/tooltips.html">Tooltips</a></td></tr>
+    <tr><td><code>--bs-icon</code></td><td><code>.icon-{name}</code></td><td>An SVG data URL</td><td>The mask image for <code>.icon</code>. <a href="../content/icons.html">Icons</a></td></tr>
+  </tbody>
+</table>
+
+<h2 id="overriding">Overriding per component</h2>
+<p>Set the variable on the element or any ancestor. No Sass, no recompile.</p>
+<x-example class="d-flex flex-wrap gap-2 align-items-center">
+  <button type="button" class="btn btn-primary">Default primary</button>
+  <button type="button" class="btn btn-primary" style="--bs-btn-bg: #0050d8; --bs-btn-border-color: #0050d8; --bs-btn-hover-bg: #003ea8; --bs-btn-hover-border-color: #003ea8;">Blue primary</button>
+  <button type="button" class="btn btn-primary" style="--bs-btn-border-radius: var(--bs-border-radius-pill); --bs-btn-padding-x: var(--space-4);">Pill primary</button>
+</x-example>
+<x-code lang="html">
+<button class="btn btn-primary"
+        style="--bs-btn-bg: #0050d8; --bs-btn-border-color: #0050d8;">
+  Blue primary
+</button>
+</x-code>
+<p>A whole region can change colour. Override <code>--bs-primary-rgb</code> on a wrapper and the opacity-aware utilities inside (<code>.bg-primary</code>, <code>.text-primary</code>, <code>.border-primary</code>) read the new value.</p>
+<x-example>
+  <div class="d-flex gap-3 flex-wrap">
+    <div class="p-3 border border-primary">Default primary border</div>
+    <div class="p-3 border border-primary" style="--bs-primary-rgb: 0, 80, 216;">--bs-primary-rgb set to blue</div>
+    <div class="p-3 bg-primary text-white" style="--bs-primary-rgb: 0, 80, 216; --bs-bg-opacity: 0.85;">Same, as a background at 85%</div>
+  </div>
+</x-example>
+<x-callout type="warning">
+  Components that compile <code>$primary</code> into their own variables (<code>.btn-primary</code>, checked checks,
+  active pills) hold literal hex values. Overriding <code>--bs-primary</code> on a region does not change them.
+  Override their component variable (<code>--bs-btn-bg</code>, <code>--bs-nav-pills-link-active-bg</code>) or
+  recompile with a new <code>$primary</code>.
+</x-callout>
+
+<h2 id="card-example">A card with its own look</h2>
+<x-example>
+  <div class="card" style="--bs-card-border-color: var(--bs-info); --bs-card-cap-bg: var(--bs-info-bg-subtle); --bs-card-cap-color: var(--bs-info-text-emphasis); --bs-card-border-radius: 0.5rem; max-width: 24rem;">
+    <div class="card-header">Featured</div>
+    <div class="card-body">
+      <h3 class="card-title h5">Card title</h3>
+      <p class="card-text mb-0">Four variables restyle this card. No new class.</p>
+    </div>
+  </div>
+</x-example>
+<p>If the same override repeats, move it to a class in your stylesheet, or to a Sass variable if it should be the default.</p>
+
+<h2 id="reading-variables">Reading variables in your CSS</h2>
+<p>Use the <code>--bs-*</code> name in CSS that sits next to Bootstrap components. Use the tokens in code that does not use Bootstrap's classes. Both resolve to the same value in both modes.</p>
+<x-code lang="css">
+.panel {
+  padding: var(--space-3);                 /* 1rem, same as .p-3 */
+  color: var(--bs-body-color);
+  background: var(--bs-tertiary-bg);
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  transition: var(--bs-transition-base);
+}
+</x-code>

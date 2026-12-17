@@ -1,0 +1,92 @@
+<!--
+title: Close button
+description: A generic close button for dismissing alerts, modals, offcanvas and toasts. Native HTML does the dismissing.
+section: Components
+order: 18
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  <code>.btn-close</code> only draws the icon. What it closes depends on its markup:
+</p>
+<ul>
+  <li>Inside a <code>&lt;form method="dialog"&gt;</code> it closes the surrounding <code>&lt;dialog&gt;</code>, as in <a href="alerts.html">alerts</a>.</li>
+  <li>With <code>popovertarget</code> and <code>popovertargetaction="hide"</code> it closes a popover, as in <a href="modal.html">modal</a>, <a href="offcanvas.html">offcanvas</a> and <a href="toasts.html">toasts</a>.</li>
+</ul>
+<p>
+  <code>data-bs-dismiss</code> does nothing unless a theme loads Bootstrap's JS. See
+  <a href="../getting-started/compatibility.html">Compatibility</a>.
+</p>
+
+<h2 id="example">Example</h2>
+<p>The button has no text, so always give it an <code>aria-label</code>.</p>
+<x-example>
+  <button type="button" class="btn-close" aria-label="Close"></button>
+</x-example>
+
+<h2 id="disabled-state">Disabled state</h2>
+<p>Disabled close buttons drop to 25% opacity and ignore pointer events.</p>
+<x-example>
+  <button type="button" class="btn-close" disabled aria-label="Close"></button>
+</x-example>
+
+<h2 id="dark-variant">Dark variant</h2>
+<p>
+  On a dark background, add <code>data-bs-theme="dark"</code> to the button or an ancestor. That sets
+  <code>--bs-btn-close-filter</code>, which inverts the icon. Dark mode, set explicitly or from the system
+  setting, applies the inversion for you. The older <code>.btn-close-white</code> class still works but
+  upstream deprecated it.
+</p>
+<x-example class="bg-dark">
+  <div data-bs-theme="dark">
+    <button type="button" class="btn-close" aria-label="Close"></button>
+    <button type="button" class="btn-close" disabled aria-label="Close"></button>
+  </div>
+</x-example>
+
+<h2 id="closing-a-dialog">Closing a dialog</h2>
+<p>
+  Put the button in a <code>&lt;form method="dialog"&gt;</code> as a submit button. Submitting the form closes
+  the nearest open <code>&lt;dialog&gt;</code>.
+</p>
+<x-example>
+  <dialog open class="alert alert-info alert-dismissible" aria-label="Notice">
+    This alert closes when you press the close button.
+    <form method="dialog">
+      <button type="submit" class="btn-close" aria-label="Close"></button>
+    </form>
+  </dialog>
+</x-example>
+<p>
+  For a modal opened with <code>popovertarget</code>, use the popover attributes instead. The modal page shows
+  the <a href="modal.html#true-modal">combined pattern</a> that covers both.
+</p>
+<x-code lang="html">
+<button type="button" class="btn-close" popovertarget="my-modal" popovertargetaction="hide" aria-label="Close"></button>
+</x-code>
+
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+  <li>Use a real <code>&lt;button&gt;</code>. It takes focus and responds to Enter and Space.</li>
+  <li>The <code>aria-label</code> is required. "Close" works. When several are on screen, name the target, such as "Close notice".</li>
+  <li>The focus ring is two solid rings: a gap in the page colour, then a black ring (white in dark mode).</li>
+</ul>
+
+<h2 id="css">CSS</h2>
+<h3 id="css-variables">Variables</h3>
+<x-code lang="scss">
+.btn-close {
+  --bs-btn-close-color: #000;
+  --bs-btn-close-opacity: 0.5;
+  --bs-btn-close-hover-opacity: 0.75;
+  --bs-btn-close-focus-shadow: 0 0 0 0.125rem var(--bs-body-bg), 0 0 0 0.3125rem var(--bs-focus-ring-color);
+  --bs-btn-close-focus-opacity: 1;
+  --bs-btn-close-disabled-opacity: 0.25;
+}
+
+[data-bs-theme="dark"],
+.btn-close-white {
+  --bs-btn-close-filter: invert(1) grayscale(100%) brightness(200%);
+}
+</x-code>

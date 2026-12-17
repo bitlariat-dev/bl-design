@@ -1,0 +1,87 @@
+<!--
+title: Focus ring
+description: Add a solid focus ring to any element and adjust it with CSS variables.
+section: Helpers
+order: 4
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  Buttons, form controls and other components in Bitlariat draw a solid two-ring focus indicator. The inner ring
+  is a <code>0.125rem</code> gap in the page color. The outer ring is black in light mode and white in dark
+  mode. It stays visible on any fill.
+</p>
+<p>
+  <code>.focus-ring</code> is for everything else: links, custom controls and elements you make focusable with
+  <code>tabindex</code>. It removes the browser outline on <code>:focus</code> and draws a single
+  <code>box-shadow</code> ring from <code>--bs-focus-ring-*</code> variables. By default the ring is
+  <code>0.1875rem</code> wide, solid, and uses <code>--bs-focus-ring-color</code> (<code>#000</code>, or
+  <code>#fff</code> in dark mode).
+</p>
+<p>Tab into the example to see it.</p>
+<x-example>
+  <a href="#!" class="d-inline-flex focus-ring py-1 px-2 text-decoration-none border">Custom focus ring</a>
+</x-example>
+<x-callout type="info">
+  The rule uses <code>:focus</code>, not <code>:focus-visible</code>, so a mouse click also shows the ring. Add
+  your own <code>:focus:not(:focus-visible)</code> rule if you do not want that.
+</x-callout>
+
+<h2 id="customize">Customize</h2>
+<p>
+  Six custom properties control the ring. Set them on the element or a parent, with a <code>style</code>
+  attribute or your own class.
+</p>
+<x-code lang="css">
+--bs-focus-ring-x: 0;           /* x offset, default 0 */
+--bs-focus-ring-y: 0;           /* y offset, default 0 */
+--bs-focus-ring-blur: 0;        /* blur, default 0 */
+--bs-focus-ring-width: 0.1875rem;
+--bs-focus-ring-opacity: 1;
+--bs-focus-ring-color: #000;    /* #fff in dark mode */
+</x-code>
+<x-example>
+  <a href="#!" class="d-inline-flex focus-ring py-1 px-2 text-decoration-none border" style="--bs-focus-ring-color: rgba(var(--bs-success-rgb), .5)">Green focus ring</a>
+</x-example>
+<x-example>
+  <a href="#!" class="d-inline-flex focus-ring py-1 px-2 text-decoration-none border" style="--bs-focus-ring-x: 10px; --bs-focus-ring-y: 10px; --bs-focus-ring-blur: 4px">Blurry offset focus ring</a>
+</x-example>
+
+<h2 id="utilities">Utilities</h2>
+<p>
+  <code>.focus-ring-*</code> sets <code>--bs-focus-ring-color</code> from a theme color's <code>-rgb</code>
+  variable at <code>--bs-focus-ring-opacity</code>. There is one class for each of the eight theme colors.
+</p>
+<x-example>
+  <p><a href="#!" class="d-inline-flex focus-ring focus-ring-primary py-1 px-2 text-decoration-none border">Primary focus</a></p>
+  <p><a href="#!" class="d-inline-flex focus-ring focus-ring-secondary py-1 px-2 text-decoration-none border">Secondary focus</a></p>
+  <p><a href="#!" class="d-inline-flex focus-ring focus-ring-success py-1 px-2 text-decoration-none border">Success focus</a></p>
+  <p><a href="#!" class="d-inline-flex focus-ring focus-ring-danger py-1 px-2 text-decoration-none border">Danger focus</a></p>
+  <p><a href="#!" class="d-inline-flex focus-ring focus-ring-warning py-1 px-2 text-decoration-none border">Warning focus</a></p>
+  <p><a href="#!" class="d-inline-flex focus-ring focus-ring-info py-1 px-2 text-decoration-none border">Info focus</a></p>
+  <p><a href="#!" class="d-inline-flex focus-ring focus-ring-light py-1 px-2 text-decoration-none border">Light focus</a></p>
+  <p class="mb-0"><a href="#!" class="d-inline-flex focus-ring focus-ring-dark py-1 px-2 text-decoration-none border">Dark focus</a></p>
+</x-example>
+<x-callout type="warning">
+  <code>.focus-ring-light</code> and <code>.focus-ring-warning</code> are hard to see on a white page. Use them on
+  dark backgrounds only.
+</x-callout>
+
+<h2 id="sass">Sass</h2>
+<p>From <code>scss/_variables.scss</code>:</p>
+<x-code lang="scss">
+$focus-ring-width: 0.1875rem;
+$focus-ring-opacity: 1;
+$focus-ring-color: $bl-black;
+$focus-ring-blur: 0;
+// Two rings: a gap in the page color, then the ring
+$focus-ring-box-shadow:
+  0 0 0 0.125rem var(--#{$prefix}body-bg),
+  0 0 0 0.3125rem var(--#{$prefix}focus-ring-color);
+</x-code>
+<p>
+  <code>scss/_tokens.scss</code> sets <code>--bs-focus-ring-color: #fff</code> for dark mode. The color
+  classes come from the <code>"focus-ring"</code> entry in the <a href="../utilities/api.html">utility API</a>,
+  which reads <code>$utilities-focus-rings</code>.
+</p>

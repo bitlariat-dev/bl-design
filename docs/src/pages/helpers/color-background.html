@@ -1,0 +1,100 @@
+<!--
+title: Color and background
+description: Set a background color with a contrasting foreground color.
+section: Helpers
+order: 2
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  <code>.text-bg-*</code> sets a theme background and a text color in one class. Bootstrap's
+  <code>color-contrast()</code> function picks the text color at build time. Bitlariat sets
+  <code>$min-contrast-ratio: 4.5</code> and offers two candidates, black (<code>#000</code>) and white
+  (<code>#fff</code>). The one with more contrast wins.
+</p>
+<p>There is one class for each of Bootstrap's eight theme colors.</p>
+<x-example>
+  <div class="text-bg-primary p-3">Primary with contrasting color</div>
+  <div class="text-bg-secondary p-3">Secondary with contrasting color</div>
+  <div class="text-bg-success p-3">Success with contrasting color</div>
+  <div class="text-bg-danger p-3">Danger with contrasting color</div>
+  <div class="text-bg-warning p-3">Warning with contrasting color</div>
+  <div class="text-bg-info p-3">Info with contrasting color</div>
+  <div class="text-bg-light p-3">Light with contrasting color</div>
+  <div class="text-bg-dark p-3">Dark with contrasting color</div>
+</x-example>
+
+<h2 id="values">Values</h2>
+<p>
+  The background reads the live <code>--bs-*-rgb</code> variable. The text color is a fixed hex, chosen against
+  the light-mode background.
+</p>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Class</th><th scope="col">Background</th><th scope="col">Text</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>.text-bg-primary</code></td><td><code>--bs-primary</code>, #000 (dark mode: #fff)</td><td>#fff</td></tr>
+    <tr><td><code>.text-bg-secondary</code></td><td><code>--bs-secondary</code>, #525252</td><td>#fff</td></tr>
+    <tr><td><code>.text-bg-success</code></td><td><code>--bs-success</code>, #007a1f</td><td>#fff</td></tr>
+    <tr><td><code>.text-bg-info</code></td><td><code>--bs-info</code>, #0050d8</td><td>#fff</td></tr>
+    <tr><td><code>.text-bg-warning</code></td><td><code>--bs-warning</code>, #ffd000</td><td>#000</td></tr>
+    <tr><td><code>.text-bg-danger</code></td><td><code>--bs-danger</code>, #c40000</td><td>#fff</td></tr>
+    <tr><td><code>.text-bg-light</code></td><td><code>--bs-light</code>, #f2f2f2</td><td>#000</td></tr>
+    <tr><td><code>.text-bg-dark</code></td><td><code>--bs-dark</code>, #000</td><td>#fff</td></tr>
+  </tbody>
+</table>
+<x-callout type="info">
+  Both declarations use <code>!important</code>. A <code>.text-*</code> utility on the same element does not
+  override the text color. Wrap the text in another element instead.
+</x-callout>
+
+<h2 id="with-components">With components</h2>
+<p>Use the helper in place of combined <code>.text-*</code> and <code>.bg-*</code> classes, as on badges and cards.</p>
+<x-example>
+  <span class="badge text-bg-primary">Primary</span>
+  <span class="badge text-bg-info">Info</span>
+</x-example>
+<x-example>
+  <div class="card text-bg-primary mb-3" style="max-width: 18rem">
+    <div class="card-header">Header</div>
+    <div class="card-body">
+      <h5 class="card-title">Primary card title</h5>
+      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+    </div>
+  </div>
+  <div class="card text-bg-info" style="max-width: 18rem">
+    <div class="card-header">Header</div>
+    <div class="card-body">
+      <h5 class="card-title">Info card title</h5>
+      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="with-opacity">With background opacity</h2>
+<p>
+  The background uses <code>--bs-bg-opacity</code>, so the
+  <a href="../utilities/background.html#opacity">.bg-opacity-*</a> utilities apply. The text color does not
+  change with it. At low opacity the contrast check no longer holds.
+</p>
+<x-example>
+  <div class="text-bg-dark p-3 mb-2">Dark, full opacity</div>
+  <div class="text-bg-dark bg-opacity-75 p-3 mb-2">Dark, 75% opacity</div>
+  <div class="text-bg-dark bg-opacity-25 p-3">Dark, 25% opacity. White text on a light gray background. Avoid.</div>
+</x-example>
+
+<h2 id="sass">Sass</h2>
+<p>
+  The helper loops over <code>$theme-colors</code>. A theme adds colors with <code>$bl-theme-colors</code>, and
+  each key gets its own <code>.text-bg-*</code> class. See <a href="../customize/theming.html">Theming</a>.
+</p>
+<x-code lang="scss">
+$bl-theme-colors: ("brand": #e10600);
+@import "@bitlariat/bootstrap/scss/bitlariat";
+</x-code>
+<p>
+  The contrast candidates are <code>$color-contrast-dark</code> (#000) and <code>$color-contrast-light</code>
+  (#fff). See <a href="../customize/color.html">Color</a>.
+</p>

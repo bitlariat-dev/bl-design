@@ -1,0 +1,105 @@
+<!--
+title: Breadcrumb
+description: Show the current page's place in a hierarchy with a list of links and a CSS divider.
+section: Components
+order: 13
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  A breadcrumb is an ordered list inside a <code>&lt;nav&gt;</code>. CSS draws the divider between items from
+  <code>--bs-breadcrumb-divider</code>, so screen readers skip it and it is not copied with the text. The
+  default divider is <code>/</code>, as in upstream Bootstrap.
+</p>
+
+<h2 id="example">Example</h2>
+<p>Mark the current page with <code>.active</code> and <code>aria-current="page"</code>.</p>
+<x-example>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item active" aria-current="page">Home</li>
+    </ol>
+  </nav>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="#!">Home</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Library</li>
+    </ol>
+  </nav>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="#!">Home</a></li>
+      <li class="breadcrumb-item"><a href="#!">Library</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Data</li>
+    </ol>
+  </nav>
+</x-example>
+
+<h2 id="dividers">Dividers</h2>
+<p>
+  Set <code>--bs-breadcrumb-divider</code> on the <code>.breadcrumb</code> or any ancestor to change the
+  divider. It accepts anything valid in <code>content</code>: a quoted string, an embedded SVG, or
+  <code>''</code> for none.
+</p>
+<x-example>
+  <nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="#!">Home</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Library</li>
+    </ol>
+  </nav>
+</x-example>
+<p>For an embedded SVG, encode <code>#</code> as <code>%23</code> and quote the whole URL.</p>
+<x-example>
+  <nav style="--bs-breadcrumb-divider: url(&#34;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='%23525252'/%3E%3C/svg%3E&#34;);" aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="#!">Home</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Library</li>
+    </ol>
+  </nav>
+</x-example>
+<p>Remove the divider with an empty string.</p>
+<x-example>
+  <nav style="--bs-breadcrumb-divider: '';" aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="#!">Home</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Library</li>
+    </ol>
+  </nav>
+</x-example>
+<p>
+  To change the default for a whole build, set <code>$breadcrumb-divider</code> in Sass before importing
+  Bitlariat. Set <code>$breadcrumb-divider-flipped</code> too if you compile an RTL build and the glyph points
+  one way.
+</p>
+<x-code lang="scss">
+$breadcrumb-divider: quote("/");   // default
+$breadcrumb-divider: quote(">");
+$breadcrumb-divider: none;         // no divider
+</x-code>
+
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+  <li>Wrap the list in <code>&lt;nav aria-label="breadcrumb"&gt;</code> so screen readers announce it as a navigation landmark.</li>
+  <li>Put <code>aria-current="page"</code> on the last item. The <code>.active</code> class only styles it.</li>
+  <li>Dividers are generated content. Screen readers do not read them and they are not copied.</li>
+</ul>
+
+<h2 id="css">CSS</h2>
+<h3 id="css-variables">Variables</h3>
+<p>All of Bootstrap's <code>--bs-breadcrumb-*</code> variables apply.</p>
+<x-code lang="scss">
+.breadcrumb {
+  --bs-breadcrumb-padding-x: 0;
+  --bs-breadcrumb-padding-y: 0;
+  --bs-breadcrumb-margin-bottom: 1rem;
+  --bs-breadcrumb-divider-color: var(--bs-secondary-color);
+  --bs-breadcrumb-item-padding-x: 0.5rem;
+  --bs-breadcrumb-item-active-color: var(--bs-secondary-color);
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+  content: var(--bs-breadcrumb-divider, "/");
+}
+</x-code>

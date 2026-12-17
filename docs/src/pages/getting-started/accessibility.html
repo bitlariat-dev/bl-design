@@ -1,0 +1,224 @@
+<!--
+title: Accessibility
+description: What native elements give you, what Bitlariat adds, and what you still have to do yourself.
+section: Getting started
+order: 3
+-->
+<x-toc></x-toc>
+
+<h2 id="native-semantics">Native semantics</h2>
+<p>
+  Stock Bootstrap builds its interactive parts from <code>&lt;div&gt;</code> elements and adds roles and states with
+  ARIA and JavaScript. Bitlariat starts from the element that already has the right role. The browser provides
+  the role, the state and the keyboard handling.
+</p>
+<table class="table table-sm align-middle">
+  <thead>
+    <tr><th scope="col">Pattern</th><th scope="col">Element</th><th scope="col">What the browser provides</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Collapse, accordion, dropdown</td><td><code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code></td><td>Button role on the summary, expanded state, Space and Enter, exclusive groups via <code>name</code></td></tr>
+    <tr><td>Modal</td><td><code>&lt;dialog&gt;</code></td><td>Dialog role, Escape, top layer, <code>::backdrop</code>; inert page and focus trap with <code>command="show-modal"</code></td></tr>
+    <tr><td>Alert dismiss</td><td><code>&lt;dialog open&gt;</code> and <code>&lt;form method="dialog"&gt;</code></td><td>A real submit button; the alert leaves the accessibility tree when closed</td></tr>
+    <tr><td>Tabs, pills</td><td>Radio inputs and labels</td><td>Arrow-key selection, one tab stop for the list, checked state</td></tr>
+    <tr><td>Navbar toggle, button toggle</td><td>Checkbox and label</td><td>Space toggles, checked state announced</td></tr>
+    <tr><td>Offcanvas, popover, toast</td><td>Popover API</td><td>Top layer, light-dismiss and Escape (auto popovers), <code>autofocus</code> on open</td></tr>
+    <tr><td>Carousel</td><td>Scroll-snap track</td><td>Native scrolling, arrow keys when the track has focus, generated scroll buttons where supported</td></tr>
+    <tr><td>Form validation</td><td><code>:user-invalid</code> and <code>:user-valid</code></td><td>Constraint validation, native error messages, no red fields before the user types</td></tr>
+  </tbody>
+</table>
+<p>
+  You still write the names. Give every dialog an <code>aria-labelledby</code>, every icon-only button an
+  <code>aria-label</code> or <code>.visually-hidden</code> text, and every form control a <code>&lt;label&gt;</code>.
+</p>
+
+<h2 id="keyboard">Keyboard behaviour</h2>
+<p>No key handling is scripted. These are the keys each component answers to.</p>
+<table class="table table-sm align-middle">
+  <thead>
+    <tr><th scope="col">Component</th><th scope="col">Keys</th><th scope="col">Notes</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><a href="../components/collapse.html">Collapse</a>, <a href="../components/accordion.html">Accordion</a></td><td>Tab to the summary; Space or Enter toggles</td><td>An exclusive accordion closes the open item when another opens</td></tr>
+    <tr><td><a href="../components/dropdowns.html">Dropdown</a> (<code>&lt;details&gt;</code>)</td><td>Space or Enter opens; Tab moves through the items; Space or Enter on the summary closes</td><td>No Escape. Use the <code>popover</code> variant for Escape and light-dismiss</td></tr>
+    <tr><td><a href="../components/dropdowns.html">Dropdown</a> (<code>popover</code>)</td><td>Enter opens; Tab moves through the items; Escape closes</td><td>Focus returns to the button</td></tr>
+    <tr><td><a href="../components/navs-tabs.html">Tabs</a></td><td>Tab lands on the selected tab; arrow keys move the selection and switch the pane</td><td>One tab stop, as in the WAI-ARIA tabs pattern</td></tr>
+    <tr><td><a href="../components/navbar.html">Navbar toggler</a></td><td>Space toggles the menu</td><td>The hidden checkbox has focus; its label shows the ring</td></tr>
+    <tr><td><a href="../components/modal.html">Modal</a></td><td>Escape closes; Tab cycles the controls</td><td>Focus trap and inert page only with <code>command="show-modal"</code></td></tr>
+    <tr><td><a href="../components/offcanvas.html">Offcanvas</a></td><td>Escape closes</td><td><code>popover="manual"</code> turns Escape off</td></tr>
+    <tr><td><a href="../components/popovers.html">Popover</a></td><td>Enter on the trigger opens; Escape closes</td><td>Put <code>autofocus</code> on the first control inside</td></tr>
+    <tr><td><a href="../components/toasts.html">Toast</a></td><td>Tab to the close button; Enter or Space</td><td><code>popover="manual"</code>, so Escape does not close it</td></tr>
+    <tr><td><a href="../components/tooltips.html">Tooltip</a></td><td>Shows on <code>:focus-visible</code></td><td>Keep the host a button, link or input so it can take focus</td></tr>
+    <tr><td><a href="../components/carousel.html">Carousel</a></td><td>Arrow keys scroll the focused track; indicator links are tab stops</td><td>Add <code>tabindex="0"</code> to <code>.carousel-inner</code> if nothing inside is focusable</td></tr>
+    <tr><td><a href="../components/buttons.html">Button toggle</a></td><td>Space toggles a checkbox; arrow keys move within a radio group</td><td><code>.btn-check</code> is Bootstrap's own markup</td></tr>
+    <tr><td><a href="../components/alerts.html">Alert dismiss</a></td><td>Enter or Space on the close button</td><td>A submit button in a <code>method="dialog"</code> form</td></tr>
+  </tbody>
+</table>
+<p>Try the radio tabs. Tab into the list, then use the arrow keys.</p>
+<x-example>
+  <div class="tabs">
+    <ul class="nav nav-tabs" role="tablist">
+      <li class="nav-item">
+        <input type="radio" class="nav-check" name="a11y-tabs" id="a11y-tab-home" checked />
+        <label class="nav-link" for="a11y-tab-home">Home</label>
+      </li>
+      <li class="nav-item">
+        <input type="radio" class="nav-check" name="a11y-tabs" id="a11y-tab-profile" />
+        <label class="nav-link" for="a11y-tab-profile">Profile</label>
+      </li>
+      <li class="nav-item">
+        <input type="radio" class="nav-check" name="a11y-tabs" id="a11y-tab-contact" />
+        <label class="nav-link" for="a11y-tab-contact">Contact</label>
+      </li>
+    </ul>
+    <div class="tab-content pt-3">
+      <div class="tab-pane">Content for the home tab.</div>
+      <div class="tab-pane">Content for the profile tab.</div>
+      <div class="tab-pane">Content for the contact tab.</div>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="focus-rings">Focus rings</h2>
+<p>
+  The focus indicator is two solid rings: a 2 px gap in the page background, then a 3 px ring in
+  <code>--bs-focus-ring-color</code>. That colour is <code>#000</code> in light mode and <code>#fff</code> in dark,
+  so the ring shows on any fill, including a black button. Buttons, inputs, selects, checks and the
+  <code>.focus-ring</code> helper all use it. The hidden radios and checkboxes behind tabs and the navbar toggler
+  pass the ring to their label.
+</p>
+<x-code lang="css">
+:root {
+  --bs-focus-ring-width: 0.1875rem;
+  --bs-focus-ring-opacity: 1;
+  --bs-focus-ring-color: #000; /* #fff in dark mode */
+}
+.btn {
+  --bs-btn-focus-box-shadow: 0 0 0 0.125rem var(--bs-body-bg), 0 0 0 0.3125rem var(--bs-focus-ring-color);
+}
+</x-code>
+<x-example class="d-flex flex-wrap gap-3 align-items-center">
+  <button type="button" class="btn btn-primary">Tab to me</button>
+  <button type="button" class="btn btn-outline-secondary">Then me</button>
+  <input type="text" class="form-control w-auto" aria-label="Example input" placeholder="Then the input" />
+  <a class="focus-ring focus-ring-info py-1 px-2" href="#!">Custom focus ring</a>
+</x-example>
+<p>
+  Buttons use <code>:focus-visible</code>, so the ring appears for keyboard users and not on mouse clicks.
+  <code>.focus-ring-{color}</code> exists for every theme colour. See <a href="../helpers/focus-ring.html">Focus ring</a>.
+</p>
+
+<h2 id="forced-colors">Forced colors</h2>
+<p>
+  Windows high contrast mode drops <code>box-shadow</code>, which would remove Bootstrap's focus indicator. Under
+  <code>@media (forced-colors: active)</code>, Bitlariat sets a 3 px <code>CanvasText</code> outline on
+  <code>:focus-visible</code>. It also gives buttons, checks, nav links, page links, badges, dropdown menus,
+  popovers, toasts, modals and offcanvas a <code>CanvasText</code> border, and paints icons in
+  <code>CanvasText</code>.
+</p>
+
+<h2 id="reduced-motion">Reduced motion</h2>
+<p>
+  Under <code>prefers-reduced-motion: reduce</code>, Bitlariat sets <code>--bs-transition-base</code>,
+  <code>--bs-transition-fade</code> and <code>--bs-transition-collapse</code> to <code>none</code> and turns off smooth
+  scrolling. Component transitions drop out through Bootstrap's <code>transition()</code> mixin. Spinners keep
+  Bootstrap's slowed 1.5s cycle so they still signal loading.
+</p>
+<x-code lang="css">
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  [data-bs-theme] {
+    --bs-transition-base: none;
+    --bs-transition-fade: none;
+    --bs-transition-collapse: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+</x-code>
+<p>
+  Your own transitions follow the same rules if
+  you use <code>var(--bs-transition-base)</code> or the <code>.transition-*</code> utilities.
+</p>
+
+<h2 id="color-contrast">Color contrast</h2>
+<p>
+  The test suite checks each text colour against the page background in both modes and fails below 4.5:1. It
+  covers <code>--bs-body-color</code>, <code>--bs-secondary-color</code>, <code>--bs-tertiary-color</code>,
+  <code>--bs-link-color</code> and every <code>--bs-*-text-emphasis</code>. It also checks that primary, secondary,
+  success, info and danger reach 4.5:1 as text on white.
+</p>
+<ul>
+  <li>Body text is <code>#000</code> on <code>#fff</code> (21:1), and <code>#fff</code> on <code>#000</code> in dark mode.</li>
+  <li>Secondary and tertiary text are solid <code>#525252</code> (7.8:1), not translucent. In dark mode they are <code>#a3a3a3</code>.</li>
+  <li>Warning (<code>#ffd000</code>) is a fill colour only. Text on it is black. Use <code>.text-warning-emphasis</code> for warning text.</li>
+  <li>In dark mode, <code>.text-success</code>, <code>.text-info</code>, <code>.text-danger</code> and the matching outline buttons and links use lighter shades so they stay readable on black.</li>
+  <li>Input borders use <code>--bs-secondary-color</code>, above the 3:1 non-text contrast minimum.</li>
+</ul>
+<x-example>
+  <p class="text-secondary mb-2">.text-secondary on the page background</p>
+  <p class="text-danger mb-2">.text-danger on the page background</p>
+  <p class="text-warning-emphasis mb-2">.text-warning-emphasis on the page background</p>
+  <p class="mb-0"><span class="badge text-bg-warning">Warning</span> <span class="badge text-bg-info">Info</span> <span class="badge text-bg-dark">Dark</span></p>
+</x-example>
+<p>Full colour values are on <a href="../customize/color.html">Color</a>.</p>
+
+<h2 id="links">Link underlines</h2>
+<p>
+  Links are underlined by default with a 0.15 em offset. Links without a class inside <code>p</code>,
+  <code>li</code>, <code>td</code> and <code>dd</code> keep the underline even if a utility removes it elsewhere,
+  so colour is never the only cue in running text.
+</p>
+
+<h2 id="skip-links">Skip links</h2>
+<p>
+  Every docs page starts with a skip link. Bootstrap's <code>.visually-hidden-focusable</code> hides it until it
+  receives focus. Press Tab once at the top of this page to see it.
+</p>
+<x-example>
+  <a class="visually-hidden-focusable" href="#a11y-skip-target">Skip to the results</a>
+  <p>Tab into this example and the link appears.</p>
+  <div id="a11y-skip-target" tabindex="-1" class="p-3 border">The results start here.</div>
+</x-example>
+<x-code lang="html">
+<body>
+  <a class="visually-hidden-focusable" href="#main">Skip to main content</a>
+  ...
+  <main id="main">...</main>
+</body>
+</x-code>
+<p>Give the target <code>tabindex="-1"</code> when it is not a landmark, so focus lands on it. See <a href="../helpers/visually-hidden.html">Visually hidden</a>.</p>
+
+<h2 id="autofocus">Autofocus inside popovers</h2>
+<p>
+  When a popover, offcanvas or modal opens, the browser moves focus to the first <code>autofocus</code> element
+  inside it. When it closes, focus returns to the button that opened it. Without <code>autofocus</code>, a keyboard
+  user has to Tab across the page to reach the overlay.
+</p>
+<x-example>
+  <button type="button" class="btn btn-outline-primary" popovertarget="a11y-pop">Search</button>
+  <div class="popover fade" popover id="a11y-pop" data-bs-placement="bottom">
+    <div class="popover-arrow"></div>
+    <h3 class="popover-header">Search</h3>
+    <div class="popover-body">
+      <label class="form-label" for="a11y-pop-query">Query</label>
+      <input type="search" class="form-control form-control-sm" id="a11y-pop-query" autofocus placeholder="Type a name" />
+    </div>
+  </div>
+</x-example>
+<x-callout type="info">
+  Browsers honour one <code>autofocus</code> at page load. Elements inside a closed popover are not rendered, so
+  the browser skips them at load and focuses them when their popover opens. You can use <code>autofocus</code>
+  inside several overlays on one page.
+</x-callout>
+
+<h2 id="checklist">Checklist</h2>
+<ul>
+  <li>Every <code>&lt;dialog&gt;</code> and offcanvas has <code>aria-labelledby</code> or <code>aria-label</code>.</li>
+  <li>Every icon is <code>aria-hidden="true"</code>, and its control has a text name.</li>
+  <li>Toasts carry <code>role="status"</code>, or <code>role="alert"</code> for urgent ones.</li>
+  <li>Tooltip text is CSS-generated and hidden until hover or focus. Put essential information in visible text or <code>aria-label</code>.</li>
+  <li>One interactive element per <code>&lt;summary&gt;</code>. Do not nest a button inside it.</li>
+  <li>Test with the OS in dark mode, with reduced motion on, and with forced colors on.</li>
+</ul>

@@ -1,0 +1,121 @@
+<!--
+title: Badge
+description: Small count and labeling components in the eight theme colours, with square corners.
+section: Components
+order: 12
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  Badges are CSS only in upstream Bootstrap and stay that way here. Bitlariat changes two things. Corners are
+  square (<code>--bs-border-radius</code> is 0) and the font weight is 700.
+</p>
+
+<h2 id="examples">Examples</h2>
+<p>
+  Badges size themselves relative to their parent (<code>0.75em</code>), so they fit any heading level.
+</p>
+<x-example>
+  <h1>Example heading <span class="badge text-bg-secondary">New</span></h1>
+  <h2>Example heading <span class="badge text-bg-secondary">New</span></h2>
+  <h3>Example heading <span class="badge text-bg-secondary">New</span></h3>
+  <h4>Example heading <span class="badge text-bg-secondary">New</span></h4>
+  <h5>Example heading <span class="badge text-bg-secondary">New</span></h5>
+  <h6>Example heading <span class="badge text-bg-secondary">New</span></h6>
+</x-example>
+
+<h2 id="buttons">Buttons</h2>
+<p>Badges work as counters inside links and buttons.</p>
+<x-example>
+  <button type="button" class="btn btn-primary">
+    Notifications <span class="badge text-bg-secondary">4</span>
+  </button>
+</x-example>
+<p>
+  A number alone means little to a screen reader. Add context with a <code>.visually-hidden</code> span.
+</p>
+<x-example>
+  <button type="button" class="btn btn-secondary">
+    Inbox <span class="badge text-bg-light">9</span>
+    <span class="visually-hidden">unread messages</span>
+  </button>
+</x-example>
+
+<h2 id="positioned">Positioned</h2>
+<p>
+  Use <a href="../utilities/position.html">position utilities</a> to place a badge in the corner of a link or
+  button.
+</p>
+<x-example>
+  <button type="button" class="btn btn-primary position-relative">
+    Inbox
+    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger">
+      99+
+      <span class="visually-hidden">unread messages</span>
+    </span>
+  </button>
+</x-example>
+<p>
+  For an indicator without a count, drop the text and use <code>.p-2</code> with a border.
+</p>
+<x-example>
+  <button type="button" class="btn btn-primary position-relative">
+    Profile
+    <span class="position-absolute top-0 start-100 translate-middle p-2 bg-danger border border-light rounded-circle">
+      <span class="visually-hidden">New alerts</span>
+    </span>
+  </button>
+</x-example>
+
+<h2 id="background-colors">Background colors</h2>
+<p>
+  <code>.text-bg-{color}</code> sets a background and a contrasting text colour in one class. Bootstrap picks
+  the text colour at build time, so check contrast if you change a background.
+</p>
+<x-example>
+  <span class="badge text-bg-primary">Primary</span>
+  <span class="badge text-bg-secondary">Secondary</span>
+  <span class="badge text-bg-success">Success</span>
+  <span class="badge text-bg-danger">Danger</span>
+  <span class="badge text-bg-warning">Warning</span>
+  <span class="badge text-bg-info">Info</span>
+  <span class="badge text-bg-light">Light</span>
+  <span class="badge text-bg-dark">Dark</span>
+</x-example>
+<x-callout type="info">
+  Colour alone does not convey meaning. Make sure the badge text, or a <code>.visually-hidden</code> span, says
+  what the colour means.
+</x-callout>
+
+<h2 id="pill-badges">Pill badges</h2>
+<p>Add <code>.rounded-pill</code> for rounded ends. It overrides the square default.</p>
+<x-example>
+  <span class="badge rounded-pill text-bg-primary">Primary</span>
+  <span class="badge rounded-pill text-bg-secondary">Secondary</span>
+  <span class="badge rounded-pill text-bg-success">Success</span>
+  <span class="badge rounded-pill text-bg-danger">Danger</span>
+  <span class="badge rounded-pill text-bg-warning">Warning</span>
+  <span class="badge rounded-pill text-bg-info">Info</span>
+  <span class="badge rounded-pill text-bg-light">Light</span>
+  <span class="badge rounded-pill text-bg-dark">Dark</span>
+</x-example>
+
+<h2 id="css">CSS</h2>
+<h3 id="css-variables">Variables</h3>
+<p>All of Bootstrap's <code>--bs-badge-*</code> variables apply.</p>
+<x-code lang="scss">
+.badge {
+  --bs-badge-padding-x: 0.65em;
+  --bs-badge-padding-y: 0.35em;
+  --bs-badge-font-size: 0.75em;
+  --bs-badge-font-weight: 700;                          // $badge-font-weight
+  --bs-badge-color: #fff;
+  --bs-badge-border-radius: var(--bs-border-radius);    // 0
+}
+</x-code>
+<p>
+  <code>.badge</code> has no background of its own. Pair it with <code>.text-bg-*</code>, or with
+  <code>.bg-*</code> and a <code>.text-*</code> utility. See
+  <a href="../helpers/color-background.html">Color and background</a>.
+</p>

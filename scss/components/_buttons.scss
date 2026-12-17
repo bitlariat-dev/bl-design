@@ -1,0 +1,19 @@
+// Bootstrap darkens a button on hover by shading its fill 15%. Black shaded
+// is still black, so black and white buttons get explicit gray steps.
+
+.btn-primary,
+.btn-dark {
+  --#{$prefix}btn-hover-bg: #{$bl-gray-800};
+  --#{$prefix}btn-hover-border-color: #{$bl-gray-800};
+  --#{$prefix}btn-active-bg: #{$bl-gray-700};
+  --#{$prefix}btn-active-border-color: #{$bl-gray-700};
+}
+
+@include color-mode(dark) {
+  .btn-primary {
+    --#{$prefix}btn-hover-bg: #{$bl-gray-300};
+    --#{$prefix}btn-hover-border-color: #{$bl-gray-300};
+    --#{$prefix}btn-active-bg: #{$bl-gray-400};
+    --#{$prefix}btn-active-border-color: #{$bl-gray-400};
+  }
+}

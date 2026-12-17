@@ -1,0 +1,101 @@
+<!--
+title: Shadows
+description: Add or remove shadows to elements with box-shadow utilities.
+section: Utilities
+order: 14
+-->
+<x-toc></x-toc>
+
+<h2 id="examples">Examples</h2>
+<p>
+  Shadows on components are off by default in Bitlariat (<code>$enable-shadows: false</code>), and no
+  component sets one of its own. Add or remove a shadow with the <code>box-shadow</code> utility classes.
+  There are four: <code>.shadow-none</code> and three sizes.
+</p>
+<x-example>
+  <div class="shadow-none p-3 mb-5 bg-body-tertiary">No shadow</div>
+  <div class="shadow-sm p-3 mb-5 bg-body">Small shadow</div>
+  <div class="shadow p-3 mb-5 bg-body">Regular shadow</div>
+  <div class="shadow-lg p-3 mb-0 bg-body">Larger shadow</div>
+</x-example>
+
+<h2 id="dark-mode">Dark mode</h2>
+<p>
+  A drop shadow on a black page is invisible. In dark mode Bitlariat replaces the three shadow variables with
+  1px white hairlines at increasing opacity. The utilities read the variables, so the switch needs no extra
+  class.
+</p>
+<x-example>
+  <div data-bs-theme="dark" class="p-4 bg-body text-body">
+    <div class="shadow-sm p-3 mb-4 bg-body">Small shadow, dark</div>
+    <div class="shadow p-3 mb-4 bg-body">Regular shadow, dark</div>
+    <div class="shadow-lg p-3 bg-body">Larger shadow, dark</div>
+  </div>
+</x-example>
+<table class="table">
+  <thead>
+    <tr><th scope="col">Class</th><th scope="col">Variable</th><th scope="col">Light</th><th scope="col">Dark</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>.shadow-sm</code></td><td><code>--bs-box-shadow-sm</code></td><td><code>0 1px 2px rgba(0, 0, 0, .12)</code></td><td><code>0 0 0 1px rgba(255, 255, 255, .15)</code></td></tr>
+    <tr><td><code>.shadow</code></td><td><code>--bs-box-shadow</code></td><td><code>0 2px 8px rgba(0, 0, 0, .16)</code></td><td><code>0 0 0 1px rgba(255, 255, 255, .2)</code></td></tr>
+    <tr><td><code>.shadow-lg</code></td><td><code>--bs-box-shadow-lg</code></td><td><code>0 8px 24px rgba(0, 0, 0, .2)</code></td><td><code>0 0 0 1px rgba(255, 255, 255, .25)</code></td></tr>
+    <tr><td><code>.shadow-none</code></td><td></td><td><code>none</code></td><td><code>none</code></td></tr>
+  </tbody>
+</table>
+
+<h2 id="css">CSS</h2>
+
+<h3 id="variables">Variables</h3>
+<p>
+  The token layer aliases the three variables as <code>--shadow-sm</code>, <code>--shadow-md</code> and
+  <code>--shadow-lg</code>. Override the <code>--bs-box-shadow*</code> variables on any element to change every
+  shadow inside it.
+</p>
+<x-code lang="css">
+:root, [data-bs-theme="light"] {
+  --bs-box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+  --bs-box-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.12);
+  --bs-box-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.2);
+  --shadow-sm: var(--bs-box-shadow-sm);
+  --shadow-md: var(--bs-box-shadow);
+  --shadow-lg: var(--bs-box-shadow-lg);
+}
+[data-bs-theme="dark"] {
+  --bs-box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+  --bs-box-shadow-sm: 0 0 0 1px rgba(255, 255, 255, 0.15);
+  --bs-box-shadow-lg: 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+</x-code>
+
+<h3 id="sass-variables">Sass variables</h3>
+<x-code lang="scss">
+// scss/_palette.scss
+$bl-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.12);
+$bl-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.16);
+$bl-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.2);
+$bl-shadow-sm-dark: 0 0 0 1px rgba(255, 255, 255, 0.15);
+$bl-shadow-md-dark: 0 0 0 1px rgba(255, 255, 255, 0.2);
+$bl-shadow-lg-dark: 0 0 0 1px rgba(255, 255, 255, 0.25);
+
+// scss/_variables.scss
+$box-shadow: $bl-shadow-md;
+$box-shadow-sm: $bl-shadow-sm;
+$box-shadow-lg: $bl-shadow-lg;
+$box-shadow-inset: none;
+</x-code>
+
+<h3 id="sass-utilities-api">Sass utilities API</h3>
+<p>Shadow utilities are declared in Bootstrap's <code>scss/_utilities.scss</code>. See the <a href="api.html">utility API</a>.</p>
+<x-code lang="scss">
+"shadow": (
+  property: box-shadow,
+  class: shadow,
+  values: (
+    null: var(--#{$prefix}box-shadow),
+    sm: var(--#{$prefix}box-shadow-sm),
+    lg: var(--#{$prefix}box-shadow-lg),
+    none: none,
+  )
+),
+</x-code>

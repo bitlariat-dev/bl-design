@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Upstream Bootstrap markup + Bootstrap's own JS + bitlariat.css.
+     Driven by scripts/e2e.mjs with JavaScript enabled. Not part of the docs. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bootstrap JS compatibility</title>
+<link rel="stylesheet" href="../dist/bitlariat.css">
+</head>
+<body class="p-3">
+<main>
+  <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#c1" aria-expanded="false" aria-controls="c1">Toggle collapse</button>
+  <div class="collapse" id="c1"><div class="card card-body">Collapse content</div></div>
+
+  <div class="dropdown mt-3">
+    <button class="btn btn-secondary dropdown-toggle" type="button" id="dd1" data-bs-toggle="dropdown" aria-expanded="false">Dropdown button</button>
+    <ul class="dropdown-menu" aria-labelledby="dd1">
+      <li><a class="dropdown-item" href="#!">Action</a></li>
+      <li><a class="dropdown-item" href="#!">Another action</a></li>
+    </ul>
+  </div>
+
+  <button type="button" class="btn btn-primary mt-3" id="m1-open" data-bs-toggle="modal" data-bs-target="#m1">Launch modal</button>
+  <div class="modal fade" id="m1" tabindex="-1" aria-labelledby="m1-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header"><h1 class="modal-title fs-5" id="m1-title">Modal title</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body">Woo-hoo, you're reading this text in a modal!</div>
+      </div>
+    </div>
+  </div>
+
+  <ul class="nav nav-tabs mt-3" role="tablist">
+    <li class="nav-item" role="presentation"><button class="nav-link active" id="t1" data-bs-toggle="tab" data-bs-target="#p1" type="button" role="tab">Home</button></li>
+    <li class="nav-item" role="presentation"><button class="nav-link" id="t2" data-bs-toggle="tab" data-bs-target="#p2" type="button" role="tab">Profile</button></li>
+  </ul>
+  <div class="tab-content">
+    <div class="tab-pane fade show active" id="p1" role="tabpanel">Home pane</div>
+    <div class="tab-pane fade" id="p2" role="tabpanel">Profile pane</div>
+  </div>
+
+  <button type="button" class="btn btn-secondary mt-3" id="tip1" data-bs-toggle="tooltip" data-bs-title="Tooltip on top">Tooltip on top</button>
+
+  <button class="btn btn-primary mt-3" type="button" id="oc1-open" data-bs-toggle="offcanvas" data-bs-target="#oc1" aria-controls="oc1">Offcanvas</button>
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="oc1" aria-labelledby="oc1-title">
+    <div class="offcanvas-header"><h5 class="offcanvas-title" id="oc1-title">Offcanvas</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
+    <div class="offcanvas-body">Content for the offcanvas goes here.</div>
+  </div>
+
+  <div id="car1" class="carousel slide mt-3" data-bs-ride="false" style="max-width: 400px">
+    <div class="carousel-inner">
+      <div class="carousel-item active"><div class="bg-dark text-white p-5">First slide</div></div>
+      <div class="carousel-item"><div class="bg-secondary text-white p-5">Second slide</div></div>
+    </div>
+    <button class="carousel-control-next" type="button" data-bs-target="#car1" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Next</span></button>
+  </div>
+</main>
+<script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => new bootstrap.Tooltip(el));
+</script>
+</body>
+</html>

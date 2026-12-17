@@ -1,0 +1,471 @@
+<!--
+title: Reboot
+description: Element-level defaults. Bootstrap's Reboot, run on Bitlariat's neutral colours and system fonts.
+section: Content
+order: 1
+-->
+<x-toc></x-toc>
+
+<h2 id="approach">Approach</h2>
+<p>
+  Reboot builds on Normalize. It gives many HTML elements opinionated styles using element selectors only.
+  Classes do the rest. For example, Reboot sets <code>margin</code> defaults on headings and lists, and
+  leaves further styling to classes.
+</p>
+<p>The rules are the same as in Bootstrap:</p>
+<ul>
+  <li>Use <code>rem</code>s instead of <code>em</code>s for scalable component spacing.</li>
+  <li>Avoid <code>margin-top</code>. Vertical margins can collapse. One direction of <code>margin</code> is simpler to reason about.</li>
+  <li>Block elements use <code>rem</code>s for <code>margin</code>s, so they scale across device sizes.</li>
+  <li>Keep <code>font</code>-related declarations to a minimum. Use <code>inherit</code> where possible.</li>
+</ul>
+
+<h2 id="what-bitlariat-changes">What Bitlariat changes</h2>
+<p>
+  Bitlariat does not edit Reboot's rules. It changes the variables they read, in
+  <code>scss/_variables.scss</code> and <code>scss/_variables-dark.scss</code>.
+</p>
+<table class="table">
+  <thead><tr><th scope="col">Element</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+  <tbody>
+    <tr><td><code>body</code> background</td><td><code>#fff</code></td><td><code>#000</code></td></tr>
+    <tr><td><code>body</code> text</td><td><code>#000</code></td><td><code>#fff</code></td></tr>
+    <tr><td>Headings</td><td colspan="2">Body font (system stack), weight 700, line-height 1.2</td></tr>
+    <tr><td><code>a</code></td><td><code>#000</code>, <code>#404040</code> on hover</td><td><code>#fff</code>, <code>#d4d4d4</code> on hover</td></tr>
+    <tr><td><code>mark</code></td><td colspan="2"><code>#ffd000</code> background, <code>#000</code> text</td></tr>
+    <tr><td><code>code</code></td><td><code>#000</code></td><td><code>#fff</code></td></tr>
+    <tr><td><code>kbd</code></td><td colspan="2"><code>#fff</code> on <code>#000</code>, square corners</td></tr>
+    <tr><td>Borders (<code>hr</code>, tables)</td><td><code>#d4d4d4</code></td><td><code>#404040</code></td></tr>
+    <tr><td>Border radius</td><td colspan="2">0 everywhere</td></tr>
+  </tbody>
+</table>
+<p>
+  Links inside running text (<code>p</code>, <code>li</code>, <code>td</code>, <code>dd</code>) keep their
+  underline even when a utility removes it elsewhere. Colour alone does not mark a link.
+</p>
+
+<h2 id="css-variables">CSS variables</h2>
+<p>
+  Reboot's values are <code>--bs-*</code> custom properties on <code>:root</code>. Bitlariat declares them
+  again for dark mode under <code>[data-bs-theme=dark]</code>, the
+  <a href="../customize/color-modes.html">color mode toggle</a> and
+  <code>@media (prefers-color-scheme: dark)</code>. These are the ones Reboot reads, in light mode:
+</p>
+<x-code lang="css">
+:root, [data-bs-theme=light] {
+  --bs-body-font-family: var(--bs-font-sans-serif);
+  --bs-body-font-size: 1rem;
+  --bs-body-font-weight: 400;
+  --bs-body-line-height: 1.5;
+  --bs-body-color: #000;
+  --bs-body-bg: #fff;
+  --bs-emphasis-color: #000;
+  --bs-secondary-color: #525252;
+  --bs-heading-color: inherit;
+  --bs-link-color: #000;
+  --bs-link-hover-color: #404040;
+  --bs-link-decoration: underline;
+  --bs-code-color: #000;
+  --bs-highlight-color: #000;
+  --bs-highlight-bg: #ffd000;
+  --bs-border-width: 1px;
+  --bs-border-color: #d4d4d4;
+  --bs-border-radius: 0;
+  --bs-border-radius-sm: 0;
+}
+</x-code>
+<p>
+  The token names (<code>--color-bg</code>, <code>--color-fg</code>, <code>--color-link</code> and so on)
+  are aliases for these. See <a href="../customize/tokens.html">Tokens</a> and
+  <a href="../customize/css-variables.html">CSS variables</a>.
+</p>
+
+<h2 id="page-defaults">Page defaults</h2>
+<p>Reboot updates <code>&lt;html&gt;</code> and <code>&lt;body&gt;</code> with page-wide defaults:</p>
+<ul>
+  <li>Every element, plus <code>*::before</code> and <code>*::after</code>, gets <code>box-sizing: border-box</code>.</li>
+  <li>No base <code>font-size</code> is set on <code>&lt;html&gt;</code>. Reboot assumes the browser default of <code>16px</code> and sets <code>font-size: 1rem</code> on <code>&lt;body&gt;</code>.</li>
+  <li><code>&lt;body&gt;</code> sets the global <code>font-family</code>, <code>font-weight</code>, <code>line-height</code> and <code>color</code>, and the page background.</li>
+  <li><code>:root</code> gets <code>scroll-behavior: smooth</code> for users who have not asked for reduced motion.</li>
+</ul>
+
+<h2 id="native-font-stack">Native font stack</h2>
+<p>
+  Bitlariat uses the system font stack and loads no web fonts. Text renders in the font each operating
+  system ships with.
+</p>
+<x-code lang="scss">
+$font-family-sans-serif:
+  system-ui,
+  -apple-system,
+  "Segoe UI",
+  Roboto,
+  "Helvetica Neue",
+  "Noto Sans",
+  "Liberation Sans",
+  Arial,
+  sans-serif,
+  "Apple Color Emoji",
+  "Segoe UI Emoji",
+  "Segoe UI Symbol",
+  "Noto Color Emoji";
+</x-code>
+<p>
+  <code>--bs-font-display</code> (alias <code>--font-display</code>) holds the same stack. It is a hook for
+  themes that want a separate display face. See <a href="../customize/theming.html">Theming</a>.
+</p>
+
+<h2 id="headings-and-paragraphs">Headings and paragraphs</h2>
+<p>
+  Headings have no top margin, a <code>.5rem</code> bottom margin and a line-height of 1.2. They use the
+  body font at weight 700. Paragraphs have no top margin and a <code>1rem</code> bottom margin. h1 to h4
+  scale down below 1200px through RFS.
+</p>
+<x-example>
+  <h1>h1. Bootstrap heading</h1>
+  <h2>h2. Bootstrap heading</h2>
+  <h3>h3. Bootstrap heading</h3>
+  <h4>h4. Bootstrap heading</h4>
+  <h5>h5. Bootstrap heading</h5>
+  <h6>h6. Bootstrap heading</h6>
+  <p>This is an example paragraph.</p>
+</x-example>
+
+<h2 id="lists">Lists</h2>
+<p>
+  <code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code> and <code>&lt;dl&gt;</code> have no
+  <code>margin-top</code> and a <code>margin-bottom: 1rem</code>. Nested lists have no
+  <code>margin-bottom</code>. <code>&lt;ul&gt;</code> and <code>&lt;ol&gt;</code> have <code>2rem</code> of
+  left padding.
+</p>
+<x-example>
+  <ul>
+    <li>All lists have their top margin removed</li>
+    <li>And their bottom margin normalized</li>
+    <li>Nested lists have no bottom margin
+      <ul>
+        <li>This way they have a more even appearance</li>
+        <li>Particularly when followed by more list items</li>
+      </ul>
+    </li>
+    <li>The left padding has also been reset</li>
+  </ul>
+  <ol>
+    <li>Here's an ordered list</li>
+    <li>With a few list items</li>
+    <li>It has the same overall look</li>
+    <li>As the previous unordered list</li>
+  </ol>
+</x-example>
+<p>
+  Description lists have updated <code>margin</code>s. <code>&lt;dd&gt;</code>s reset
+  <code>margin-left</code> to <code>0</code> and add <code>margin-bottom: .5rem</code>.
+  <code>&lt;dt&gt;</code>s are <strong>bold</strong>.
+</p>
+<x-example>
+  <dl>
+    <dt>Description lists</dt>
+    <dd>A description list is perfect for defining terms.</dd>
+    <dt>Term</dt>
+    <dd>Definition for the term.</dd>
+    <dd>A second definition for the same term.</dd>
+    <dt>Another term</dt>
+    <dd>Definition for this other term.</dd>
+  </dl>
+</x-example>
+
+<h2 id="inline-code">Inline code</h2>
+<p>
+  Wrap inline snippets of code with <code>&lt;code&gt;</code>. Escape HTML angle brackets. Code uses
+  <code>--bs-code-color</code>, which is the body colour in Bitlariat. The monospace font sets it apart.
+</p>
+<x-example>
+  For example, <code>&lt;section&gt;</code> should be wrapped as inline.
+</x-example>
+
+<h2 id="code-blocks">Code blocks</h2>
+<p>
+  Use <code>&lt;pre&gt;</code> for multiple lines of code. Escape any angle brackets in the code. Reboot
+  removes the <code>margin-top</code> of <code>&lt;pre&gt;</code> and uses <code>rem</code> units for its
+  <code>margin-bottom</code>. Long lines scroll horizontally.
+</p>
+<x-example>
+  <pre><code>&lt;p&gt;Sample text here...&lt;/p&gt;
+&lt;p&gt;And another line of sample text here...&lt;/p&gt;</code></pre>
+</x-example>
+
+<h2 id="variables">Variables</h2>
+<p>Use the <code>&lt;var&gt;</code> tag for variables.</p>
+<x-example>
+  <var>y</var> = <var>m</var><var>x</var> + <var>b</var>
+</x-example>
+
+<h2 id="user-input">User input</h2>
+<p>
+  Use <code>&lt;kbd&gt;</code> for input that is typically entered with a keyboard. It renders white on
+  black with square corners.
+</p>
+<x-example>
+  To switch directories, type <kbd>cd</kbd> followed by the name of the directory.<br>
+  To edit settings, press <kbd><kbd>Ctrl</kbd> + <kbd>,</kbd></kbd>
+</x-example>
+
+<h2 id="sample-output">Sample output</h2>
+<p>Use the <code>&lt;samp&gt;</code> tag for sample output from a program.</p>
+<x-example>
+  <samp>This text is meant to be treated as sample output from a computer program.</samp>
+</x-example>
+
+<h2 id="tables">Tables</h2>
+<p>
+  Reboot styles <code>&lt;caption&gt;</code>s, collapses borders and sets a consistent
+  <code>text-align</code>. Captions use <code>--bs-secondary-color</code>. The
+  <a href="tables.html"><code>.table</code> class</a> adds borders, padding and more.
+</p>
+<x-example>
+  <table>
+    <caption>This is an example table, and this is its caption to describe the contents.</caption>
+    <thead>
+      <tr>
+        <th>Table heading</th>
+        <th>Table heading</th>
+        <th>Table heading</th>
+        <th>Table heading</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Table cell</td>
+        <td>Table cell</td>
+        <td>Table cell</td>
+        <td>Table cell</td>
+      </tr>
+      <tr>
+        <td>Table cell</td>
+        <td>Table cell</td>
+        <td>Table cell</td>
+        <td>Table cell</td>
+      </tr>
+      <tr>
+        <td>Table cell</td>
+        <td>Table cell</td>
+        <td>Table cell</td>
+        <td>Table cell</td>
+      </tr>
+    </tbody>
+  </table>
+</x-example>
+
+<h2 id="forms">Forms</h2>
+<p>Reboot simplifies the base styles of several form elements. The main changes:</p>
+<ul>
+  <li><code>&lt;fieldset&gt;</code>s have no borders, padding or margin. Use them as wrappers for single inputs or groups of inputs.</li>
+  <li><code>&lt;legend&gt;</code>s are restyled to display as a heading.</li>
+  <li><code>&lt;label&gt;</code>s are <code>display: inline-block</code> so they can take a <code>margin</code>.</li>
+  <li>Normalize handles most of <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code> and <code>&lt;button&gt;</code>. Reboot also removes their <code>margin</code> and sets <code>line-height: inherit</code>.</li>
+  <li><code>&lt;textarea&gt;</code>s resize vertically only. Horizontal resizing often breaks page layout.</li>
+  <li><code>&lt;button&gt;</code>s and <code>&lt;input&gt;</code> button elements get <code>cursor: pointer</code> when <code>:not(:disabled)</code>.</li>
+</ul>
+<p>
+  The form classes add validation states through <code>:user-invalid</code> and <code>:user-valid</code>. See
+  <a href="../forms/validation.html">Validation</a>.
+</p>
+<x-example>
+  <form>
+    <fieldset>
+      <legend>Example legend</legend>
+      <p>
+        <label for="reboot-input">Example input</label>
+        <input type="text" id="reboot-input" placeholder="Example input">
+      </p>
+      <p>
+        <label for="reboot-email">Example email</label>
+        <input type="email" id="reboot-email" placeholder="test@example.com">
+      </p>
+      <p>
+        <label for="reboot-tel">Example telephone</label>
+        <input type="tel" id="reboot-tel">
+      </p>
+      <p>
+        <label for="reboot-url">Example url</label>
+        <input type="url" id="reboot-url">
+      </p>
+      <p>
+        <label for="reboot-number">Example number</label>
+        <input type="number" id="reboot-number">
+      </p>
+      <p>
+        <label for="reboot-search">Example search</label>
+        <input type="search" id="reboot-search">
+      </p>
+      <p>
+        <label for="reboot-select">Example select</label>
+        <select id="reboot-select">
+          <option value="">Choose...</option>
+          <optgroup label="Option group 1">
+            <option value="">Option 1</option>
+            <option value="">Option 2</option>
+            <option value="">Option 3</option>
+          </optgroup>
+          <optgroup label="Option group 2">
+            <option value="">Option 4</option>
+            <option value="">Option 5</option>
+            <option value="">Option 6</option>
+          </optgroup>
+        </select>
+      </p>
+      <p>
+        <label>
+          <input type="checkbox" value="">
+          Check this checkbox
+        </label>
+      </p>
+      <p>
+        <label>
+          <input type="radio" name="reboot-radio" id="reboot-radio-1" value="option1" checked>
+          Option one is this and that
+        </label>
+        <label>
+          <input type="radio" name="reboot-radio" id="reboot-radio-2" value="option2">
+          Option two is something else that's also super long to demonstrate the wrapping of these fancy form controls.
+        </label>
+        <label>
+          <input type="radio" name="reboot-radio" id="reboot-radio-3" value="option3" disabled>
+          Option three is disabled
+        </label>
+      </p>
+      <p>
+        <label for="reboot-textarea">Example textarea</label>
+        <textarea id="reboot-textarea" rows="3"></textarea>
+      </p>
+      <p>
+        <label for="reboot-date">Example date</label>
+        <input type="date" id="reboot-date">
+      </p>
+      <p>
+        <label for="reboot-time">Example time</label>
+        <input type="time" id="reboot-time">
+      </p>
+      <p>
+        <label for="reboot-output">Example output</label>
+        <output name="result" id="reboot-output">100</output>
+      </p>
+      <p>
+        <button type="submit">Button submit</button>
+        <input type="submit" value="Input submit button">
+        <input type="reset" value="Input reset button">
+        <input type="button" value="Input button">
+      </p>
+      <p>
+        <button type="submit" disabled>Button submit</button>
+        <input type="submit" value="Input submit button" disabled>
+        <input type="reset" value="Input reset button" disabled>
+        <input type="button" value="Input button" disabled>
+      </p>
+    </fieldset>
+  </form>
+</x-example>
+<p>
+  Add <code>&lt;meta name="color-scheme" content="light dark"&gt;</code> to the page, as shown in the
+  <a href="../getting-started/introduction.html">introduction</a>. Native controls then follow the colour
+  mode.
+</p>
+
+<h3 id="pointers-on-buttons">Pointers on buttons</h3>
+<p>
+  Reboot includes an enhancement for <code>role="button"</code> to change the default cursor to
+  <code>pointer</code>. Add this attribute to elements that act as buttons. Native
+  <code>&lt;button&gt;</code> elements do not need it.
+</p>
+<x-example>
+  <span role="button" tabindex="0">Non-button element button</span>
+</x-example>
+
+<h2 id="misc-elements">Misc elements</h2>
+
+<h3 id="address">Address</h3>
+<p>
+  Reboot resets the <code>font-style</code> of <code>&lt;address&gt;</code> from <code>italic</code> to
+  <code>normal</code>. <code>line-height</code> is inherited, and <code>margin-bottom: 1rem</code> is added.
+  Use <code>&lt;br&gt;</code> to keep the formatting.
+</p>
+<x-example>
+  <address>
+    <strong>ACME Corporation</strong><br>
+    1123 Fictional St,<br>
+    San Francisco, CA 94103<br>
+    <abbr title="Phone">P:</abbr> (123) 456-7890
+  </address>
+  <address>
+    <strong>Full Name</strong><br>
+    <a href="mailto:first.last@example.com">first.last@example.com</a>
+  </address>
+</x-example>
+
+<h3 id="blockquote">Blockquote</h3>
+<p>
+  Browsers give blockquotes a default <code>margin</code> of <code>1em 40px</code>. Reboot resets it to
+  <code>0 0 1rem</code>. The <a href="typography.html#blockquotes"><code>.blockquote</code></a> class adds a
+  larger font size and a footer.
+</p>
+<x-example>
+  <blockquote class="blockquote">
+    <p>A well-known quote, contained in a blockquote element.</p>
+  </blockquote>
+  <p>Someone famous in <cite title="Source Title">Source Title</cite></p>
+</x-example>
+
+<h3 id="inline-elements">Inline elements</h3>
+<p>
+  <code>&lt;abbr&gt;</code> gets a dotted underline and a help cursor so it stands out in paragraph text.
+</p>
+<x-example>
+  <abbr title="HyperText Markup Language">HTML</abbr>
+</x-example>
+
+<h3 id="summary">Summary</h3>
+<p>
+  Browsers give <code>&lt;summary&gt;</code> a <code>text</code> cursor. Reboot sets it to
+  <code>pointer</code> to show you can click it. Several Bitlariat components use
+  <code>&lt;details&gt;</code>, including <a href="../components/collapse.html">collapse</a>,
+  <a href="../components/accordion.html">accordion</a> and <a href="../components/dropdowns.html">dropdowns</a>.
+</p>
+<x-example>
+  <details>
+    <summary>Some details</summary>
+    <p>More info about the details.</p>
+  </details>
+  <details open>
+    <summary>Even more details</summary>
+    <p>Here are even more details about the details.</p>
+  </details>
+</x-example>
+
+<h3 id="horizontal-rule">Horizontal rule</h3>
+<p>
+  <code>&lt;hr&gt;</code> draws a 1px top border in the current text colour at 25% opacity, with
+  <code>1rem</code> vertical margins. Change the colour with <a href="../utilities/colors.html">colour
+  utilities</a> and the width with <a href="../utilities/borders.html">border utilities</a>.
+</p>
+<x-example>
+  <hr>
+  <div class="text-success">
+    <hr>
+  </div>
+  <hr class="border border-danger border-2 opacity-50">
+  <hr class="border border-primary border-3 opacity-75">
+</x-example>
+
+<h2 id="html5-hidden-attribute">HTML5 [hidden] attribute</h2>
+<p>
+  The global <code>[hidden]</code> attribute is styled as <code>display: none</code> by default. Reboot adds
+  <code>!important</code> so an element's own <code>display</code> cannot override it.
+</p>
+<x-code lang="html">
+<input type="text" hidden>
+</x-code>
+<x-callout type="info">
+  To hide an element visually but keep it available to screen readers, use
+  <a href="../helpers/visually-hidden.html"><code>.visually-hidden</code></a>. To hide it while keeping its
+  layout space, use the <a href="../utilities/visibility.html"><code>.invisible</code></a> utility.
+</x-callout>

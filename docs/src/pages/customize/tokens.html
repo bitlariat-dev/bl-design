@@ -1,0 +1,238 @@
+<!--
+title: Tokens
+description: The framework-neutral custom properties in scss/_tokens.scss, what each one aliases, and their values.
+section: Customize
+order: 1
+-->
+<x-toc></x-toc>
+
+<h2 id="what-tokens-are">What tokens are</h2>
+<p>
+  <code>scss/_tokens.scss</code> declares a small set of unprefixed custom properties: <code>--color-*</code>,
+  <code>--font-*</code>, <code>--line-height-*</code>, <code>--space-*</code>, <code>--radius-*</code>,
+  <code>--shadow-*</code>, <code>--duration-*</code>, <code>--ease-*</code> and <code>--z-*</code>. They are for code
+  that does not use Bootstrap's classes: web components, canvas, WebGL, or another framework.
+</p>
+<p>
+  Most tokens are aliases of Bootstrap variables, such as <code>--color-accent: var(--bs-primary)</code>. The two
+  layers always agree, including inside a <code>data-bs-theme</code> region. The rest are literal values compiled
+  from Sass.
+</p>
+<x-code lang="css">
+:root,
+[data-bs-theme="light"] {
+  --bs-primary: #000;                /* Bootstrap */
+  --color-accent: var(--bs-primary); /* token */
+}
+</x-code>
+<p>
+  All tokens are declared on <code>:root, [data-bs-theme="light"]</code>. A script reads the current value with
+  <code>getComputedStyle(document.documentElement).getPropertyValue("--color-fg")</code>.
+</p>
+
+<h2 id="color">Color</h2>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Light</th><th scope="col">Dark</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>--color-bg</code></td><td><code>var(--bs-body-bg)</code></td><td><code>#fff</code></td><td><code>#000</code></td></tr>
+    <tr><td><code>--color-bg-elevated</code></td><td><code>var(--bs-tertiary-bg)</code></td><td><code>#f2f2f2</code></td><td><code>#171717</code></td></tr>
+    <tr><td><code>--color-fg</code></td><td><code>var(--bs-body-color)</code></td><td><code>#000</code></td><td><code>#fff</code></td></tr>
+    <tr><td><code>--color-fg-muted</code></td><td><code>var(--bs-secondary-color)</code></td><td><code>#525252</code></td><td><code>#a3a3a3</code></td></tr>
+    <tr><td><code>--color-accent</code></td><td><code>var(--bs-primary)</code></td><td><code>#000</code></td><td><code>#fff</code></td></tr>
+    <tr><td><code>--color-accent-fg</code></td><td><code>color-contrast($primary)</code>, literal</td><td><code>#fff</code></td><td><code>#000</code></td></tr>
+    <tr><td><code>--color-link</code></td><td><code>var(--bs-link-color)</code></td><td><code>#000</code></td><td><code>#fff</code></td></tr>
+    <tr><td><code>--color-link-hover</code></td><td><code>var(--bs-link-hover-color)</code></td><td><code>#404040</code></td><td><code>#d4d4d4</code></td></tr>
+    <tr><td><code>--color-border</code></td><td><code>var(--bs-border-color)</code></td><td><code>#d4d4d4</code></td><td><code>#404040</code></td></tr>
+    <tr><td><code>--color-focus</code></td><td><code>var(--bs-focus-ring-color)</code></td><td><code>#000</code></td><td><code>#fff</code></td></tr>
+    <tr><td><code>--color-danger</code></td><td><code>var(--bs-danger)</code></td><td><code>#c40000</code></td><td><code>#c40000</code></td></tr>
+    <tr><td><code>--color-success</code></td><td><code>var(--bs-success)</code></td><td><code>#007a1f</code></td><td><code>#007a1f</code></td></tr>
+    <tr><td><code>--color-warning</code></td><td><code>var(--bs-warning)</code></td><td><code>#ffd000</code></td><td><code>#ffd000</code></td></tr>
+    <tr><td><code>--color-info</code></td><td><code>var(--bs-info)</code></td><td><code>#0050d8</code></td><td><code>#0050d8</code></td></tr>
+  </tbody>
+</table>
+<p>
+  The status tokens keep the same value in both modes. They are fills. For status text on a dark page, use
+  <code>--bs-success-text-emphasis</code> and its siblings. See <a href="color.html">Color</a>.
+</p>
+<x-example>
+  <div style="padding: var(--space-3); background: var(--color-bg-elevated); color: var(--color-fg); border: 1px solid var(--color-border);">
+    <p style="margin: 0 0 var(--space-2); color: var(--color-fg-muted); font-size: var(--font-size-sm);">Built from tokens only</p>
+    <span style="display: inline-block; padding: var(--space-1) var(--space-2); background: var(--color-accent); color: var(--color-accent-fg); border-radius: var(--radius-md);">Accent</span>
+  </div>
+</x-example>
+
+<h2 id="typography">Typography</h2>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Compiled</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>--font-sans</code></td><td><code>var(--bs-font-sans-serif)</code></td><td><code>system-ui, -apple-system, "Segoe UI", ...</code></td></tr>
+    <tr><td><code>--font-display</code></td><td><code>var(--bs-font-display)</code></td><td>Same as <code>--font-sans</code> until a theme sets <code>$bl-font-display</code></td></tr>
+    <tr><td><code>--font-mono</code></td><td><code>var(--bs-font-monospace)</code></td><td><code>ui-monospace, SFMono-Regular, Menlo, ...</code></td></tr>
+    <tr><td><code>--font-weight-regular</code></td><td>Literal</td><td><code>400</code></td></tr>
+    <tr><td><code>--font-weight-medium</code></td><td>Literal</td><td><code>500</code></td></tr>
+    <tr><td><code>--font-weight-bold</code></td><td>Literal</td><td><code>700</code></td></tr>
+    <tr><td><code>--font-size-sm</code></td><td><code>$font-size-sm</code></td><td><code>0.875rem</code></td></tr>
+    <tr><td><code>--font-size-md</code></td><td><code>$font-size-base</code></td><td><code>1rem</code></td></tr>
+    <tr><td><code>--font-size-lg</code></td><td><code>$font-size-lg</code></td><td><code>1.25rem</code></td></tr>
+    <tr><td><code>--line-height-tight</code></td><td><code>$headings-line-height</code></td><td><code>1.2</code></td></tr>
+    <tr><td><code>--line-height-normal</code></td><td><code>$line-height-base</code></td><td><code>1.5</code></td></tr>
+  </tbody>
+</table>
+<p><code>_tokens.scss</code> also declares <code>--bs-font-display</code> from <code>$bl-font-display</code>. Bootstrap has no display font variable of its own.</p>
+
+<h2 id="spacing">Spacing</h2>
+<p>One token per entry in <code>$spacers</code>. The values are Bootstrap's defaults, so <code>.p-3</code> and <code>padding: var(--space-3)</code> are both 1 rem.</p>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Utilities</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>--space-0</code></td><td><code>0</code></td><td><code>.m-0</code>, <code>.p-0</code>, <code>.gap-0</code></td></tr>
+    <tr><td><code>--space-1</code></td><td><code>0.25rem</code> (4 px)</td><td><code>.m-1</code>, <code>.p-1</code>, <code>.gap-1</code></td></tr>
+    <tr><td><code>--space-2</code></td><td><code>0.5rem</code> (8 px)</td><td><code>.m-2</code>, <code>.p-2</code>, <code>.gap-2</code></td></tr>
+    <tr><td><code>--space-3</code></td><td><code>1rem</code> (16 px)</td><td><code>.m-3</code>, <code>.p-3</code>, <code>.gap-3</code></td></tr>
+    <tr><td><code>--space-4</code></td><td><code>1.5rem</code> (24 px)</td><td><code>.m-4</code>, <code>.p-4</code>, <code>.gap-4</code></td></tr>
+    <tr><td><code>--space-5</code></td><td><code>3rem</code> (48 px)</td><td><code>.m-5</code>, <code>.p-5</code>, <code>.gap-5</code></td></tr>
+  </tbody>
+</table>
+<p>If a theme adds keys to <code>$spacers</code>, matching <code>--space-*</code> tokens appear. <a href="../utilities/spacing.html">Spacing</a>.</p>
+<x-example class="d-flex flex-wrap align-items-end gap-2">
+  <div class="bg-body-tertiary border p-1"><code>p-1</code></div>
+  <div class="bg-body-tertiary border p-2"><code>p-2</code></div>
+  <div class="bg-body-tertiary border p-3"><code>p-3</code></div>
+  <div class="bg-body-tertiary border p-4"><code>p-4</code></div>
+  <div class="bg-body-tertiary border p-5"><code>p-5</code></div>
+</x-example>
+
+<h2 id="radius">Radius</h2>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Compiled</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>--radius-sm</code></td><td><code>var(--bs-border-radius-sm)</code></td><td><code>0</code></td></tr>
+    <tr><td><code>--radius-md</code></td><td><code>var(--bs-border-radius)</code></td><td><code>0</code></td></tr>
+    <tr><td><code>--radius-lg</code></td><td><code>var(--bs-border-radius-lg)</code></td><td><code>0</code></td></tr>
+    <tr><td><code>--radius-pill</code></td><td><code>var(--bs-border-radius-pill)</code></td><td><code>50rem</code></td></tr>
+  </tbody>
+</table>
+<p>
+  <code>$bl-radius</code> sets <code>$border-radius</code>, <code>-sm</code>, <code>-lg</code>, <code>-xl</code> and
+  <code>-xxl</code> at once. Change it to round every corner.
+</p>
+
+<h2 id="shadow">Shadow</h2>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Light</th><th scope="col">Dark</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>--shadow-sm</code></td><td><code>var(--bs-box-shadow-sm)</code></td><td><code>0 1px 2px rgba(0, 0, 0, 0.12)</code></td><td><code>0 0 0 1px rgba(255, 255, 255, 0.15)</code></td></tr>
+    <tr><td><code>--shadow-md</code></td><td><code>var(--bs-box-shadow)</code></td><td><code>0 2px 8px rgba(0, 0, 0, 0.16)</code></td><td><code>0 0 0 1px rgba(255, 255, 255, 0.2)</code></td></tr>
+    <tr><td><code>--shadow-lg</code></td><td><code>var(--bs-box-shadow-lg)</code></td><td><code>0 8px 24px rgba(0, 0, 0, 0.2)</code></td><td><code>0 0 0 1px rgba(255, 255, 255, 0.25)</code></td></tr>
+  </tbody>
+</table>
+<p><code>$enable-shadows</code> is off, so components have no shadow. Use <code>.shadow-sm</code>, <code>.shadow</code>, <code>.shadow-lg</code> or the tokens to add one. <a href="../utilities/shadows.html">Shadows</a>.</p>
+<x-example class="d-flex flex-wrap gap-4">
+  <div class="p-3 bg-body shadow-sm">.shadow-sm</div>
+  <div class="p-3 bg-body shadow">.shadow</div>
+  <div class="p-3 bg-body shadow-lg">.shadow-lg</div>
+</x-example>
+
+<h2 id="motion">Motion</h2>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Used by</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>--duration-fast</code></td><td><code>100ms</code></td><td><code>$transition-fade</code>, button and input transitions</td></tr>
+    <tr><td><code>--duration-base</code></td><td><code>150ms</code></td><td><code>$transition-base</code></td></tr>
+    <tr><td><code>--duration-slow</code></td><td><code>250ms</code></td><td><code>$transition-collapse</code></td></tr>
+    <tr><td><code>--ease-standard</code></td><td><code>cubic-bezier(0.2, 0, 0, 1)</code></td><td>Base and collapse transitions</td></tr>
+    <tr><td><code>--ease-emphasized</code></td><td><code>cubic-bezier(0.3, 0, 0, 1)</code></td><td>Not used by Bootstrap; for your own</td></tr>
+  </tbody>
+</table>
+<p><code>_tokens.scss</code> also publishes three Bootstrap-prefixed transitions:</p>
+<x-code lang="css">
+--bs-transition-base: all 150ms cubic-bezier(0.2, 0, 0, 1);
+--bs-transition-fade: opacity 100ms linear;
+--bs-transition-collapse: height 250ms cubic-bezier(0.2, 0, 0, 1);
+</x-code>
+<p>
+  Under <code>prefers-reduced-motion: reduce</code>, <code>scss/_a11y.scss</code> sets those three to
+  <code>none</code>. The <code>--duration-*</code> tokens keep their values, so code that reads them should check the
+  media query itself. The <code>.transition-base</code>, <code>.transition-fade</code> and
+  <code>.transition-none</code> utilities read the <code>--bs-transition-*</code> variables.
+</p>
+
+<h2 id="z-index">Z-index</h2>
+<p>The tokens copy Bootstrap's default z-index scale.</p>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Token</th><th scope="col">Sass</th><th scope="col">Value</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>--z-dropdown</code></td><td><code>$zindex-dropdown</code></td><td><code>1000</code></td></tr>
+    <tr><td><code>--z-sticky</code></td><td><code>$zindex-sticky</code></td><td><code>1020</code></td></tr>
+    <tr><td><code>--z-fixed</code></td><td><code>$zindex-fixed</code></td><td><code>1030</code></td></tr>
+    <tr><td><code>--z-offcanvas</code></td><td><code>$zindex-offcanvas</code></td><td><code>1045</code></td></tr>
+    <tr><td><code>--z-modal</code></td><td><code>$zindex-modal</code></td><td><code>1055</code></td></tr>
+    <tr><td><code>--z-popover</code></td><td><code>$zindex-popover</code></td><td><code>1070</code></td></tr>
+    <tr><td><code>--z-tooltip</code></td><td><code>$zindex-tooltip</code></td><td><code>1080</code></td></tr>
+    <tr><td><code>--z-toast</code></td><td><code>$zindex-toast</code></td><td><code>1090</code></td></tr>
+  </tbody>
+</table>
+<p>
+  Most overlays render in the browser's top layer, where z-index has no effect. The values apply to the
+  <code>:target</code> fallbacks, static toasts, tooltips and your own positioned elements.
+  <a href="../layout/z-index.html">Z-index</a>.
+</p>
+
+<h2 id="dark-mode">Dark mode</h2>
+<p>
+  Aliased tokens follow the mode because the Bootstrap variable underneath changes. These values change directly in
+  the dark block of <code>_tokens.scss</code>:
+</p>
+<x-code lang="css">
+[data-bs-theme="dark"],
+:root:has(.color-mode-check[value="dark"]:checked) {
+  --bs-primary: #fff;
+  --bs-primary-rgb: 255, 255, 255;
+  --bs-focus-ring-color: #fff;
+  --bs-box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+  --bs-box-shadow-sm: 0 0 0 1px rgba(255, 255, 255, 0.15);
+  --bs-box-shadow-lg: 0 0 0 1px rgba(255, 255, 255, 0.25);
+  --color-accent-fg: #000;
+}
+/* The same block repeats inside @media (prefers-color-scheme: dark) */
+</x-code>
+<p>See <a href="color-modes.html">Color modes</a>.</p>
+
+<h2 id="sass">Sass</h2>
+<p>Tokens compile from the variables below. Set any of them before the import.</p>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Tokens</th><th scope="col">Sass source</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>--color-*</code></td><td>Bootstrap colour variables; <code>$primary</code> and <code>$bl-primary-dark</code> for <code>--color-accent-fg</code></td></tr>
+    <tr><td><code>--font-*</code>, <code>--line-height-*</code></td><td><code>$bl-font-sans</code>, <code>$bl-font-mono</code>, <code>$bl-font-display</code>, <code>$font-size-sm</code>, <code>$font-size-base</code>, <code>$font-size-lg</code>, <code>$headings-line-height</code>, <code>$line-height-base</code></td></tr>
+    <tr><td><code>--space-*</code></td><td><code>$spacers</code></td></tr>
+    <tr><td><code>--radius-*</code></td><td><code>$bl-radius</code>, <code>$border-radius-pill</code></td></tr>
+    <tr><td><code>--shadow-*</code></td><td><code>$bl-shadow-sm</code>, <code>-md</code>, <code>-lg</code> and the <code>-dark</code> versions</td></tr>
+    <tr><td><code>--duration-*</code>, <code>--ease-*</code></td><td><code>$bl-duration-fast</code>, <code>-base</code>, <code>-slow</code>, <code>$bl-ease-standard</code>, <code>-emphasized</code></td></tr>
+    <tr><td><code>--z-*</code></td><td><code>$zindex-dropdown</code> and the other <code>$zindex-*</code> variables</td></tr>
+  </tbody>
+</table>
+<x-code lang="scss">
+$bl-radius: 0.5rem;
+$bl-duration-base: 200ms;
+$bl-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+@import "@bitlariat/bootstrap/scss/bitlariat";
+</x-code>
+<p>See <a href="sass.html">Sass</a> and <a href="theming.html">Theming</a>.</p>

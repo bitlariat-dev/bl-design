@@ -1,0 +1,411 @@
+<!--
+title: Validation
+description: Native constraint validation, styled through :user-invalid and :user-valid. No script needed.
+section: Forms
+order: 9
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  Browsers already validate forms. Attributes like <code>required</code>, <code>type="email"</code>,
+  <code>min</code>, <code>max</code>, <code>minlength</code> and <code>pattern</code> make a field
+  <code>:invalid</code> or <code>:valid</code> at all times. The browser blocks submission and shows a
+  built-in message. Stock Bootstrap could not style that directly. <code>:invalid</code> matches before the
+  user has typed anything, so the form would show red fields on first paint. Bootstrap's docs used a script
+  that adds <code>.was-validated</code> on submit instead.
+</p>
+<p>
+  Bitlariat uses two pseudo-classes that fix this:
+</p>
+<ul>
+  <li><code>:user-invalid</code> matches when the field is invalid <em>and</em> the user has interacted with it. That means they edited it and moved on, or tried to submit the form.</li>
+  <li><code>:user-valid</code> does the same for valid fields.</li>
+</ul>
+<p>
+  The <code>form-validation-state-selector</code> mixin in <code>scss/_mixins.scss</code> emits every
+  Bootstrap validation rule for three selectors: <code>.was-validated :invalid</code>,
+  <code>.is-invalid</code> and <code>:user-invalid</code>. The <code>:user-invalid</code> rule is separate, so
+  an older engine drops only that rule. In practice:
+</p>
+<ol>
+  <li>Write normal HTML with validation attributes. Leave out <code>novalidate</code> and add no class to the form.</li>
+  <li>Put an <code>.invalid-feedback</code> right after each field. A <code>.valid-feedback</code> is optional.</li>
+  <li>Fields colour themselves after interaction. Submitting an invalid form shows the browser's own message bubble on the first bad field <em>and</em> turns every bad field red.</li>
+</ol>
+<p>
+  Valid fields use <code>success</code> (<code>#007a1f</code>) and invalid fields use <code>danger</code>
+  (<code>#c40000</code>) in light mode. Dark mode uses <code>#5fd27a</code> and <code>#ff7a7a</code>. Both
+  come through <code>--bs-form-valid-color</code> and <code>--bs-form-invalid-color</code>. A focused field
+  with a state gets a solid ring in the state colour.
+</p>
+<x-callout type="info">
+  <code>:user-invalid</code> is supported in Chrome 119, Safari 16.5 and Firefox 88 and later. Older engines
+  ignore those rules and still get the browser's own messages on submit, plus the <code>.is-*</code> classes.
+</x-callout>
+
+<h2 id="custom-styles">Custom styles</h2>
+<p>
+  This form is live. Type in a field and tab away to see it validate. Clear a required field to see it turn
+  red. Submit the form while it is incomplete and the browser points at the first problem. A complete form
+  reloads this page with the values in the query string, because there is no server.
+</p>
+<x-example>
+  <form class="row g-3">
+    <div class="col-md-4">
+      <label for="validation-first-name" class="form-label">First name</label>
+      <input type="text" class="form-control" id="validation-first-name" value="Mark" required minlength="2" />
+      <div class="valid-feedback">Looks good!</div>
+      <div class="invalid-feedback">Please enter at least two characters.</div>
+    </div>
+    <div class="col-md-4">
+      <label for="validation-last-name" class="form-label">Last name</label>
+      <input type="text" class="form-control" id="validation-last-name" value="Otto" required />
+      <div class="valid-feedback">Looks good!</div>
+      <div class="invalid-feedback">Please enter your last name.</div>
+    </div>
+    <div class="col-md-4">
+      <label for="validation-username" class="form-label">Username</label>
+      <div class="input-group has-validation">
+        <span class="input-group-text" id="validation-username-prepend">@</span>
+        <input type="text" class="form-control" id="validation-username" aria-describedby="validation-username-prepend" required pattern="[a-z0-9_]{3,16}" />
+        <div class="invalid-feedback">Use 3 to 16 lowercase letters, digits or underscores.</div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <label for="validation-city" class="form-label">City</label>
+      <input type="text" class="form-control" id="validation-city" required />
+      <div class="invalid-feedback">Please provide a valid city.</div>
+    </div>
+    <div class="col-md-3">
+      <label for="validation-state" class="form-label">State</label>
+      <select class="form-select" id="validation-state" required>
+        <option selected disabled value="">Choose...</option>
+        <option>...</option>
+      </select>
+      <div class="invalid-feedback">Please select a valid state.</div>
+    </div>
+    <div class="col-md-3">
+      <label for="validation-zip" class="form-label">Zip</label>
+      <input type="text" class="form-control" id="validation-zip" required pattern="[0-9]{5}" inputmode="numeric" />
+      <div class="invalid-feedback">Please provide a valid five-digit zip.</div>
+    </div>
+    <div class="col-12">
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" value="" id="validation-agree" required />
+        <label class="form-check-label" for="validation-agree">Agree to terms and conditions</label>
+        <div class="invalid-feedback">You must agree before submitting.</div>
+      </div>
+    </div>
+    <div class="col-12">
+      <button class="btn btn-primary" type="submit">Submit form</button>
+    </div>
+  </form>
+</x-example>
+<p>
+  The <code>.has-validation</code> class on the input group keeps the feedback element on its own line and
+  fixes the corner radii of the control before it.
+</p>
+
+<h2 id="browser-defaults">Browser defaults</h2>
+<p>
+  Stock Bootstrap adds <code>novalidate</code> to hide the browser's message bubbles and lets a script take
+  over. Bitlariat has no script, so <strong>leave <code>novalidate</code> off</strong>. The bubbles stop an
+  invalid form from submitting, and screen readers announce them on a failed submit.
+</p>
+<p>
+  You can still set <code>novalidate</code>, for example when the server validates and the request must go
+  through. The <code>:user-invalid</code> styles still apply as the user types, but the form submits anyway
+  and the browser shows no message. Do this only when the server answers with
+  <a href="#server-side">server-side classes</a>.
+</p>
+
+<h2 id="server-side">Server side</h2>
+<p>
+  Client-side validation is the default. For server-side validation, mark fields with
+  <code>.is-invalid</code> and <code>.is-valid</code>. <code>.invalid-feedback</code> works with these
+  classes too.
+</p>
+<p>
+  Link each invalid field to its error message with <code>aria-describedby</code>. The attribute accepts
+  more than one <code>id</code>, so a field can point to both its form text and its error.
+</p>
+<x-example>
+  <form class="row g-3">
+    <div class="col-md-4">
+      <label for="validation-server-first" class="form-label">First name</label>
+      <input type="text" class="form-control is-valid" id="validation-server-first" value="Mark" required />
+      <div class="valid-feedback">Looks good!</div>
+    </div>
+    <div class="col-md-4">
+      <label for="validation-server-last" class="form-label">Last name</label>
+      <input type="text" class="form-control is-valid" id="validation-server-last" value="Otto" required />
+      <div class="valid-feedback">Looks good!</div>
+    </div>
+    <div class="col-md-4">
+      <label for="validation-server-username" class="form-label">Username</label>
+      <div class="input-group has-validation">
+        <span class="input-group-text" id="validation-server-username-prepend">@</span>
+        <input type="text" class="form-control is-invalid" id="validation-server-username" aria-describedby="validation-server-username-prepend validation-server-username-feedback" required />
+        <div id="validation-server-username-feedback" class="invalid-feedback">Please choose a username.</div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <label for="validation-server-city" class="form-label">City</label>
+      <input type="text" class="form-control is-invalid" id="validation-server-city" aria-describedby="validation-server-city-feedback" required />
+      <div id="validation-server-city-feedback" class="invalid-feedback">Please provide a valid city.</div>
+    </div>
+    <div class="col-md-3">
+      <label for="validation-server-state" class="form-label">State</label>
+      <select class="form-select is-invalid" id="validation-server-state" aria-describedby="validation-server-state-feedback" required>
+        <option selected disabled value="">Choose...</option>
+        <option>...</option>
+      </select>
+      <div id="validation-server-state-feedback" class="invalid-feedback">Please select a valid state.</div>
+    </div>
+    <div class="col-md-3">
+      <label for="validation-server-zip" class="form-label">Zip</label>
+      <input type="text" class="form-control is-invalid" id="validation-server-zip" aria-describedby="validation-server-zip-feedback" required />
+      <div id="validation-server-zip-feedback" class="invalid-feedback">Please provide a valid zip.</div>
+    </div>
+    <div class="col-12">
+      <div class="form-check">
+        <input class="form-check-input is-invalid" type="checkbox" value="" id="validation-server-agree" aria-describedby="validation-server-agree-feedback" required />
+        <label class="form-check-label" for="validation-server-agree">Agree to terms and conditions</label>
+        <div id="validation-server-agree-feedback" class="invalid-feedback">You must agree before submitting.</div>
+      </div>
+    </div>
+    <div class="col-12">
+      <button class="btn btn-primary" type="submit">Submit form</button>
+    </div>
+  </form>
+</x-example>
+
+<h2 id="supported-elements">Supported elements</h2>
+<p>
+  Validation styles work on <code>.form-control</code> (including <code>&lt;textarea&gt;</code> and file
+  inputs), <code>.form-select</code>, <code>.form-check</code> (checkboxes, radios and switches),
+  <code>.form-control-color</code> and input groups with one control. Text inputs and selects get an icon in
+  the field. Checks colour the box and the label.
+</p>
+<p>
+  This example sets <code>.was-validated</code> on the form (see <a href="#was-validated">below</a>) so every
+  control shows its state at once. Without that class, each field changes colour only after the user
+  interacts with it.
+</p>
+<x-example>
+  <form class="was-validated">
+    <div class="mb-3">
+      <label for="validation-textarea" class="form-label">Textarea</label>
+      <textarea class="form-control" id="validation-textarea" placeholder="Required example textarea" required></textarea>
+      <div class="invalid-feedback">Please enter a message in the textarea.</div>
+    </div>
+
+    <div class="form-check mb-3">
+      <input type="checkbox" class="form-check-input" id="validation-check" required />
+      <label class="form-check-label" for="validation-check">Check this checkbox</label>
+      <div class="invalid-feedback">Example invalid feedback text</div>
+    </div>
+
+    <div class="form-check">
+      <input type="radio" class="form-check-input" id="validation-radio-1" name="validation-radio" required />
+      <label class="form-check-label" for="validation-radio-1">Toggle this radio</label>
+    </div>
+    <div class="form-check mb-3">
+      <input type="radio" class="form-check-input" id="validation-radio-2" name="validation-radio" required />
+      <label class="form-check-label" for="validation-radio-2">Or toggle this other radio</label>
+      <div class="invalid-feedback">More example invalid feedback text</div>
+    </div>
+
+    <div class="mb-3">
+      <label for="validation-select" class="form-label">Select</label>
+      <select class="form-select" id="validation-select" required aria-label="select example">
+        <option value="">Open this select menu</option>
+        <option value="1">One</option>
+        <option value="2">Two</option>
+        <option value="3">Three</option>
+      </select>
+      <div class="invalid-feedback">Example invalid select feedback</div>
+    </div>
+
+    <div class="mb-3">
+      <label for="validation-file" class="form-label">File</label>
+      <input type="file" class="form-control" id="validation-file" aria-label="file example" required />
+      <div class="invalid-feedback">Example invalid form file feedback</div>
+    </div>
+
+    <div class="mb-3">
+      <label for="validation-color" class="form-label">Color</label>
+      <input type="color" class="form-control form-control-color" id="validation-color" value="#007a1f" title="Choose your color" />
+      <div class="valid-feedback">Color inputs are always valid.</div>
+    </div>
+
+    <div class="mb-3">
+      <button class="btn btn-primary" type="submit" disabled>Submit form</button>
+    </div>
+  </form>
+</x-example>
+
+<h2 id="tooltips">Tooltips</h2>
+<p>
+  If the layout allows it, swap the <code>.{valid|invalid}-feedback</code> classes for
+  <code>.{valid|invalid}-tooltip</code> to show feedback in a styled tooltip. The tooltip needs a parent with
+  <code>position: relative</code>. The example below adds <code>.position-relative</code> to each column.
+</p>
+<p>
+  The same selectors show tooltips and feedback: <code>:user-invalid ~ .invalid-tooltip</code>,
+  <code>.is-invalid ~ .invalid-tooltip</code> and <code>.was-validated :invalid ~ .invalid-tooltip</code>.
+  Tooltips use the <code>success</code> and <code>danger</code> colours with white text and square
+  corners.
+</p>
+<x-example>
+  <form class="row g-3">
+    <div class="col-md-4 position-relative">
+      <label for="validation-tooltip-first" class="form-label">First name</label>
+      <input type="text" class="form-control" id="validation-tooltip-first" value="Mark" required />
+      <div class="valid-tooltip">Looks good!</div>
+    </div>
+    <div class="col-md-4 position-relative">
+      <label for="validation-tooltip-last" class="form-label">Last name</label>
+      <input type="text" class="form-control" id="validation-tooltip-last" value="Otto" required />
+      <div class="valid-tooltip">Looks good!</div>
+    </div>
+    <div class="col-md-4 position-relative">
+      <label for="validation-tooltip-username" class="form-label">Username</label>
+      <div class="input-group has-validation">
+        <span class="input-group-text" id="validation-tooltip-username-prepend">@</span>
+        <input type="text" class="form-control" id="validation-tooltip-username" aria-describedby="validation-tooltip-username-prepend" required />
+        <div class="invalid-tooltip">Please choose a unique and valid username.</div>
+      </div>
+    </div>
+    <div class="col-md-6 position-relative">
+      <label for="validation-tooltip-city" class="form-label">City</label>
+      <input type="text" class="form-control" id="validation-tooltip-city" required />
+      <div class="invalid-tooltip">Please provide a valid city.</div>
+    </div>
+    <div class="col-md-3 position-relative">
+      <label for="validation-tooltip-state" class="form-label">State</label>
+      <select class="form-select" id="validation-tooltip-state" required>
+        <option selected disabled value="">Choose...</option>
+        <option>...</option>
+      </select>
+      <div class="invalid-tooltip">Please select a valid state.</div>
+    </div>
+    <div class="col-md-3 position-relative">
+      <label for="validation-tooltip-zip" class="form-label">Zip</label>
+      <input type="text" class="form-control" id="validation-tooltip-zip" required />
+      <div class="invalid-tooltip">Please provide a valid zip.</div>
+    </div>
+    <div class="col-12">
+      <button class="btn btn-primary" type="submit">Submit form</button>
+    </div>
+  </form>
+</x-example>
+
+<h2 id="was-validated">The .was-validated class</h2>
+<p>
+  Bootstrap's class still compiles. Put <code>.was-validated</code> on a <code>&lt;form&gt;</code> or any
+  ancestor. Every descendant then shows its plain <code>:valid</code> or <code>:invalid</code> state at once,
+  with no interaction. Use it when:
+</p>
+<ul>
+  <li>the server renders the page after a failed submit and you want every error visible without per-field <code>.is-invalid</code> classes;</li>
+  <li>you are documenting states, as in the <a href="#supported-elements">supported elements</a> example above;</li>
+  <li>you have a script and want the stock Bootstrap behaviour.</li>
+</ul>
+<p>Without JavaScript nothing adds the class on submit. You decide when you write the markup.</p>
+<x-code lang="html">
+<form class="was-validated">
+  <!-- every required field is red or green from first paint -->
+</form>
+</x-code>
+
+<h2 id="sass-variables">Sass variables</h2>
+<p>Light-mode colours come from the theme colours through Bootstrap's defaults:</p>
+<x-code lang="scss">
+$form-valid-color: $form-feedback-valid-color;        // $success, #007a1f
+$form-valid-border-color: $form-feedback-valid-color;
+$form-invalid-color: $form-feedback-invalid-color;    // $danger, #c40000
+$form-invalid-border-color: $form-feedback-invalid-color;
+</x-code>
+<p>Dark-mode overrides in <code>scss/_variables-dark.scss</code>:</p>
+<x-code lang="scss">
+$form-valid-color-dark: $bl-green-light;          // #5fd27a
+$form-valid-border-color-dark: $bl-green-light;
+$form-invalid-color-dark: $bl-red-light;          // #ff7a7a
+$form-invalid-border-color-dark: $bl-red-light;
+</x-code>
+<p>Both sets compile to CSS variables, so you can change them at runtime:</p>
+<x-code lang="css">
+--bs-form-valid-color
+--bs-form-valid-border-color
+--bs-form-invalid-color
+--bs-form-invalid-border-color
+</x-code>
+
+<h2 id="sass-maps">Sass maps</h2>
+<p>
+  <code>$form-validation-states</code> is Bootstrap's map of states. Bitlariat leaves it as is. The loop
+  that reads it calls the <code>form-validation-state-selector</code> mixin, which Bitlariat overrides to add
+  the <code>:user-*</code> rules.
+</p>
+<x-code lang="scss">
+$form-validation-states: (
+  "valid": (
+    "color": var(--#{$prefix}form-valid-color),
+    "icon": $form-feedback-icon-valid,
+    "tooltip-color": #fff,
+    "tooltip-bg-color": var(--#{$prefix}success),
+    "focus-box-shadow": 0 0 $input-btn-focus-blur $input-focus-width rgba(var(--#{$prefix}success-rgb), $input-btn-focus-color-opacity),
+    "border-color": var(--#{$prefix}form-valid-border-color),
+  ),
+  "invalid": (
+    "color": var(--#{$prefix}form-invalid-color),
+    "icon": $form-feedback-icon-invalid,
+    "tooltip-color": #fff,
+    "tooltip-bg-color": var(--#{$prefix}danger),
+    "focus-box-shadow": 0 0 $input-btn-focus-blur $input-focus-width rgba(var(--#{$prefix}danger-rgb), $input-btn-focus-color-opacity),
+    "border-color": var(--#{$prefix}form-invalid-border-color),
+  )
+);
+</x-code>
+<p>Bitlariat's mixin, from <code>scss/_mixins.scss</code>:</p>
+<x-code lang="scss">
+@mixin form-validation-state-selector($state) {
+  @if ($state == "valid" or $state == "invalid") {
+    .was-validated #{if(&, "&", "")}:#{$state},
+    #{if(&, "&", "")}.is-#{$state} {
+      @content;
+    }
+
+    #{if(&, "&", "")}:user-#{$state} {
+      @content;
+    }
+  } @else {
+    #{if(&, "&", "")}.is-#{$state} {
+      @content;
+    }
+  }
+}
+</x-code>
+<p>
+  Add a state by merging into the map before you import Bitlariat. Custom states get only an
+  <code>.is-{state}</code> class, because no pseudo-class matches them.
+</p>
+<x-code lang="scss">
+$form-validation-states: map-merge(
+  $form-validation-states,
+  (
+    "warning": (
+      "color": var(--#{$prefix}warning-text-emphasis),
+      "icon": none,
+      "tooltip-color": #000,
+      "tooltip-bg-color": var(--#{$prefix}warning),
+      "focus-box-shadow": 0 0 0 .1875rem var(--#{$prefix}warning),
+      "border-color": var(--#{$prefix}warning),
+    )
+  )
+);
+
+@import "@bitlariat/bootstrap/scss/bitlariat";
+</x-code>

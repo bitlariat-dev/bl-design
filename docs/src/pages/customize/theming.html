@@ -1,0 +1,172 @@
+<!--
+title: Theming
+description: Build a downstream design on top of Bitlariat. Override variables, add colours, swap icons, bring your own JS.
+section: Customize
+order: 1
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  Bitlariat is the base layer. It ships black and white, square corners, system fonts and a small set of
+  generic icons, and it ships no JavaScript. A theme sits on top and changes what it needs. Some themes only
+  change a few colours. Others bring their own fonts, logos, icon sets, components, scripts, a framework, or a
+  canvas or WebGL scene.
+</p>
+<p>There are three places a theme can hook in:</p>
+<ol>
+  <li><strong>Sass variables</strong>, set before the import. Every Bitlariat and Bootstrap variable is <code>!default</code>, so yours win.</li>
+  <li><strong>CSS custom properties</strong> at runtime. Components read <code>--bs-*</code> variables, and the token layer (<code>--color-*</code>, <code>--space-*</code>, …) aliases them.</li>
+  <li><strong>Extra CSS and JS</strong> after the import. Bitlariat keeps upstream class names and states, so Bootstrap's own JS and most Bootstrap plugins still work.</li>
+</ol>
+
+<h2 id="file-layout">File layout</h2>
+<p>A theme is usually one Sass entry point that sets variables, imports Bitlariat, then adds its own rules.</p>
+<x-code lang="scss">
+  // my-theme/scss/my-theme.scss
+
+  // 1. Variables. Anything here beats Bitlariat's defaults.
+  $primary: #e10600;
+  $bl-radius: 0.375rem;
+  $bl-font-sans: "Inter", system-ui, sans-serif;
+  $bl-theme-colors: ("brand": #e10600, "accent": #0b6bcb);
+
+  // 2. The baseline
+  @import "@bitlariat/bootstrap/scss/bitlariat";
+
+  // 3. Theme rules, fonts, components
+  @import "fonts";
+  @import "components/hero";
+</x-code>
+<p>Compile with <code>node_modules</code> on the load path so <code>bootstrap/scss/…</code> resolves:</p>
+<x-code lang="bash">
+  npx sass --load-path=node_modules scss/my-theme.scss dist/my-theme.css
+</x-code>
+
+<h2 id="colours">Colours</h2>
+<p>
+  Change any of Bootstrap's eight theme colours with the usual variables. Add new ones with
+  <code>$bl-theme-colors</code>. Each entry gets the full set Bootstrap gives its own colours: buttons, alerts,
+  list groups, tables, <code>.text-*</code>, <code>.bg-*</code>, <code>.*-subtle</code>, <code>.*-emphasis</code>
+  and <code>--bs-*</code> properties for both colour modes. Subtle and emphasis shades use Bootstrap's own
+  tint and shade formula.
+</p>
+<x-code lang="scss">
+  $bl-theme-colors: ("brand": #e10600);
+  @import "@bitlariat/bootstrap/scss/bitlariat";
+
+  // You now have .btn-brand, .btn-outline-brand, .alert-brand, .bg-brand-subtle,
+  // .text-brand-emphasis, .border-brand-subtle, .table-brand, --bs-brand, --bs-brand-rgb …
+</x-code>
+<p>
+  Primary is black in light mode and white in dark mode. A theme that wants a coloured primary sets
+  <code>$primary</code> and <code>$bl-primary-dark</code>. The dark value drives the dark-mode fills of buttons,
+  checks, pills, pagination, list groups, progress bars and dropdown items.
+</p>
+<x-code lang="scss">
+  $primary: #0b6bcb;
+  $bl-primary-dark: #6fb1ff;
+  $bl-lifted-dark: ("primary": #6fb1ff, "secondary": #a3a3a3, "success": #5fd27a, "info": #7aa7ff, "danger": #ff7a7a);
+</x-code>
+<p>
+  <code>$bl-lifted-dark</code> lists the lighter shade each colour uses for text on black. Run
+  <code>npm test</code>: it fails if a text token drops under 4.5:1 in either mode.
+</p>
+
+<h2 id="shape-and-type">Shape and type</h2>
+<p>
+  One variable rounds every corner. <code>$bl-radius</code> feeds <code>$border-radius</code>,
+  <code>-sm</code>, <code>-lg</code>, <code>-xl</code> and <code>-xxl</code>. Set them separately if you need
+  a scale.
+</p>
+<x-code lang="scss">
+  $bl-radius: 0.375rem;
+  $border-radius-lg: 0.75rem;
+</x-code>
+<p>
+  Fonts are system stacks. Bitlariat loads no font files. Put your <code>@font-face</code> rules in the
+  theme and point the stacks at them. <code>$bl-font-display</code> sets <code>--bs-font-display</code>,
+  which nothing in the baseline uses. It is there for a theme's headings.
+</p>
+<x-code lang="scss">
+  $bl-font-sans: "Inter", system-ui, sans-serif;
+  $bl-font-display: "Archivo Black", $bl-font-sans;
+  $headings-font-family: var(--bs-font-display);
+</x-code>
+
+<h2 id="runtime-overrides">Runtime overrides</h2>
+<p>
+  Components read custom properties, so a theme can change them without a Sass build. Scope them to a
+  region with a class or <code>[data-bs-theme]</code>.
+</p>
+<x-example>
+  <div class="p-3 border" style="--bs-border-radius: 1rem; --bs-btn-border-radius: 1rem; --bs-primary-rgb: 11, 107, 203;">
+    <button type="button" class="btn btn-dark">Rounded button</button>
+    <span class="badge rounded-pill text-bg-dark">Pill</span>
+    <p class="text-primary mt-2 mb-0">This text reads <code>--bs-primary-rgb</code> from the wrapper.</p>
+  </div>
+</x-example>
+
+<h2 id="icons">Icons</h2>
+<p>
+  The baseline icons are plain strokes drawn with <code>mask-image</code>. A theme can add to them, replace
+  them or turn them off. See <a href="../content/icons.html">Icons</a>.
+</p>
+<x-code lang="scss">
+  // Add or replace single icons
+  $bl-icons: ("logo": url("data:image/svg+xml,…"));
+
+  // Start from an empty set
+  $bl-icon-defaults: false;
+
+  // Drop the layer and use Bootstrap Icons, Font Awesome or a sprite instead
+  $bl-enable-icons: false;
+</x-code>
+
+<h2 id="javascript">JavaScript</h2>
+<p>
+  Bitlariat ships no scripts. A theme can still load any of them. Bootstrap's bundle works with the upstream
+  markup because Bitlariat keeps the classes and states it toggles (<code>.show</code>,
+  <code>.collapsing</code>, <code>.active</code>, <code>.fade</code>). The few places where the CSS-only
+  version and the JS version could collide are listed on
+  <a href="../getting-started/compatibility.html">Compatibility</a>.
+</p>
+<x-code lang="html">
+  <link rel="stylesheet" href="my-theme.css">
+  <script src="bootstrap.bundle.min.js" defer></script>
+</x-code>
+
+<h2 id="canvas-and-webgl">Canvas, WebGL and other renderers</h2>
+<p>
+  Canvas, WebGL, SVG charts and web components cannot use Bootstrap classes. They can read the tokens.
+  Read them from the element that will draw, so a <code>[data-bs-theme]</code> region gives the right values.
+</p>
+<x-code lang="css">
+  my-chart {
+    --chart-ink: var(--color-fg);
+    --chart-grid: var(--color-border);
+    --chart-accent: var(--color-accent);
+  }
+</x-code>
+<p>
+  A script reads them once with <code>getComputedStyle(el).getPropertyValue("--color-fg")</code> and again
+  when <code>prefers-color-scheme</code> changes. See <a href="tokens.html">Tokens</a> for the full list.
+</p>
+
+<h2 id="switches">Feature switches</h2>
+<table class="table">
+  <thead><tr><th scope="col">Variable</th><th scope="col">Default</th><th scope="col">Effect</th></tr></thead>
+  <tbody>
+    <tr><td><code>$bl-theme-colors</code></td><td><code>()</code></td><td>Extra theme colours with full utility and component support.</td></tr>
+    <tr><td><code>$bl-radius</code></td><td><code>0</code></td><td>Every border radius except pill and circle.</td></tr>
+    <tr><td><code>$bl-primary-dark</code></td><td><code>#fff</code></td><td>Primary fill in dark mode.</td></tr>
+    <tr><td><code>$bl-lifted-dark</code></td><td>map</td><td>Text-facing colours in dark mode.</td></tr>
+    <tr><td><code>$bl-enable-icons</code></td><td><code>true</code></td><td>Emit <code>.icon</code> and <code>.icon-*</code>.</td></tr>
+    <tr><td><code>$bl-icon-defaults</code></td><td><code>true</code></td><td>Include the built-in icon set.</td></tr>
+    <tr><td><code>$bl-color-mode-auto</code></td><td><code>true</code></td><td>Follow <code>prefers-color-scheme</code>.</td></tr>
+    <tr><td><code>$bl-color-mode-toggle</code></td><td><code>true</code></td><td>Honour <code>.color-mode-check</code> radios.</td></tr>
+    <tr><td><code>$bl-tabs-max</code></td><td><code>12</code></td><td>Tabs per CSS tab set.</td></tr>
+    <tr><td><code>$bl-scrollspy-max</code></td><td><code>12</code></td><td>Sections per CSS scrollspy.</td></tr>
+    <tr><td><code>$enable-cssgrid</code></td><td><code>true</code></td><td>Bootstrap's <code>.grid</code> and <code>.g-col-*</code>.</td></tr>
+  </tbody>
+</table>

@@ -1,0 +1,138 @@
+<!--
+title: Select
+description: Native selects with a custom chevron that turns white in dark mode.
+section: Forms
+order: 3
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works in Bitlariat</h2>
+<p>
+  <code>.form-select</code> hides the browser's arrow with <code>appearance: none</code>. It draws its own
+  arrow as a background image stored in <code>--bs-form-select-bg-img</code>. Bitlariat gives it:
+</p>
+<ul>
+  <li>
+    The same field styles as <a href="form-control.html">form controls</a>: page background, a 3:1 border in
+    <code>--bs-secondary-color</code>, square corners and the two-ring focus style.
+  </li>
+  <li>A dark gray (<code>#262626</code>) chevron in light mode and a white one in dark mode.</li>
+  <li>A <code>--bs-secondary-bg</code> background when disabled.</li>
+</ul>
+<p>
+  The open menu is the browser's own, so there is nothing to script. For a menu opened by a button, see
+  <a href="../components/dropdowns.html">Dropdowns</a>.
+</p>
+
+<h2 id="default">Default</h2>
+<p>Custom <code>&lt;select&gt;</code> menus need only the <code>.form-select</code> class.</p>
+<x-example>
+  <select class="form-select" aria-label="Default select example">
+    <option selected>Open this select menu</option>
+    <option value="1">One</option>
+    <option value="2">Two</option>
+    <option value="3">Three</option>
+  </select>
+</x-example>
+
+<h2 id="sizing">Sizing</h2>
+<p>Choose small and large selects to match the text inputs of the same size.</p>
+<x-example>
+  <select class="form-select form-select-lg mb-3" aria-label="Large select example">
+    <option selected>Open this select menu</option>
+    <option value="1">One</option>
+    <option value="2">Two</option>
+    <option value="3">Three</option>
+  </select>
+  <select class="form-select form-select-sm" aria-label="Small select example">
+    <option selected>Open this select menu</option>
+    <option value="1">One</option>
+    <option value="2">Two</option>
+    <option value="3">Three</option>
+  </select>
+</x-example>
+<p>The <code>multiple</code> attribute also works. It removes the chevron and resets the right padding.</p>
+<x-example>
+  <select class="form-select" multiple aria-label="Multiple select example">
+    <option selected>Open this select menu</option>
+    <option value="1">One</option>
+    <option value="2">Two</option>
+    <option value="3">Three</option>
+  </select>
+</x-example>
+<p>So does the <code>size</code> attribute, which shows that many rows at once.</p>
+<x-example>
+  <select class="form-select" size="3" aria-label="Size 3 select example">
+    <option selected>Open this select menu</option>
+    <option value="1">One</option>
+    <option value="2">Two</option>
+    <option value="3">Three</option>
+  </select>
+</x-example>
+
+<h2 id="disabled">Disabled</h2>
+<p>Add the <code>disabled</code> boolean attribute to grey out the select and remove pointer events.</p>
+<x-example>
+  <select class="form-select" aria-label="Disabled select example" disabled>
+    <option selected>Open this select menu</option>
+    <option value="1">One</option>
+    <option value="2">Two</option>
+    <option value="3">Three</option>
+  </select>
+</x-example>
+
+<h2 id="chevron">The chevron in dark mode</h2>
+<p>
+  Bootstrap stores the arrow in the <code>--bs-form-select-bg-img</code> custom property. Bitlariat redefines
+  it for every dark-mode selector: <code>[data-bs-theme="dark"]</code>, the
+  <code>prefers-color-scheme: dark</code> media query and the no-JS <code>.color-mode-check</code> toggle.
+  The arrow stays visible on a black page.
+</p>
+<x-code lang="css">
+.form-select {
+  --bs-form-select-bg-img: url("...stroke='%23262626'...");
+}
+[data-bs-theme=dark] .form-select {
+  --bs-form-select-bg-img: url("...stroke='%23fff'...");
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme=light]) .form-select {
+    --bs-form-select-bg-img: url("...stroke='%23fff'...");
+  }
+}
+</x-code>
+<p>
+  To use another icon, set <code>--bs-form-select-bg-img</code> on <code>.form-select</code> or on an
+  ancestor. Validation adds a second image through <code>--bs-form-select-bg-icon</code>. The browser layers
+  the two, so both show.
+</p>
+<x-example>
+  <div data-bs-theme="dark" class="p-3 bg-body text-body">
+    <select class="form-select" aria-label="Dark mode select example">
+      <option selected>Open this select menu</option>
+      <option value="1">One</option>
+      <option value="2">Two</option>
+      <option value="3">Three</option>
+    </select>
+  </div>
+</x-example>
+
+<h2 id="sass-variables">Sass variables</h2>
+<p>
+  <code>$form-select-*</code> variables inherit from <code>$input-*</code>. Bitlariat sets the focus shadow
+  and box shadow directly. The chevron colour comes from <code>$form-select-indicator-color</code>, which
+  Bootstrap sets to <code>$gray-800</code>.
+</p>
+<x-code lang="scss">
+// scss/_variables.scss and scss/_variables-dark.scss
+$form-select-focus-box-shadow: $focus-ring-box-shadow;
+$form-select-box-shadow: none;
+$form-select-indicator-color-dark: $bl-white;
+
+// Bootstrap defaults
+$form-select-bg: $input-bg;                       // var(--bs-body-bg)
+$form-select-border-color: $input-border-color;   // var(--bs-secondary-color)
+$form-select-border-radius: $input-border-radius; // 0
+$form-select-indicator-color: $gray-800;          // #262626
+$form-select-disabled-bg: $input-disabled-bg;     // var(--bs-secondary-bg)
+</x-code>

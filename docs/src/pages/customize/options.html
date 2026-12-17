@@ -1,0 +1,104 @@
+<!--
+title: Options
+description: The $enable-* flags Bitlariat sets, the ones it leaves alone, the contrast settings, and the $bl-* options.
+section: Customize
+order: 5
+-->
+<x-toc></x-toc>
+
+<h2 id="how-options-work">How options work</h2>
+<p>
+  Bootstrap turns whole features on and off with <code>$enable-*</code> Sass flags. Bitlariat sets six of them in
+  <code>scss/_variables.scss</code>, which loads before Bootstrap's variables. Each is <code>!default</code>, so you
+  can set any flag before the import and your value wins.
+</p>
+<x-code lang="scss">
+$enable-shadows: true;
+$enable-negative-margins: false;
+
+@import "@bitlariat/bootstrap/scss/bitlariat";
+</x-code>
+
+<h2 id="flags-set-by-bitlariat">Flags set by Bitlariat</h2>
+<table class="table table-sm align-middle">
+  <thead>
+    <tr><th scope="col">Flag</th><th scope="col">Bitlariat</th><th scope="col">Bootstrap default</th><th scope="col">Effect</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>$enable-dark-mode</code></td><td><code>true</code></td><td><code>true</code></td><td>Emits the dark variable sets. The <code>color-mode()</code> mixin and the automatic dark rules depend on it. <a href="color-modes.html">Color modes</a></td></tr>
+    <tr><td><code>$enable-cssgrid</code></td><td><code>true</code></td><td><code>false</code></td><td>Adds <code>.grid</code>, <code>.g-col-*</code>, <code>.g-start-*</code> and responsive variants. The flexbox grid stays on. <a href="../layout/css-grid.html">CSS grid</a></td></tr>
+    <tr><td><code>$enable-negative-margins</code></td><td><code>true</code></td><td><code>false</code></td><td>Adds <code>.m-n1</code> to <code>.m-n5</code> and the side variants. <a href="../utilities/spacing.html">Spacing</a></td></tr>
+    <tr><td><code>$enable-shadows</code></td><td><code>false</code></td><td><code>false</code></td><td>Components are flat. The <code>--bs-box-shadow*</code> variables and <code>.shadow*</code> utilities still exist. <a href="../utilities/shadows.html">Shadows</a></td></tr>
+    <tr><td><code>$enable-gradients</code></td><td><code>false</code></td><td><code>false</code></td><td>No gradient overlays on buttons, pills or progress bars.</td></tr>
+    <tr><td><code>$enable-rounded</code></td><td><code>true</code></td><td><code>true</code></td><td>Radius rules are emitted, but every radius is 0. Set <code>$bl-radius</code> to round all corners at once. <a href="tokens.html#radius">Radius</a></td></tr>
+  </tbody>
+</table>
+<p>Shadows, gradients and rounding match Bootstrap's defaults. Bitlariat sets them so a future Bootstrap change cannot flip them.</p>
+
+<h2 id="flags-left-at-defaults">Flags left at Bootstrap defaults</h2>
+<table class="table table-sm align-middle">
+  <thead>
+    <tr><th scope="col">Flag</th><th scope="col">Value</th><th scope="col">Note</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>$enable-caret</code></td><td><code>true</code></td><td>Dropdown carets, including on <code>&lt;summary class="dropdown-toggle"&gt;</code></td></tr>
+    <tr><td><code>$enable-transitions</code></td><td><code>true</code></td><td>Durations are 100, 150 and 250 ms</td></tr>
+    <tr><td><code>$enable-reduced-motion</code></td><td><code>true</code></td><td>Per-component <code>prefers-reduced-motion</code> rules. Bitlariat adds a global override. <a href="../getting-started/accessibility.html#reduced-motion">Reduced motion</a></td></tr>
+    <tr><td><code>$enable-smooth-scroll</code></td><td><code>true</code></td><td><code>scroll-behavior: smooth</code> on the root when motion is allowed</td></tr>
+    <tr><td><code>$enable-grid-classes</code></td><td><code>true</code></td><td>Flexbox <code>.row</code> and <code>.col-*</code></td></tr>
+    <tr><td><code>$enable-container-classes</code></td><td><code>true</code></td><td><code>.container</code>, <code>.container-fluid</code>, <code>.container-{breakpoint}</code></td></tr>
+    <tr><td><code>$enable-button-pointers</code></td><td><code>true</code></td><td><code>cursor: pointer</code> on buttons; Bitlariat adds it to <code>summary</code> toggles</td></tr>
+    <tr><td><code>$enable-rfs</code></td><td><code>true</code></td><td>Responsive font sizes for headings and display classes</td></tr>
+    <tr><td><code>$enable-validation-icons</code></td><td><code>true</code></td><td>Icons inside <code>:user-valid</code> and <code>:user-invalid</code> fields</td></tr>
+    <tr><td><code>$enable-deprecation-messages</code></td><td><code>true</code></td><td>Bootstrap's own warnings, not Sass deprecations</td></tr>
+    <tr><td><code>$enable-important-utilities</code></td><td><code>true</code></td><td>Utilities carry <code>!important</code>, including Bitlariat's three</td></tr>
+  </tbody>
+</table>
+
+<h2 id="contrast-settings">Contrast settings</h2>
+<p>These drive Bootstrap's <code>color-contrast()</code>, which picks the text colour for every <code>.btn-*</code>, <code>.text-bg-*</code> and table variant at compile time.</p>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Variable</th><th scope="col">Bitlariat</th><th scope="col">Bootstrap default</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>$min-contrast-ratio</code></td><td><code>4.5</code></td><td><code>4.5</code></td></tr>
+    <tr><td><code>$color-contrast-dark</code></td><td><code>$bl-black</code> (<code>#000</code>)</td><td><code>$black</code></td></tr>
+    <tr><td><code>$color-contrast-light</code></td><td><code>$bl-white</code> (<code>#fff</code>)</td><td><code>$white</code></td></tr>
+  </tbody>
+</table>
+<p>The resulting pairs and ratios are on <a href="color.html#contrast">Color</a>.</p>
+<x-example class="d-flex flex-wrap gap-2">
+  <button type="button" class="btn btn-primary">White on black</button>
+  <button type="button" class="btn btn-secondary">White on #525252</button>
+  <button type="button" class="btn btn-warning">Black on yellow</button>
+  <button type="button" class="btn btn-light">Black on #f2f2f2</button>
+</x-example>
+
+<h2 id="bitlariat-options">Bitlariat options</h2>
+<p>All are <code>!default</code>. Set them before the import.</p>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Variable</th><th scope="col">Default</th><th scope="col">Effect</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>$bl-radius</code></td><td><code>0</code></td><td>Every <code>$border-radius*</code> except the pill. <a href="tokens.html#radius">Radius</a></td></tr>
+    <tr><td><code>$bl-theme-colors</code></td><td><code>()</code></td><td>Extra theme colours with the full class set. <a href="components.html#adding-a-theme-color">Components</a></td></tr>
+    <tr><td><code>$bl-color-mode-auto</code></td><td><code>true</code></td><td>Emit the <code>prefers-color-scheme</code> dark rules. <a href="color-modes.html">Color modes</a></td></tr>
+    <tr><td><code>$bl-color-mode-toggle</code></td><td><code>true</code></td><td>Honour <code>.color-mode-check</code> radios. <a href="color-modes.html#toggle">Toggle</a></td></tr>
+    <tr><td><code>$bl-enable-icons</code></td><td><code>true</code></td><td>Emit <code>.icon</code> and <code>.icon-NAME</code>. Set <code>false</code> to bring your own icon set. <a href="../content/icons.html">Icons</a></td></tr>
+    <tr><td><code>$bl-icon-defaults</code></td><td><code>true</code></td><td>Include the 38 built-in icons. Set <code>false</code> to start from an empty set</td></tr>
+    <tr><td><code>$bl-icons</code></td><td><code>()</code></td><td>Your own icons, as a map of name to SVG <code>url()</code>. Wins over a default of the same name</td></tr>
+    <tr><td><code>$bl-icon-stroke</code></td><td><code>1.5</code></td><td>Stroke width of the built-in icons, in 16-unit viewBox units</td></tr>
+    <tr><td><code>$bl-tabs-max</code></td><td><code>12</code></td><td>How many tabs a radio tab group can pair with panes. <a href="../components/navs-tabs.html">Navs and tabs</a></td></tr>
+    <tr><td><code>$bl-scrollspy-max</code></td><td><code>12</code></td><td>How many sections a scrollspy can track. <a href="../components/scrollspy.html">Scrollspy</a></td></tr>
+    <tr><td><code>$prefix</code></td><td><code>bs-</code></td><td>Unchanged, so upstream markup, plugins and <code>--bs-*</code> names keep working. Tokens (<code>--color-*</code>, <code>--space-*</code>) have no prefix</td></tr>
+  </tbody>
+</table>
+<x-code lang="scss">
+$bl-radius: 0.25rem;
+$bl-enable-icons: false;
+$bl-tabs-max: 6;
+
+@import "@bitlariat/bootstrap/scss/bitlariat";
+</x-code>

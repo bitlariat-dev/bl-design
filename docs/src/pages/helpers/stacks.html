@@ -1,0 +1,96 @@
+<!--
+title: Stacks
+description: Shorthand helpers that build on flexbox to make component layouts faster.
+section: Helpers
+order: 8
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  <code>.vstack</code> and <code>.hstack</code> are one-class flex layouts. Add <a href="../utilities/spacing.html">gap utilities</a> for spacing and
+  <a href="../utilities/flex.html">flex utilities</a> for anything they do not cover.
+</p>
+<p>The gap scale is Bootstrap's six spacers: <code>.gap-0</code> is 0 and <code>.gap-5</code> is 3rem.</p>
+
+<h2 id="vertical">Vertical</h2>
+<p>
+  <code>.vstack</code> stacks children top to bottom and stretches them full width. It also sets
+  <code>flex: 1 1 auto</code> on itself, so it grows inside a parent flex container.
+</p>
+<x-example>
+  <div class="vstack gap-3">
+    <div class="p-2 bg-body-secondary border">First item</div>
+    <div class="p-2 bg-body-secondary border">Second item</div>
+    <div class="p-2 bg-body-secondary border">Third item</div>
+  </div>
+</x-example>
+
+<h2 id="horizontal">Horizontal</h2>
+<p>
+  <code>.hstack</code> lays children left to right and centres them vertically. Use <code>.ms-auto</code> or
+  <code>.me-auto</code> to push items apart.
+</p>
+<x-example>
+  <div class="hstack gap-3">
+    <div class="p-2 bg-body-secondary border">First item</div>
+    <div class="p-2 bg-body-secondary border">Second item</div>
+    <div class="p-2 bg-body-secondary border">Third item</div>
+  </div>
+</x-example>
+<x-example>
+  <div class="hstack gap-3">
+    <div class="p-2 bg-body-secondary border">First item</div>
+    <div class="p-2 ms-auto bg-body-secondary border">Second item</div>
+    <div class="p-2 bg-body-secondary border">Third item</div>
+  </div>
+</x-example>
+<p>A <a href="vertical-rule.html">vertical rule</a> stretches to the row height inside a stack.</p>
+<x-example>
+  <div class="hstack gap-3">
+    <div class="p-2 bg-body-secondary border">First item</div>
+    <div class="p-2 ms-auto bg-body-secondary border">Second item</div>
+    <div class="vr"></div>
+    <div class="p-2 bg-body-secondary border">Third item</div>
+  </div>
+</x-example>
+
+<h2 id="examples">Examples</h2>
+<p>A button stack, as you would use in a card or a confirm step.</p>
+<x-example>
+  <div class="vstack gap-2 col-md-5 mx-auto">
+    <button type="button" class="btn btn-secondary">Save changes</button>
+    <button type="button" class="btn btn-outline-secondary">Cancel</button>
+  </div>
+</x-example>
+<p>An inline form. The input grows and the buttons keep their natural width.</p>
+<x-example>
+  <div class="hstack gap-3">
+    <label class="visually-hidden" for="stacks-input">Add your item here</label>
+    <input class="form-control me-auto" type="text" id="stacks-input" placeholder="Add your item here...">
+    <button type="button" class="btn btn-secondary">Submit</button>
+    <div class="vr"></div>
+    <button type="button" class="btn btn-outline-danger">Reset</button>
+  </div>
+</x-example>
+
+<h2 id="css">CSS</h2>
+<x-code lang="css">
+.hstack {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  align-self: stretch;
+}
+.vstack {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-self: stretch;
+}
+</x-code>
+<p>
+  There is no Sass option or mixin for stacks. They are two plain rules in Bootstrap's
+  <code>helpers/_stacks.scss</code>. Drop the <code>helpers</code> import from your own entry file if you do
+  not want them.
+</p>

@@ -1,0 +1,116 @@
+<!--
+title: Position
+description: Position elements at the edges of the viewport or of a scroll container.
+section: Helpers
+order: 6
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  Four classes pin an element to the viewport or to its scroll container. They use Bootstrap's default z-index
+  scale: <code>1030</code> for fixed and <code>1020</code> for sticky. Both sit above dropdowns
+  (<code>1000</code>) and below offcanvas (<code>1045</code>) and modals (<code>1055</code>). See
+  <a href="../layout/z-index.html">Z-index</a> for the full scale.
+</p>
+<p>
+  For plain <code>position</code> values (<code>.position-relative</code>, <code>.top-0</code>,
+  <code>.translate-middle</code>) use the <a href="../utilities/position.html">position utilities</a>.
+</p>
+
+<h2 id="fixed-top">Fixed top</h2>
+<p>
+  Position an element at the top of the viewport, from edge to edge. Add top padding to
+  <code>&lt;body&gt;</code> so content does not start underneath it. The <a href="../components/navbar.html">navbar</a> page shows the
+  pattern.
+</p>
+<x-code lang="html">
+<div class="fixed-top">...</div>
+</x-code>
+
+<h2 id="fixed-bottom">Fixed bottom</h2>
+<p>Position an element at the bottom of the viewport, from edge to edge.</p>
+<x-code lang="html">
+<div class="fixed-bottom">...</div>
+</x-code>
+
+<h2 id="sticky-top">Sticky top</h2>
+<p>
+  Position an element at the top of the viewport once you scroll past it. Sticky is relative to the nearest
+  scrolling ancestor, so the demo below works inside a 220px box.
+</p>
+<x-code lang="html">
+<div class="sticky-top">...</div>
+</x-code>
+<x-example title="Sticky header inside a scroll container">
+  <div class="docs-scroll-demo bg-body-tertiary">
+    <div class="sticky-top text-bg-dark px-3 py-2 fw-bold">Sticky header. Scroll the box.</div>
+    <ol class="list-group list-group-flush">
+      <li class="list-group-item">Item 1</li>
+      <li class="list-group-item">Item 2</li>
+      <li class="list-group-item">Item 3</li>
+      <li class="list-group-item">Item 4</li>
+      <li class="list-group-item">Item 5</li>
+      <li class="list-group-item">Item 6</li>
+      <li class="list-group-item">Item 7</li>
+      <li class="list-group-item">Item 8</li>
+      <li class="list-group-item">Item 9</li>
+    </ol>
+  </div>
+</x-example>
+
+<h2 id="responsive-sticky-top">Responsive sticky top</h2>
+<p>
+  <code>.sticky-{sm|md|lg|xl|xxl}-top</code> sticks only from that
+  <a href="../layout/breakpoints.html">breakpoint</a> up. Below it the element stays in normal flow. Use it for a
+  sidebar that sticks on wide screens and stacks on phones.
+</p>
+<x-code lang="html">
+<div class="sticky-sm-top">Sticky on viewports sized SM (small) or wider</div>
+<div class="sticky-md-top">Sticky on viewports sized MD (medium) or wider</div>
+<div class="sticky-lg-top">Sticky on viewports sized LG (large) or wider</div>
+<div class="sticky-xl-top">Sticky on viewports sized XL (extra-large) or wider</div>
+<div class="sticky-xxl-top">Sticky on viewports sized XXL (extra-extra-large) or wider</div>
+</x-code>
+
+<h2 id="sticky-bottom">Sticky bottom</h2>
+<p>Position an element at the bottom of the viewport or scroll container while the rest scrolls past.</p>
+<x-code lang="html">
+<div class="sticky-bottom">...</div>
+</x-code>
+<x-example title="Sticky footer inside a scroll container">
+  <div class="docs-scroll-demo bg-body-tertiary">
+    <ol class="list-group list-group-flush">
+      <li class="list-group-item">Item 1</li>
+      <li class="list-group-item">Item 2</li>
+      <li class="list-group-item">Item 3</li>
+      <li class="list-group-item">Item 4</li>
+      <li class="list-group-item">Item 5</li>
+      <li class="list-group-item">Item 6</li>
+      <li class="list-group-item">Item 7</li>
+      <li class="list-group-item">Item 8</li>
+    </ol>
+    <div class="sticky-bottom text-bg-dark px-3 py-2 fw-bold">Sticky footer</div>
+  </div>
+</x-example>
+
+<h2 id="responsive-sticky-bottom">Responsive sticky bottom</h2>
+<x-code lang="html">
+<div class="sticky-sm-bottom">Sticky on viewports sized SM (small) or wider</div>
+<div class="sticky-md-bottom">Sticky on viewports sized MD (medium) or wider</div>
+<div class="sticky-lg-bottom">Sticky on viewports sized LG (large) or wider</div>
+<div class="sticky-xl-bottom">Sticky on viewports sized XL (extra-large) or wider</div>
+<div class="sticky-xxl-bottom">Sticky on viewports sized XXL (extra-extra-large) or wider</div>
+</x-code>
+
+<h2 id="css">CSS</h2>
+<x-code lang="css">
+.fixed-top    { position: fixed; top: 0; right: 0; left: 0; z-index: 1030; }
+.fixed-bottom { position: fixed; right: 0; bottom: 0; left: 0; z-index: 1030; }
+.sticky-top    { position: sticky; top: 0; z-index: 1020; }
+.sticky-bottom { position: sticky; bottom: 0; z-index: 1020; }
+</x-code>
+<p>
+  Sass: <code>$zindex-fixed: 1030</code> and <code>$zindex-sticky: 1020</code>, Bootstrap's defaults. Sticky fails silently if an ancestor has <code>overflow: hidden</code>
+  or if the element is taller than the scroller.
+</p>

@@ -1,0 +1,250 @@
+<!--
+title: Borders
+description: Use border utilities to style the border and border-radius of an element. Corners are square by default.
+section: Utilities
+order: 3
+-->
+<x-toc></x-toc>
+
+<h2 id="border">Border</h2>
+<p>Use border utilities to add or remove an element's borders. Choose from all borders or one at a time.</p>
+
+<h3 id="additive">Additive</h3>
+<p>Add borders to custom elements:</p>
+<x-example class="d-flex flex-wrap gap-3">
+  <span class="d-inline-block p-4 bg-body-tertiary border"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border-top"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border-end"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border-bottom"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border-start"></span>
+</x-example>
+
+<h3 id="subtractive">Subtractive</h3>
+<p>Or remove borders:</p>
+<x-example class="d-flex flex-wrap gap-3">
+  <span class="d-inline-block p-4 bg-body-tertiary border border-0"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border border-top-0"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border border-end-0"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border border-bottom-0"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border border-start-0"></span>
+</x-example>
+
+<h2 id="color">Color</h2>
+<p>
+  Change the border colour with utilities built on the theme colours. In dark mode, <code>.border-primary</code>
+  is white, and <code>.border-secondary</code>, <code>.border-success</code>, <code>.border-info</code> and
+  <code>.border-danger</code> switch to lighter shades so they stay visible on black.
+</p>
+<x-example class="d-flex flex-wrap gap-3">
+  <span class="d-inline-block p-4 bg-body-tertiary border border-primary"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border border-primary-subtle"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border border-secondary"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border border-secondary-subtle"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border border-success"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border border-success-subtle"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border border-danger"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border border-danger-subtle"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border border-warning"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border border-warning-subtle"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border border-info"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border border-info-subtle"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border border-light"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border border-light-subtle"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border border-dark"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border border-dark-subtle"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border border-black"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border border-white"></span>
+</x-example>
+<p>Or modify the default <code>border-color</code> of a component:</p>
+<x-example>
+  <div class="mb-4">
+    <label for="borders-exampleFormControlInput1" class="form-label">Email address</label>
+    <input type="email" class="form-control border-success" id="borders-exampleFormControlInput1" placeholder="name@example.com">
+  </div>
+  <div class="h4 pb-2 mb-4 text-danger border-bottom border-danger">
+    Dangerous heading
+  </div>
+  <div class="p-3 bg-info bg-opacity-10 border border-info border-start-0">
+    Changing border colour and width
+  </div>
+</x-example>
+
+<h2 id="opacity">Opacity</h2>
+<p>
+  <code>border-color</code> utilities are generated with Sass using CSS variables. This lets you change the
+  border opacity in real time without compiling.
+</p>
+
+<h3 id="how-it-works">How it works</h3>
+<p>Consider the default <code>.border-success</code> utility.</p>
+<x-code lang="css">
+.border-success {
+  --bs-border-opacity: 1;
+  border-color: rgba(var(--bs-success-rgb), var(--bs-border-opacity)) !important;
+}
+</x-code>
+<p>
+  The utility uses the RGB version of <code>--bs-success</code> and attaches a second variable,
+  <code>--bs-border-opacity</code>, for the alpha transparency.
+</p>
+
+<h3 id="example">Example</h3>
+<p>To change that opacity, override <code>--bs-border-opacity</code> with custom styles or inline styles.</p>
+<x-example>
+  <div class="border border-success p-2 mb-2">This is default success border</div>
+  <div class="border border-success p-2" style="--bs-border-opacity: .5;">This is 50% opacity success border</div>
+</x-example>
+<p>Or choose from any of the <code>.border-opacity</code> utilities:</p>
+<x-example>
+  <div class="border border-success p-2 mb-2">This is default success border</div>
+  <div class="border border-success p-2 mb-2 border-opacity-75">This is 75% opacity success border</div>
+  <div class="border border-success p-2 mb-2 border-opacity-50">This is 50% opacity success border</div>
+  <div class="border border-success p-2 mb-2 border-opacity-25">This is 25% opacity success border</div>
+  <div class="border border-success p-2 border-opacity-10">This is 10% opacity success border</div>
+</x-example>
+
+<h2 id="width">Width</h2>
+<x-example class="d-flex flex-wrap gap-3">
+  <span class="d-inline-block p-4 bg-body-tertiary border border-1"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border border-2"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border border-3"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border border-4"></span>
+  <span class="d-inline-block p-4 bg-body-tertiary border border-5"></span>
+</x-example>
+
+<h2 id="radius">Radius</h2>
+<p>
+  Add classes to an element to round its corners. In Bitlariat every <code>--bs-border-radius*</code> variable
+  is <code>0</code>, so <code>.rounded</code> and <code>.rounded-1</code> to <code>.rounded-5</code> render
+  square by default. They read the variables, so a theme that raises the radius rounds them with no markup
+  change. <code>.rounded-circle</code> (<code>50%</code>) and <code>.rounded-pill</code>
+  (<code>50rem</code>) still round.
+</p>
+<x-example class="d-flex flex-wrap gap-3">
+  <span class="d-inline-block p-4 text-bg-secondary rounded"></span>
+  <span class="d-inline-block p-4 text-bg-secondary rounded-top"></span>
+  <span class="d-inline-block p-4 text-bg-secondary rounded-end"></span>
+  <span class="d-inline-block p-4 text-bg-secondary rounded-bottom"></span>
+  <span class="d-inline-block p-4 text-bg-secondary rounded-start"></span>
+  <span class="d-inline-block p-4 text-bg-secondary rounded-circle"></span>
+  <span class="d-inline-block p-4 text-bg-secondary rounded-pill" style="width: 8rem"></span>
+</x-example>
+
+<h3 id="sizes">Sizes</h3>
+<p>Use the scaling classes for larger or smaller rounded corners. Sizes range from <code>0</code> to <code>5</code>.</p>
+<x-example class="d-flex flex-wrap gap-3">
+  <span class="d-inline-block p-4 text-bg-secondary rounded-0"></span>
+  <span class="d-inline-block p-4 text-bg-secondary rounded-1"></span>
+  <span class="d-inline-block p-4 text-bg-secondary rounded-2"></span>
+  <span class="d-inline-block p-4 text-bg-secondary rounded-3"></span>
+  <span class="d-inline-block p-4 text-bg-secondary rounded-4"></span>
+  <span class="d-inline-block p-4 text-bg-secondary rounded-5"></span>
+</x-example>
+<table class="table table-sm">
+  <thead><tr><th scope="col">Class</th><th scope="col">Variable</th><th scope="col">Bitlariat value</th></tr></thead>
+  <tbody>
+    <tr><td><code>.rounded-0</code></td><td></td><td>0</td></tr>
+    <tr><td><code>.rounded-1</code></td><td><code>--bs-border-radius-sm</code></td><td>0</td></tr>
+    <tr><td><code>.rounded</code>, <code>.rounded-2</code></td><td><code>--bs-border-radius</code></td><td>0</td></tr>
+    <tr><td><code>.rounded-3</code></td><td><code>--bs-border-radius-lg</code></td><td>0</td></tr>
+    <tr><td><code>.rounded-4</code></td><td><code>--bs-border-radius-xl</code></td><td>0</td></tr>
+    <tr><td><code>.rounded-5</code></td><td><code>--bs-border-radius-xxl</code></td><td>0</td></tr>
+    <tr><td><code>.rounded-circle</code></td><td></td><td>50%</td></tr>
+    <tr><td><code>.rounded-pill</code></td><td><code>--bs-border-radius-pill</code></td><td>50rem</td></tr>
+  </tbody>
+</table>
+<p>Set the variables on any element to round everything inside it. Here the same classes as above get Bootstrap's default radii:</p>
+<x-example class="d-flex flex-wrap gap-3">
+  <div class="d-flex flex-wrap gap-3" style="--bs-border-radius-sm: .25rem; --bs-border-radius: .375rem; --bs-border-radius-lg: .5rem; --bs-border-radius-xl: 1rem; --bs-border-radius-xxl: 2rem;">
+    <span class="d-inline-block p-4 text-bg-secondary rounded-1"></span>
+    <span class="d-inline-block p-4 text-bg-secondary rounded-2"></span>
+    <span class="d-inline-block p-4 text-bg-secondary rounded-3"></span>
+    <span class="d-inline-block p-4 text-bg-secondary rounded-4"></span>
+    <span class="d-inline-block p-4 text-bg-secondary rounded-5"></span>
+  </div>
+</x-example>
+<x-example class="d-flex flex-wrap gap-3">
+  <span class="d-inline-block p-4 text-bg-secondary rounded-bottom-1" style="--bs-border-radius-sm: .25rem"></span>
+  <span class="d-inline-block p-4 text-bg-secondary rounded-start-2" style="--bs-border-radius: .375rem"></span>
+  <span class="d-inline-block p-4 text-bg-secondary rounded-end-circle"></span>
+  <span class="d-inline-block p-4 text-bg-secondary rounded-start-pill" style="width: 8rem"></span>
+  <span class="d-inline-block p-4 text-bg-secondary rounded-5 rounded-top-0" style="--bs-border-radius-xxl: 2rem"></span>
+</x-example>
+
+<h2 id="css">CSS</h2>
+
+<h3 id="variables">Variables</h3>
+<x-code lang="css">
+:root, [data-bs-theme="light"] {
+  --bs-border-width: 1px;
+  --bs-border-style: solid;
+  --bs-border-color: #d4d4d4;
+  --bs-border-color-translucent: rgba(0, 0, 0, 0.2);
+  --bs-border-radius: 0;
+  --bs-border-radius-sm: 0;
+  --bs-border-radius-lg: 0;
+  --bs-border-radius-xl: 0;
+  --bs-border-radius-xxl: 0;
+  --bs-border-radius-pill: 50rem;
+}
+[data-bs-theme="dark"] {
+  --bs-border-color: #404040;
+  --bs-border-color-translucent: rgba(255, 255, 255, 0.2);
+}
+</x-code>
+
+<h3 id="sass-variables">Sass variables</h3>
+<p>From <code>scss/_variables.scss</code>. A theme rounds every corner by setting <code>$bl-radius</code> before the import.</p>
+<x-code lang="scss">
+$border-width: 1px;
+$border-color: $bl-gray-300;
+$border-color-translucent: rgba($bl-black, 0.2);
+$border-radius: $bl-radius;     // 0
+$border-radius-sm: $bl-radius;
+$border-radius-lg: $bl-radius;
+$border-radius-xl: $bl-radius;
+$border-radius-xxl: $bl-radius;
+$border-radius-pill: 50rem;
+</x-code>
+
+<h3 id="sass-utilities-api">Sass utilities API</h3>
+<p>
+  Widths come from Bootstrap's <code>$border-widths</code> map (1 to 5), colours from
+  <code>$utilities-border-colors</code>, and radius sizes from the <code>"rounded"</code> entry in
+  <code>$utilities</code>. See the <a href="api.html">utility API</a>.
+</p>
+<x-code lang="scss">
+"border-color": (
+  property: border-color,
+  class: border,
+  local-vars: (
+    "border-opacity": 1
+  ),
+  values: $utilities-border-colors
+),
+"subtle-border-color": (
+  property: border-color,
+  class: border,
+  values: $utilities-border-subtle
+),
+"border-width": (
+  property: border-width,
+  class: border,
+  values: $border-widths
+),
+"rounded": (
+  property: border-radius,
+  class: rounded,
+  values: (
+    null: var(--#{$prefix}border-radius),
+    0: 0,
+    1: var(--#{$prefix}border-radius-sm),
+    2: var(--#{$prefix}border-radius),
+    3: var(--#{$prefix}border-radius-lg),
+    4: var(--#{$prefix}border-radius-xl),
+    5: var(--#{$prefix}border-radius-xxl),
+    circle: 50%,
+    pill: var(--#{$prefix}border-radius-pill)
+  )
+),
+</x-code>

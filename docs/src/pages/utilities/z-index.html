@@ -1,0 +1,111 @@
+<!--
+title: Z-index
+description: Use the low-level z-index utilities to change the stack level of an element or component.
+section: Utilities
+order: 20
+-->
+<x-toc></x-toc>
+
+<h2 id="example">Example</h2>
+<p>
+  Use <code>z-index</code> utilities to stack elements on top of one another. They need a
+  <code>position</code> value other than <code>static</code>, set with custom styles or the
+  <a href="position.html">position utilities</a>.
+</p>
+<x-callout type="info">
+  These are "low-level" <code>z-index</code> utilities because their values run from <code>-1</code> to
+  <code>3</code>, which Bootstrap uses for the layout of overlapping components. High <code>z-index</code>
+  values are for overlay components like modals, dropdowns and tooltips.
+</x-callout>
+<x-example>
+  <div class="position-relative" style="height: 220px">
+    <div class="z-3 position-absolute p-5 bg-secondary text-white border" style="left: 0; top: 0">
+      <span class="fw-bold">z-3</span>
+    </div>
+    <div class="z-2 position-absolute p-5 bg-secondary-subtle text-secondary-emphasis border" style="left: 2.5rem; top: 1rem">
+      <span class="fw-bold">z-2</span>
+    </div>
+    <div class="z-1 position-absolute p-5 bg-body-secondary border" style="left: 5rem; top: 2rem">
+      <span class="fw-bold">z-1</span>
+    </div>
+    <div class="z-0 position-absolute p-5 bg-body-tertiary border" style="left: 7.5rem; top: 3rem">
+      <span class="fw-bold">z-0</span>
+    </div>
+    <div class="z-n1 position-absolute p-5 bg-body border" style="left: 10rem; top: 4rem">
+      <span class="fw-bold">z-n1</span>
+    </div>
+  </div>
+</x-example>
+<table class="table">
+  <thead>
+    <tr><th scope="col">Class</th><th scope="col"><code>z-index</code></th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>.z-n1</code></td><td>-1</td></tr>
+    <tr><td><code>.z-0</code></td><td>0</td></tr>
+    <tr><td><code>.z-1</code></td><td>1</td></tr>
+    <tr><td><code>.z-2</code></td><td>2</td></tr>
+    <tr><td><code>.z-3</code></td><td>3</td></tr>
+  </tbody>
+</table>
+
+<h2 id="overlays">Overlays</h2>
+<p>
+  Bootstrap overlay components, such as dropdown, modal, offcanvas, popover, toast and tooltip, have their own
+  <code>z-index</code> values. Bitlariat keeps Bootstrap's scale unchanged. There are no utility classes for
+  these levels. Use the <code>--z-*</code> tokens in your own CSS when an element has to sit on the same level
+  as a component.
+</p>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Layer</th><th scope="col">Sass variable</th><th scope="col">Token</th><th scope="col">Value</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Dropdown</td><td><code>$zindex-dropdown</code></td><td><code>--z-dropdown</code></td><td>1000</td></tr>
+    <tr><td>Sticky</td><td><code>$zindex-sticky</code></td><td><code>--z-sticky</code></td><td>1020</td></tr>
+    <tr><td>Fixed</td><td><code>$zindex-fixed</code></td><td><code>--z-fixed</code></td><td>1030</td></tr>
+    <tr><td>Offcanvas backdrop</td><td><code>$zindex-offcanvas-backdrop</code></td><td></td><td>1040</td></tr>
+    <tr><td>Offcanvas</td><td><code>$zindex-offcanvas</code></td><td><code>--z-offcanvas</code></td><td>1045</td></tr>
+    <tr><td>Modal backdrop</td><td><code>$zindex-modal-backdrop</code></td><td></td><td>1050</td></tr>
+    <tr><td>Modal</td><td><code>$zindex-modal</code></td><td><code>--z-modal</code></td><td>1055</td></tr>
+    <tr><td>Popover</td><td><code>$zindex-popover</code></td><td><code>--z-popover</code></td><td>1070</td></tr>
+    <tr><td>Tooltip</td><td><code>$zindex-tooltip</code></td><td><code>--z-tooltip</code></td><td>1080</td></tr>
+    <tr><td>Toast</td><td><code>$zindex-toast</code></td><td><code>--z-toast</code></td><td>1090</td></tr>
+  </tbody>
+</table>
+<x-code lang="css">
+.chat-launcher {
+  position: fixed;
+  z-index: var(--z-fixed);
+}
+</x-code>
+<p>
+  Most Bitlariat overlays open through the Popover API or <code>&lt;dialog&gt;</code> into the browser's top
+  layer, which paints above every <code>z-index</code> on the page. The values above still apply to sticky and
+  fixed elements, to the <code>:target</code> fallbacks, and to your own positioned elements. See
+  <a href="../layout/z-index.html">Layout: Z-index</a>.
+</p>
+
+<h2 id="css">CSS</h2>
+
+<h3 id="sass-maps">Sass maps</h3>
+<p>Customize this Sass map to change the available values and generated utilities.</p>
+<x-code lang="scss">
+$zindex-levels: (
+  n1: -1,
+  0: 0,
+  1: 1,
+  2: 2,
+  3: 3
+);
+</x-code>
+
+<h3 id="sass-utilities-api">Sass utilities API</h3>
+<p>Z-index utilities are declared in Bootstrap's <code>scss/_utilities.scss</code>. See the <a href="api.html">utility API</a>.</p>
+<x-code lang="scss">
+"z-index": (
+  property: z-index,
+  class: z,
+  values: $zindex-levels,
+)
+</x-code>

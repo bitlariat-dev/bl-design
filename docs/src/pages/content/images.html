@@ -1,0 +1,107 @@
+<!--
+title: Images
+description: Responsive images, thumbnails, alignment and the picture element.
+section: Content
+order: 3
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  Image classes are Bootstrap's, unchanged. Bitlariat changes two things. The thumbnail border uses
+  <code>--bs-border-color</code> (<code>#d4d4d4</code> in light mode, <code>#404040</code> in dark mode). The
+  thumbnail radius is 0, like every radius in the system. The examples use inline SVG placeholders, so the
+  docs load no external images.
+</p>
+
+<h2 id="responsive-images">Responsive images</h2>
+<p>
+  Make an image responsive with <code>.img-fluid</code>. It sets <code>max-width: 100%;</code> and
+  <code>height: auto;</code>, so the image scales with the width of its parent.
+</p>
+<x-example>
+  <svg class="img-fluid" width="100%" height="250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Responsive image" preserveAspectRatio="xMidYMid slice"><rect width="100%" height="100%" fill="var(--bs-secondary-bg)"/><text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em" text-anchor="middle">Responsive image</text></svg>
+</x-example>
+<x-code lang="html">
+<img src="..." class="img-fluid" alt="...">
+</x-code>
+
+<h2 id="image-thumbnails">Image thumbnails</h2>
+<p>
+  Use <code>.img-thumbnail</code> to give an image a 1px border and <code>.25rem</code> of padding in the
+  body background colour. The <a href="../utilities/borders.html">border utilities</a> also work on images.
+</p>
+<x-example>
+  <svg class="img-thumbnail" width="200" height="200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: 200x200"><rect width="100%" height="100%" fill="var(--bs-secondary-bg)"/><text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em" text-anchor="middle">200x200</text></svg>
+</x-example>
+<x-code lang="html">
+<img src="..." class="img-thumbnail" alt="...">
+</x-code>
+
+<h2 id="aligning-images">Aligning images</h2>
+<p>
+  Align images with the <a href="../utilities/float.html">float utilities</a> or the
+  <a href="../utilities/text.html">text alignment classes</a>. Center a block-level image with the
+  <code>.mx-auto</code> margin utility.
+</p>
+<x-example>
+  <div class="clearfix">
+    <svg class="rounded float-start" width="200" height="200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: 200x200"><rect width="100%" height="100%" fill="var(--bs-secondary-bg)"/><text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em" text-anchor="middle">200x200</text></svg>
+    <svg class="rounded float-end" width="200" height="200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: 200x200"><rect width="100%" height="100%" fill="var(--bs-secondary-bg)"/><text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em" text-anchor="middle">200x200</text></svg>
+  </div>
+</x-example>
+<x-code lang="html">
+<img src="..." class="rounded float-start" alt="...">
+<img src="..." class="rounded float-end" alt="...">
+</x-code>
+<x-example>
+  <svg class="rounded mx-auto d-block" width="200" height="200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: 200x200"><rect width="100%" height="100%" fill="var(--bs-secondary-bg)"/><text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em" text-anchor="middle">200x200</text></svg>
+</x-example>
+<x-code lang="html">
+<img src="..." class="rounded mx-auto d-block" alt="...">
+</x-code>
+<x-example>
+  <div class="text-center">
+    <svg class="rounded" width="200" height="200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: 200x200"><rect width="100%" height="100%" fill="var(--bs-secondary-bg)"/><text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em" text-anchor="middle">200x200</text></svg>
+  </div>
+</x-example>
+<x-code lang="html">
+<div class="text-center">
+  <img src="..." class="rounded" alt="...">
+</div>
+</x-code>
+<x-callout type="info">
+  <code>.rounded</code> resolves to a radius of 0 in Bitlariat. Use <code>.rounded-circle</code> or
+  <code>.rounded-pill</code> when you want a round crop.
+</x-callout>
+
+<h2 id="picture">Picture</h2>
+<p>
+  If you use <code>&lt;picture&gt;</code> to list several <code>&lt;source&gt;</code> elements for one
+  <code>&lt;img&gt;</code>, add the <code>.img-*</code> classes to the <code>&lt;img&gt;</code>, not to the
+  <code>&lt;picture&gt;</code> tag.
+</p>
+<x-code lang="html">
+<picture>
+  <source srcset="..." type="image/svg+xml">
+  <img src="..." class="img-fluid img-thumbnail" alt="...">
+</picture>
+</x-code>
+<p>
+  For dark-mode artwork, add a <code>&lt;source media="(prefers-color-scheme: dark)"&gt;</code> before the
+  light default. This follows the operating system setting. It does not follow <code>data-bs-theme</code> or
+  the <a href="../customize/color-modes.html">color mode toggle</a>.
+</p>
+
+<h2 id="sass">Sass</h2>
+
+<h3 id="sass-variables">Variables</h3>
+<p>Thumbnail variables. Bitlariat keeps Bootstrap's values; the radius resolves to 0.</p>
+<x-code lang="scss">
+$thumbnail-padding:         .25rem;
+$thumbnail-bg:              var(--bs-body-bg);
+$thumbnail-border-width:    var(--bs-border-width);
+$thumbnail-border-color:    var(--bs-border-color);
+$thumbnail-border-radius:   var(--bs-border-radius);
+$thumbnail-box-shadow:      var(--bs-box-shadow-sm);
+</x-code>

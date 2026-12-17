@@ -1,0 +1,222 @@
+<!--
+title: Floating labels
+description: Labels that float over the field, driven by :placeholder-shown. No script.
+section: Forms
+order: 7
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  Wrap a pair of <code>&lt;input class="form-control"&gt;</code> and <code>&lt;label&gt;</code> elements in
+  <code>.form-floating</code>. The label starts inside the field. When the field has focus or a value, the
+  label shrinks and moves to the top. Bootstrap does this with the <code>:placeholder-shown</code>
+  pseudo-class, so it never needed JavaScript. Bitlariat adds no rules here. The colours, square corners and
+  focus ring come from the ordinary <a href="form-control.html">form control</a>.
+</p>
+<ul>
+  <li>The input needs a <code>placeholder</code> attribute, even an empty-looking one. Without it <code>:placeholder-shown</code> never matches and the label never floats.</li>
+  <li>The <code>&lt;input&gt;</code> must come before the <code>&lt;label&gt;</code>. The CSS uses the sibling combinator.</li>
+  <li>Floated labels render at 85% scale. The field text stays full size.</li>
+</ul>
+
+<h2 id="example">Example</h2>
+<x-example>
+  <div class="form-floating mb-3">
+    <input type="email" class="form-control" id="floating-email" placeholder="name@example.com" />
+    <label for="floating-email">Email address</label>
+  </div>
+  <div class="form-floating">
+    <input type="password" class="form-control" id="floating-password" placeholder="Password" />
+    <label for="floating-password">Password</label>
+  </div>
+</x-example>
+<p>When the input already has a <code>value</code>, the <code>&lt;label&gt;</code> starts in its floated position.</p>
+<x-example>
+  <div class="form-floating">
+    <input type="email" class="form-control" id="floating-email-value" placeholder="name@example.com" value="test@example.com" />
+    <label for="floating-email-value">Input with value</label>
+  </div>
+</x-example>
+<p>
+  Validation styles work too. This field has <code>.is-invalid</code>, as if set by the server. A live field
+  colours itself through <code>:user-invalid</code> once the user has edited it.
+</p>
+<x-example>
+  <div class="form-floating">
+    <input type="email" class="form-control is-invalid" id="floating-email-invalid" placeholder="name@example.com" value="test@example.com" />
+    <label for="floating-email-invalid">Invalid input</label>
+  </div>
+</x-example>
+
+<h2 id="textareas">Textareas</h2>
+<p>
+  A <code>&lt;textarea&gt;</code> with <code>.form-control</code> has the same height as an
+  <code>&lt;input&gt;</code> by default.
+</p>
+<x-example>
+  <div class="form-floating">
+    <textarea class="form-control" placeholder="Leave a comment here" id="floating-textarea"></textarea>
+    <label for="floating-textarea">Comments</label>
+  </div>
+</x-example>
+<p>
+  To set a custom height, do not use the <code>rows</code> attribute. Set an explicit <code>height</code>,
+  inline or in your own CSS. A floated label on a textarea gets a backing in the field colour
+  (<code>::after</code>), so text that scrolls under it stays legible.
+</p>
+<x-example>
+  <div class="form-floating">
+    <textarea class="form-control" placeholder="Leave a comment here" id="floating-textarea-tall" style="height: 100px"></textarea>
+    <label for="floating-textarea-tall">Comments</label>
+  </div>
+</x-example>
+
+<h2 id="selects">Selects</h2>
+<p>
+  Besides <code>.form-control</code>, floating labels work only on <code>.form-select</code>. A select always
+  shows its label in the floated state. Selects with <code>size</code> or <code>multiple</code> are not
+  supported.
+</p>
+<x-example>
+  <div class="form-floating">
+    <select class="form-select" id="floating-select" aria-label="Floating label select example">
+      <option selected>Open this select menu</option>
+      <option value="1">One</option>
+      <option value="2">Two</option>
+      <option value="3">Three</option>
+    </select>
+    <label for="floating-select">Works with selects</label>
+  </div>
+</x-example>
+
+<h2 id="disabled">Disabled</h2>
+<p>
+  Add the <code>disabled</code> attribute to an input, textarea or select. The field turns gray, ignores
+  pointer events and cannot take focus. The label dims to match.
+</p>
+<x-example>
+  <div class="form-floating mb-3">
+    <input type="email" class="form-control" id="floating-disabled" placeholder="name@example.com" disabled />
+    <label for="floating-disabled">Email address</label>
+  </div>
+  <div class="form-floating mb-3">
+    <textarea class="form-control" placeholder="Leave a comment here" id="floating-disabled-textarea" disabled></textarea>
+    <label for="floating-disabled-textarea">Comments</label>
+  </div>
+  <div class="form-floating mb-3">
+    <textarea class="form-control" placeholder="Leave a comment here" id="floating-disabled-textarea-tall" style="height: 100px" disabled>Disabled textarea with some text inside</textarea>
+    <label for="floating-disabled-textarea-tall">Comments</label>
+  </div>
+  <div class="form-floating">
+    <select class="form-select" id="floating-disabled-select" aria-label="Floating label disabled select example" disabled>
+      <option selected>Open this select menu</option>
+      <option value="1">One</option>
+      <option value="2">Two</option>
+      <option value="3">Three</option>
+    </select>
+    <label for="floating-disabled-select">Works with selects</label>
+  </div>
+</x-example>
+
+<h2 id="readonly-plaintext">Readonly plaintext</h2>
+<p>
+  Floating labels support <code>.form-control-plaintext</code>. Use it to switch from an editable
+  <code>&lt;input&gt;</code> to a plain text value without changing the page layout.
+</p>
+<x-example>
+  <div class="form-floating mb-3">
+    <input type="email" readonly class="form-control-plaintext" id="floating-plaintext-empty" placeholder="name@example.com" />
+    <label for="floating-plaintext-empty">Empty input</label>
+  </div>
+  <div class="form-floating">
+    <input type="email" readonly class="form-control-plaintext" id="floating-plaintext" placeholder="name@example.com" value="name@example.com" />
+    <label for="floating-plaintext">Input with value</label>
+  </div>
+</x-example>
+
+<h2 id="input-groups">Input groups</h2>
+<p>
+  Floating labels work inside <code>.input-group</code>. The <code>.form-floating</code> wrapper is the flex
+  item.
+</p>
+<x-example>
+  <div class="input-group">
+    <span class="input-group-text">@</span>
+    <div class="form-floating">
+      <input type="text" class="form-control" id="floating-input-group-1" placeholder="Username" />
+      <label for="floating-input-group-1">Username</label>
+    </div>
+  </div>
+</x-example>
+<p>
+  With validation, put the <code>-feedback</code> element outside the <code>.form-floating</code> and inside
+  the <code>.input-group</code>. Add <code>.has-validation</code> to the group so the feedback wraps below.
+</p>
+<x-example>
+  <div class="input-group has-validation">
+    <span class="input-group-text">@</span>
+    <div class="form-floating is-invalid">
+      <input type="text" class="form-control is-invalid" id="floating-input-group-2" placeholder="Username" required />
+      <label for="floating-input-group-2">Username</label>
+    </div>
+    <div class="invalid-feedback">Please choose a username.</div>
+  </div>
+</x-example>
+
+<h2 id="layout">Layout</h2>
+<p>
+  With the grid system, place form elements inside column classes.
+</p>
+<x-example>
+  <div class="row g-2">
+    <div class="col-md">
+      <div class="form-floating">
+        <input type="email" class="form-control" id="floating-layout-email" placeholder="name@example.com" value="mdo@example.com" />
+        <label for="floating-layout-email">Email address</label>
+      </div>
+    </div>
+    <div class="col-md">
+      <div class="form-floating">
+        <select class="form-select" id="floating-layout-select" aria-label="Floating label select example">
+          <option selected>Open this select menu</option>
+          <option value="1">One</option>
+          <option value="2">Two</option>
+          <option value="3">Three</option>
+        </select>
+        <label for="floating-layout-select">Works with selects</label>
+      </div>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="no-javascript">No JavaScript</h2>
+<p>This is the whole mechanism:</p>
+<x-code lang="css">
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label,
+.form-floating > .form-control-plaintext ~ label,
+.form-floating > .form-select ~ label {
+  transform: scale(.85) translateY(-.5rem) translateX(.15rem);
+}
+</x-code>
+<p>
+  Autofilled fields float the label too (<code>:-webkit-autofill</code>). Under
+  <code>prefers-reduced-motion: reduce</code>, the label moves without a transition.
+</p>
+
+<h2 id="sass-variables">Sass variables</h2>
+<p>Bitlariat does not override any <code>$form-floating-*</code> variable. Bootstrap's defaults:</p>
+<x-code lang="scss">
+$form-floating-height: add(3.5rem, $input-height-border);
+$form-floating-line-height: 1.25;
+$form-floating-padding-x: $input-padding-x;
+$form-floating-padding-y: 1rem;
+$form-floating-input-padding-t: 1.625rem;
+$form-floating-input-padding-b: .625rem;
+$form-floating-label-height: 1.5em;
+$form-floating-label-opacity: .65;
+$form-floating-label-transform: scale(.85) translateY(-.5rem) translateX(.15rem);
+$form-floating-label-disabled-color: $gray-600;   // #525252
+$form-floating-transition: opacity .1s ease-in-out, transform .1s ease-in-out;
+</x-code>

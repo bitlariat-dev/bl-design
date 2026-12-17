@@ -1,0 +1,61 @@
+<!--
+title: Text truncation
+description: Cut long text with an ellipsis on block and inline-block elements.
+section: Helpers
+order: 10
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  <code>.text-truncate</code> sets <code>white-space: nowrap</code>, <code>overflow: hidden</code> and
+  <code>text-overflow: ellipsis</code>. It only works on elements that are <code>display: block</code> or
+  <code>display: inline-block</code> and have a constrained width. Inline text, flex items without
+  <code>min-width: 0</code>, and table cells with <code>width: auto</code> will not truncate.
+</p>
+<x-example>
+  <!-- Block level -->
+  <div class="row">
+    <div class="col-2 text-truncate">
+      This text is quite long, and will be truncated once displayed.
+    </div>
+  </div>
+
+  <!-- Inline level -->
+  <span class="d-inline-block text-truncate mt-3" style="max-width: 150px">
+    This text is quite long, and will be truncated once displayed.
+  </span>
+</x-example>
+
+<h2 id="in-components">In components</h2>
+<p>A list of long titles in a narrow column is a common case.</p>
+<x-example>
+  <ul class="list-group" style="max-width: 16rem">
+    <li class="list-group-item text-truncate">This text is quite long, and will be truncated once displayed.</li>
+    <li class="list-group-item text-truncate">A second list item with a long title that does not fit on one line</li>
+    <li class="list-group-item text-truncate">A short item</li>
+  </ul>
+</x-example>
+<p>A flex item does not shrink below its content width by default, so it will not truncate. Bitlariat has no <code>min-width: 0</code> utility. Use <code>.text-truncate</code> with <code>.flex-grow-1</code> and <code>width: 0</code>, as below.</p>
+<x-example>
+  <div class="hstack gap-3" style="max-width: 24rem">
+    <span class="badge text-bg-danger">New</span>
+    <span class="text-truncate flex-grow-1" style="width: 0">This text is quite long, and will be truncated once displayed.</span>
+    <button type="button" class="btn btn-sm btn-outline-secondary">View</button>
+  </div>
+</x-example>
+<x-callout type="warning">
+  Truncated text is still in the DOM, but sighted users cannot read it. If the full text matters, put it in a
+  <code>title</code> attribute or a <a href="../components/tooltips.html">tooltip</a>. Never truncate the only
+  label on a control.
+</x-callout>
+
+<h2 id="css">CSS</h2>
+<x-code lang="css">
+.text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+</x-code>
+<p>Sass: <code>@include text-truncate;</code> applies the same three declarations in your own rules.</p>

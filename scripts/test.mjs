@@ -1,0 +1,282 @@
+// Smoke tests for the compiled theme and the built docs. No test framework:
+// each check throws on failure; the process exits non-zero.
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { join, resolve, dirname, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import { gzipSync } from "node:zlib";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+let failures = 0;
+const check = (name, ok, detail = "") => {
+  if (ok) console.log(`  ok   ${name}`);
+  else {
+    failures++;
+    console.log(`  FAIL ${name}${detail ? ` — ${detail}` : ""}`);
+  }
+};
+
+const css = readFileSync(join(root, "dist/bitlariat.css"), "utf8");
+const min = readFileSync(join(root, "dist/bitlariat.min.css"), "utf8");
+const upstream = readFileSync(join(root, "node_modules/bootstrap/dist/css/bootstrap.css"), "utf8");
+
+console.log("upstream compatibility");
+const classes = (s) =>
+  new Set(
+    [...s.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)].map((m) => m[1]),
+  );
+const props = (s) => new Set([...s.matchAll(/(--bs-[\w-]+)\s*:/g)].map((m) => m[1]));
+const ours = classes(css.replace(/url\([^)]*\)/g, ""));
+const missingClasses = [...classes(upstream.replace(/url\([^)]*\)/g, ""))].filter(
+  (c) => !ours.has(c),
+);
+check(
+  "every upstream class exists",
+  missingClasses.length === 0,
+  missingClasses.slice(0, 12).join(", "),
+);
+const ourProps = props(css);
+const missingProps = [...props(upstream)].filter((p) => !ourProps.has(p));
+check(
+  "every upstream --bs-* custom property is declared",
+  missingProps.length === 0,
+  missingProps.slice(0, 12).join(", "),
+);
+check(
+  "upstream JS states still styled",
+  [
+    /\.collapse:not\(details\):not\(\.show\)/,
+    /\.collapsing \{/,
+    /\.dropdown-menu\.show \{/,
+    /\.tab-content > \.active \{/,
+    /\.modal\.show:not\(\[popover\]\):not\(dialog\)/,
+    /\.offcanvas\.showing/,
+    /\.toast:not\(\.show\)/,
+    /\.tooltip\.show/,
+    /\.carousel-item\.active/,
+  ].every((re) => re.test(css)),
+);
+check(
+  "CSS carousel steps aside for upstream JS carousels",
+  /\.carousel:not\(\[data-bs-ride\]\) \.carousel-inner \{/.test(css),
+);
+check(
+  "CSS tooltip hands over to an attached JS tooltip",
+  /\[data-bs-toggle=tooltip\]\[aria-describedby\^=tooltip\]::before/.test(css),
+);
+
+console.log("neutral defaults");
+check("primary is black in light", /--bs-primary: #000;/.test(css));
+check(
+  "primary flips to white in dark",
+  /\[data-bs-theme=dark\],[^{]*\{[^}]*--bs-primary: #fff;/.test(css),
+);
+check(
+  "body is white on black text",
+  /--bs-body-bg: #fff;/.test(css) && /--bs-body-color: #000;/.test(css),
+);
+check("dark body is black", /--bs-body-bg: #000;/.test(css));
+check(
+  "square corners",
+  /--bs-border-radius: 0;/.test(css) &&
+    /--bs-border-radius-sm: 0;/.test(css) &&
+    /--bs-border-radius-lg: 0;/.test(css),
+);
+check(
+  "system font stack only",
+  /--bs-font-sans-serif: system-ui/.test(css) &&
+    !/@font-face/.test(css) &&
+    !/@import url/.test(css),
+);
+check("no remote requests", !/url\(["']?https?:/.test(css));
+check(
+  "auto dark via prefers-color-scheme",
+  /@media \(prefers-color-scheme: dark\) \{\n  :root:not\(\[data-bs-theme=light\]\)/.test(css),
+);
+check("no-JS color-mode toggle", /:root:has\(\.color-mode-check\[value=dark\]:checked\)/.test(css));
+check(
+  "token layer present",
+  /--color-accent: var\(--bs-primary\);/.test(css) && /--space-5: 3rem;/.test(css),
+);
+check(
+  "generic icons",
+  /\.icon \{/.test(css) && /\.icon-search \{/.test(css) && /\.icon-x \{/.test(css),
+);
+check("icons do not shadow .icon-link", /\.icon-link \{\s*display: inline-flex;/.test(css));
+check("no 'null' or 'undefined' literals", !/:\s*(null|undefined)\s*;/.test(css));
+
+console.log("no-JS components");
+check("no .fade:not(.show) opacity rule (JS-only)", !/\.fade:not\(\.show\)/.test(css));
+check("details dropdown", /details\[open\] > \.dropdown-menu \{/.test(css));
+check(
+  "modal opens via :popover-open / [open] / :target",
+  /\.modal:popover-open/.test(css) && /\.modal\[open\]/.test(css) && /\.modal:target/.test(css),
+);
+check("offcanvas opens via :popover-open", /\.offcanvas:popover-open/.test(css));
+check("accordion uses <details>", /\.accordion-item\[open\] > \.accordion-button/.test(css));
+check(
+  "tabs pair by index",
+  /\.tabs:has\(> \.nav > \.nav-item:nth-child\(12\) > \.nav-check:checked\)/.test(css),
+);
+check(
+  "navbar collapse via checkbox",
+  /\.navbar:has\(\.navbar-toggler-check:checked\) \.navbar-collapse/.test(css),
+);
+check("tooltip via attr()", /content: attr\(data-bs-title\);/.test(css));
+check("carousel scroll-snap", /scroll-snap-type: x mandatory;/.test(css));
+check("scrollspy via timeline-scope", /timeline-scope: --bl-spy-1/.test(css));
+check(
+  "closed popovers hidden",
+  /\.popover\[popover\]:not\(:popover-open\) \{\s*display: none;/.test(css),
+);
+check("native validation :user-invalid", /\.form-control:user-invalid \{/.test(css));
+check(
+  "separate rule for :user-invalid (no selector-list poisoning)",
+  !/\.is-invalid,\s*\n?\s*\.form-control:user-invalid/.test(css),
+);
+
+console.log("accessibility");
+check("solid focus ring colour", /--bs-focus-ring-color: #000;/.test(css));
+check("forced-colors focus outline", /@media \(forced-colors: active\)/.test(css));
+check("reduced motion honoured", /@media \(prefers-reduced-motion: reduce\)/.test(css));
+
+// WCAG contrast for every text-facing theme colour, both modes
+const hex = (h) => {
+  h = h.replace("#", "");
+  if (h.length === 3) h = [...h].map((c) => c + c).join("");
+  return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+};
+const lum = (h) =>
+  hex(h)
+    .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+    .reduce((a, c, i) => a + c * [0.2126, 0.7152, 0.0722][i], 0);
+const ratio = (a, b) => {
+  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+  return (x + 0.05) / (y + 0.05);
+};
+const decl = (block, name) => block.match(new RegExp(`${name}: (#[0-9a-f]{3,6});`))?.[1];
+const lightRoot = css.match(/:root,\n\[data-bs-theme=light\] \{[\s\S]*?\n\}/)[0];
+const darkRoot = css.match(/\[data-bs-theme=dark\],\n:root:has[^{]*\{[\s\S]*?\n\}/)[0];
+const low = [];
+for (const [mode, block, bg] of [
+  ["light", lightRoot, "#fff"],
+  ["dark", darkRoot, "#000"],
+]) {
+  for (const name of [
+    "body-color",
+    "secondary-color",
+    "tertiary-color",
+    "link-color",
+    "primary-text-emphasis",
+    "secondary-text-emphasis",
+    "success-text-emphasis",
+    "info-text-emphasis",
+    "warning-text-emphasis",
+    "danger-text-emphasis",
+    "light-text-emphasis",
+    "dark-text-emphasis",
+  ]) {
+    const v = decl(block, `--bs-${name}`);
+    if (!v) continue;
+    const r = ratio(v, bg);
+    if (r < 4.5) low.push(`${mode} ${name} ${v} ${r.toFixed(2)}:1`);
+  }
+}
+check("text tokens clear 4.5:1 on the page", low.length === 0, low.join("; "));
+const fills = [];
+for (const name of ["primary", "secondary", "success", "info", "danger"]) {
+  const v = decl(lightRoot, `--bs-${name}`);
+  if (ratio(v, "#fff") < 4.5) fills.push(`${name} ${v}`);
+}
+check("theme colours clear 4.5:1 as text on white", fills.length === 0, fills.join(", "));
+
+console.log("performance");
+const gz = gzipSync(min).length;
+check("minified + gzipped under 45 kB", gz < 45 * 1024, `${(gz / 1024).toFixed(1)} kB`);
+check("no backdrop-filter", !/backdrop-filter/.test(css));
+check("no web fonts", !/\.woff2?/.test(css));
+
+console.log("docs");
+const site = join(root, "docs/site");
+check("docs built", existsSync(join(site, "index.html")));
+const walk = (d) =>
+  readdirSync(d).flatMap((n) =>
+    statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : [join(d, n)],
+  );
+const htmlFiles = walk(site).filter((f) => f.endsWith(".html"));
+check("at least 85 pages", htmlFiles.length >= 85, `${htmlFiles.length} pages`);
+
+const broken = [];
+const scripts = [];
+const emptyExamples = [];
+const branded = [];
+for (const f of htmlFiles) {
+  const html = readFileSync(f, "utf8");
+  if (/<script[\s>]/i.test(html)) scripts.push(relative(site, f));
+  if (/ropebreak|wrestl|\bgold\b|\bnavy\b|\bcream\b|rb-bootstrap|Big Shoulders/i.test(html))
+    branded.push(relative(site, f));
+  const hrefs = [...html.matchAll(/(?:href|src)="([^"#]+)(?:#[^"]*)?"/g)].map((m) => m[1]);
+  for (const h of hrefs) {
+    if (/^(https?:|mailto:|data:)/.test(h) || h === "#!") continue;
+    const target = resolve(dirname(f), h);
+    if (!existsSync(target)) broken.push(`${relative(site, f)} → ${h}`);
+  }
+  const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+  for (const m of html.matchAll(/<a\b[^>]*\shref="#([^"!][^"]*)"/g)) {
+    if (!ids.has(m[1])) broken.push(`${relative(site, f)} → #${m[1]}`);
+  }
+  if (/<div class="docs-example-preview[^"]*">\s*<\/div>/.test(html))
+    emptyExamples.push(relative(site, f));
+}
+check("no <script> tags anywhere", scripts.length === 0, scripts.slice(0, 5).join(", "));
+check("no leftover RopeBreak branding", branded.length === 0, branded.slice(0, 10).join(", "));
+check("no broken internal links or anchors", broken.length === 0, broken.slice(0, 8).join("; "));
+check("no empty examples", emptyExamples.length === 0, emptyExamples.join(", "));
+
+const pages = JSON.parse(readFileSync(join(site, "pages.json"), "utf8"));
+const required = [
+  "getting-started/introduction",
+  "getting-started/no-javascript",
+  "getting-started/compatibility",
+  "getting-started/accessibility",
+  "customize/theming",
+  "customize/tokens",
+  "customize/color-modes",
+  "layout/grid",
+  "content/typography",
+  "content/icons",
+  "forms/overview",
+  "forms/validation",
+  "components/accordion",
+  "components/alerts",
+  "components/badge",
+  "components/breadcrumb",
+  "components/buttons",
+  "components/button-group",
+  "components/card",
+  "components/carousel",
+  "components/close-button",
+  "components/collapse",
+  "components/dropdowns",
+  "components/list-group",
+  "components/modal",
+  "components/navbar",
+  "components/navs-tabs",
+  "components/offcanvas",
+  "components/pagination",
+  "components/placeholders",
+  "components/popovers",
+  "components/progress",
+  "components/scrollspy",
+  "components/spinners",
+  "components/toasts",
+  "components/tooltips",
+  "utilities/api",
+  "utilities/spacing",
+  "utilities/colors",
+];
+const slugs = new Set(pages.map((p) => p.slug));
+const missing = required.filter((s) => !slugs.has(s));
+check("required pages present", missing.length === 0, missing.join(", "));
+
+console.log(failures ? `\n${failures} failure(s)` : "\nall checks passed");
+process.exit(failures ? 1 : 0);

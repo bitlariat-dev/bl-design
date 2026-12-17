@@ -1,0 +1,69 @@
+// Bitlariat palette — neutral grays plus plain hues.
+// Private `$bl-*` layer. Components use Bootstrap's semantic variables
+// (`--bs-primary`, `--bs-body-bg`, …) or the `--color-*` tokens, never these.
+// Every value is `!default`: a theme sets its own before importing Bitlariat.
+
+$bl-white: #fff !default;
+$bl-black: #000 !default;
+
+// Neutral ramp, no hue tint
+$bl-gray-50: #fafafa !default;
+$bl-gray-100: #f2f2f2 !default;
+$bl-gray-200: #e6e6e6 !default;
+$bl-gray-300: #d4d4d4 !default;
+$bl-gray-400: #a3a3a3 !default;
+$bl-gray-500: #737373 !default;
+$bl-gray-600: #525252 !default;
+$bl-gray-700: #404040 !default;
+$bl-gray-800: #262626 !default;
+$bl-gray-900: #171717 !default;
+
+// Plain hues. Each clears 4.5:1 against white.
+$bl-blue: #0050d8 !default;
+$bl-red: #c40000 !default;
+$bl-green: #007a1f !default;
+$bl-yellow: #ffd000 !default; // fills only; text on it is black
+$bl-cyan: #006d80 !default;
+
+// The same hues lifted for text on black (dark mode). Each clears 4.5:1.
+$bl-blue-light: #7aa7ff !default;
+$bl-red-light: #ff7a7a !default;
+$bl-green-light: #5fd27a !default;
+$bl-cyan-light: #5fc8db !default;
+
+// Typography — system stacks only, no web font request
+$bl-font-sans:
+  system-ui,
+  -apple-system,
+  "Segoe UI",
+  Roboto,
+  "Helvetica Neue",
+  "Noto Sans",
+  "Liberation Sans",
+  Arial,
+  sans-serif,
+  "Apple Color Emoji",
+  "Segoe UI Emoji",
+  "Segoe UI Symbol",
+  "Noto Color Emoji" !default;
+$bl-font-mono:
+  ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !default;
+$bl-font-display: $bl-font-sans !default; // themes swap in a display face here
+
+// Motion — short and linear-ish; reduced motion turns it off
+$bl-duration-fast: 100ms !default;
+$bl-duration-base: 150ms !default;
+$bl-duration-slow: 250ms !default;
+$bl-ease-standard: cubic-bezier(0.2, 0, 0, 1) !default;
+$bl-ease-emphasized: cubic-bezier(0.3, 0, 0, 1) !default;
+
+// Shadows — flat by default. Utilities still emit them for opt-in use.
+$bl-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.12) !default;
+$bl-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.16) !default;
+$bl-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.2) !default;
+$bl-shadow-sm-dark: 0 0 0 1px rgba(255, 255, 255, 0.15) !default;
+$bl-shadow-md-dark: 0 0 0 1px rgba(255, 255, 255, 0.2) !default;
+$bl-shadow-lg-dark: 0 0 0 1px rgba(255, 255, 255, 0.25) !default;
+
+// Square corners everywhere. Themes round them by changing one value.
+$bl-radius: 0 !default;

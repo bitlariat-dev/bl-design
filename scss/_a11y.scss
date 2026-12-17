@@ -1,0 +1,57 @@
+// Accessibility layer. Things Bootstrap leaves to the author.
+
+// Windows High Contrast / forced colours drops box-shadow, and Bootstrap
+// replaces the outline with a box-shadow on focus. Put the outline back.
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: $focus-ring-width solid CanvasText !important; // stylelint-disable-line declaration-no-important
+    outline-offset: 2px;
+  }
+
+  .btn,
+  .form-check-input,
+  .nav-link,
+  .page-link,
+  .badge,
+  .dropdown-menu,
+  .popover,
+  .toast,
+  .modal-content,
+  .offcanvas {
+    border-color: CanvasText;
+  }
+
+  .form-check-input:checked {
+    background-color: Highlight;
+    forced-color-adjust: none;
+  }
+}
+
+// Respect `prefers-reduced-motion`. Component transitions already drop out
+// through Bootstrap's `transition()` mixin; this covers the shared tokens.
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  [data-bs-theme] {
+    --#{$prefix}transition-base: none;
+    --#{$prefix}transition-fade: none;
+    --#{$prefix}transition-collapse: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+// Buttons use the shared two-ring focus style instead of a tinted glow
+.btn {
+  --#{$prefix}btn-focus-box-shadow: #{$focus-ring-box-shadow};
+}
+
+// Underline links that sit inside running text even when a utility removes
+// it elsewhere; colour alone is not enough (WCAG 1.4.1).
+p a:not([class]),
+li a:not([class]),
+td a:not([class]),
+dd a:not([class]) {
+  text-decoration-line: underline;
+}

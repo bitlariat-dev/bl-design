@@ -1,0 +1,249 @@
+<!--
+title: Modal
+description: Dialogs for lightboxes, user notifications and custom content. A button opens them without JavaScript.
+section: Components
+order: 22
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  The modal is a <code>&lt;dialog class="modal" popover&gt;</code>. A button with
+  <code>popovertarget</code> pointing at its <code>id</code> opens it in the top layer with a backdrop,
+  light-dismiss and Escape handling. Close buttons use <code>popovertargetaction="hide"</code>.
+</p>
+<ul>
+  <li><strong>Baseline:</strong> Popover API (Chrome 114, Safari 17, Firefox 125).</li>
+  <li><strong>Enhancement:</strong> add <code>commandfor</code> and <code>command="show-modal"</code> to the trigger for a true modal. The rest of the page becomes inert and focus stays inside. Engines without invoker commands ignore those attributes and use <code>popovertarget</code>.</li>
+  <li><strong>Enhancement:</strong> <code>.fade</code> animates in and out with <code>@starting-style</code>.</li>
+  <li><strong>Fallback:</strong> a plain <code>&lt;div class="modal" id="…"&gt;</code> opened by <code>&lt;a href="#…"&gt;</code> via <code>:target</code>. It works everywhere, but has no light-dismiss.</li>
+</ul>
+<x-callout type="info">
+  Unlike stock Bootstrap, <code>.modal</code> is the <em>box</em>, not a full-screen container. The backdrop is
+  <code>::backdrop</code>. A click outside the dialog lands on the backdrop and dismisses it.
+</x-callout>
+<x-callout type="info">
+  A theme that loads Bootstrap's JavaScript can keep upstream's <code>data-bs-toggle="modal"</code> markup.
+  A JS-driven <code>.modal.show</code> gets upstream's full-viewport box back. See
+  <a href="../getting-started/compatibility.html">Compatibility</a>.
+</x-callout>
+
+<h2 id="live-demo">Live demo</h2>
+<x-example>
+  <button type="button" class="btn btn-primary" popovertarget="modal-demo">Launch demo modal</button>
+
+  <dialog class="modal fade" popover id="modal-demo" aria-labelledby="modal-demo-title">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="modal-demo-title">Modal title</h2>
+          <button type="button" class="btn-close" popovertarget="modal-demo" popovertargetaction="hide" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Woo-hoo, you're reading this text in a modal!</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" popovertarget="modal-demo" popovertargetaction="hide">Close</button>
+          <button type="button" class="btn btn-primary" autofocus>Save changes</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</x-example>
+
+<h2 id="true-modal">True modal with invoker commands</h2>
+<p>
+  Put both attribute sets on the trigger. Where <code>command</code> is understood, the dialog opens with
+  <code>showModal()</code> semantics (inert page, focus trap, Escape). Elsewhere, the popover path runs. Close
+  buttons likewise carry both <code>command="close"</code> and <code>popovertargetaction="hide"</code>.
+</p>
+<x-example>
+  <button type="button" class="btn btn-primary" commandfor="modal-cmd" command="show-modal" popovertarget="modal-cmd">Open true modal</button>
+
+  <dialog class="modal fade" popover id="modal-cmd" aria-labelledby="modal-cmd-title">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="modal-cmd-title">Modal title</h2>
+          <button type="button" class="btn-close" commandfor="modal-cmd" command="close" popovertarget="modal-cmd" popovertargetaction="hide" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">Press Tab. Focus stays inside when the browser supports <code>command</code>.</div>
+        <div class="modal-footer">
+          <form method="dialog">
+            <button type="submit" class="btn btn-primary">Done</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</x-example>
+<x-callout type="warning">
+  <code>&lt;form method="dialog"&gt;</code> only closes a dialog that has the <code>open</code> attribute, which
+  means one opened by <code>command="show-modal"</code>. For the popover path, keep a
+  <code>popovertargetaction="hide"</code> button too.
+</x-callout>
+
+<h2 id="target-fallback">:target fallback</h2>
+<p>For environments that cannot rely on the Popover API at all. Close with <code>href="#!"</code>.</p>
+<x-example>
+  <a class="btn btn-outline-primary" href="#modal-target" role="button">Open :target modal</a>
+
+  <div class="modal fade" id="modal-target" role="dialog" aria-labelledby="modal-target-title">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="modal-target-title">Modal title</h2>
+          <a class="btn-close" href="#!" aria-label="Close"></a>
+        </div>
+        <div class="modal-body">The URL fragment opens this modal. It works in every browser, but has no light-dismiss and no Escape.</div>
+        <div class="modal-footer"><a class="btn btn-primary" href="#!">Close</a></div>
+      </div>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="static-backdrop">Static backdrop</h2>
+<p>
+  Use <code>popover="manual"</code> to turn off light-dismiss and Escape. The modal then closes only through
+  its buttons.
+</p>
+<x-example>
+  <button type="button" class="btn btn-primary" popovertarget="modal-static">Launch static backdrop modal</button>
+  <dialog class="modal fade" popover="manual" id="modal-static" aria-labelledby="modal-static-title">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="modal-static-title">Modal title</h2>
+          <button type="button" class="btn-close" popovertarget="modal-static" popovertargetaction="hide" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">I will not close if you click outside me. Don't even try to press escape key.</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" popovertarget="modal-static" popovertargetaction="hide">Close</button>
+          <button type="button" class="btn btn-primary" popovertarget="modal-static" popovertargetaction="hide">Understood</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</x-example>
+
+<h2 id="scrolling">Scrolling long content</h2>
+<p>By default the whole modal box scrolls. Add <code>.modal-dialog-scrollable</code> to scroll only the body.</p>
+<x-example>
+  <button type="button" class="btn btn-primary" popovertarget="modal-scroll">Scrollable body</button>
+  <dialog class="modal fade" popover id="modal-scroll" aria-labelledby="modal-scroll-title">
+    <div class="modal-dialog modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="modal-scroll-title">Modal title</h2>
+          <button type="button" class="btn-close" popovertarget="modal-scroll" popovertargetaction="hide" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>This is some placeholder content to show the scrolling behavior for modals. The text repeats so the body grows taller than the viewport and scrolls.</p>
+          <p>This is some placeholder content to show the scrolling behavior for modals. The text repeats so the body grows taller than the viewport and scrolls.</p>
+          <p>This is some placeholder content to show the scrolling behavior for modals. The text repeats so the body grows taller than the viewport and scrolls.</p>
+          <p>This is some placeholder content to show the scrolling behavior for modals. The text repeats so the body grows taller than the viewport and scrolls.</p>
+          <p>This is some placeholder content to show the scrolling behavior for modals. The text repeats so the body grows taller than the viewport and scrolls.</p>
+          <p>This is some placeholder content to show the scrolling behavior for modals. The text repeats so the body grows taller than the viewport and scrolls.</p>
+          <p>This is some placeholder content to show the scrolling behavior for modals. The text repeats so the body grows taller than the viewport and scrolls.</p>
+          <p>This is some placeholder content to show the scrolling behavior for modals. The text repeats so the body grows taller than the viewport and scrolls.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" popovertarget="modal-scroll" popovertargetaction="hide">Close</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</x-example>
+
+<h2 id="vertically-centered">Vertically centered</h2>
+<p>Add <code>.modal-dialog-centered</code> to <code>.modal-dialog</code>.</p>
+<x-example>
+  <button type="button" class="btn btn-primary" popovertarget="modal-center">Vertically centered</button>
+  <dialog class="modal fade" popover id="modal-center" aria-labelledby="modal-center-title">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="modal-center-title">Modal title</h2>
+          <button type="button" class="btn-close" popovertarget="modal-center" popovertargetaction="hide" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">This is a vertically centered modal.</div>
+      </div>
+    </div>
+  </dialog>
+</x-example>
+
+<h2 id="optional-sizes">Optional sizes</h2>
+<p>
+  Add <code>.modal-sm</code>, <code>.modal-lg</code> or <code>.modal-xl</code> to <code>.modal-dialog</code>. The
+  <code>.modal</code> box takes the matching width through <code>:has()</code>.
+</p>
+<x-example>
+  <button type="button" class="btn btn-outline-primary" popovertarget="modal-xl">Extra large</button>
+  <button type="button" class="btn btn-outline-primary" popovertarget="modal-lg">Large</button>
+  <button type="button" class="btn btn-outline-primary" popovertarget="modal-sm">Small</button>
+
+  <dialog class="modal fade" popover id="modal-xl"><div class="modal-dialog modal-xl"><div class="modal-content"><div class="modal-header"><h2 class="modal-title h5">Extra large modal</h2><button type="button" class="btn-close" popovertarget="modal-xl" popovertargetaction="hide" aria-label="Close"></button></div><div class="modal-body">…</div></div></div></dialog>
+  <dialog class="modal fade" popover id="modal-lg"><div class="modal-dialog modal-lg"><div class="modal-content"><div class="modal-header"><h2 class="modal-title h5">Large modal</h2><button type="button" class="btn-close" popovertarget="modal-lg" popovertargetaction="hide" aria-label="Close"></button></div><div class="modal-body">…</div></div></div></dialog>
+  <dialog class="modal fade" popover id="modal-sm"><div class="modal-dialog modal-sm"><div class="modal-content"><div class="modal-header"><h2 class="modal-title h5">Small modal</h2><button type="button" class="btn-close" popovertarget="modal-sm" popovertargetaction="hide" aria-label="Close"></button></div><div class="modal-body">…</div></div></div></dialog>
+</x-example>
+
+<h2 id="fullscreen">Fullscreen</h2>
+<p>Add <code>.modal-fullscreen</code>, or a responsive <code>.modal-fullscreen-{sm|md|lg|xl|xxl}-down</code> variant, to <code>.modal-dialog</code>.</p>
+<x-example>
+  <button type="button" class="btn btn-outline-primary" popovertarget="modal-full">Fullscreen</button>
+  <button type="button" class="btn btn-outline-primary" popovertarget="modal-full-md">Fullscreen below md</button>
+
+  <dialog class="modal fade" popover id="modal-full"><div class="modal-dialog modal-fullscreen"><div class="modal-content"><div class="modal-header"><h2 class="modal-title h5">Full screen</h2><button type="button" class="btn-close" popovertarget="modal-full" popovertargetaction="hide" aria-label="Close"></button></div><div class="modal-body">…</div><div class="modal-footer"><button type="button" class="btn btn-primary" popovertarget="modal-full" popovertargetaction="hide">Close</button></div></div></div></dialog>
+  <dialog class="modal fade" popover id="modal-full-md"><div class="modal-dialog modal-fullscreen-md-down"><div class="modal-content"><div class="modal-header"><h2 class="modal-title h5">Full screen below md</h2><button type="button" class="btn-close" popovertarget="modal-full-md" popovertargetaction="hide" aria-label="Close"></button></div><div class="modal-body">…</div><div class="modal-footer"><button type="button" class="btn btn-primary" popovertarget="modal-full-md" popovertargetaction="hide">Close</button></div></div></div></dialog>
+</x-example>
+
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+  <li>Use <code>&lt;dialog&gt;</code> so the role is native. Add <code>aria-labelledby</code> pointing at the title.</li>
+  <li>Put <code>autofocus</code> on the primary control. The Popover API moves focus to it on open.</li>
+  <li>Use the <code>command="show-modal"</code> enhancement when the user must answer before going on. It makes the page inert.</li>
+  <li>The modal inherits <code>data-bs-theme</code> from its ancestor. The backdrop is 60% black in both modes.</li>
+</ul>
+
+<h2 id="css">CSS</h2>
+<h3>Variables</h3>
+<p>All of Bootstrap's <code>--bs-modal-*</code> variables apply. Bitlariat's values:</p>
+<x-code lang="css">
+.modal {
+  --bs-modal-zindex: 1055;
+  --bs-modal-width: 500px;
+  --bs-modal-padding: 1rem;
+  --bs-modal-margin: 0.5rem;
+  --bs-modal-color: var(--bs-body-color);
+  --bs-modal-bg: var(--bs-body-bg);
+  --bs-modal-border-color: var(--bs-border-color-translucent);
+  --bs-modal-border-width: var(--bs-border-width);
+  --bs-modal-border-radius: var(--bs-border-radius-lg); /* 0 */
+  --bs-modal-box-shadow: none;
+  --bs-modal-inner-border-radius: calc(var(--bs-border-radius-lg) - (var(--bs-border-width)));
+  --bs-modal-header-padding-x: 1rem;
+  --bs-modal-header-padding-y: 1rem;
+  --bs-modal-header-padding: 1rem 1rem;
+  --bs-modal-header-border-color: var(--bs-border-color);
+  --bs-modal-header-border-width: var(--bs-border-width);
+  --bs-modal-title-line-height: 1.5;
+  --bs-modal-footer-gap: 0.5rem;
+  --bs-modal-footer-bg: ;
+  --bs-modal-footer-border-color: var(--bs-border-color);
+  --bs-modal-footer-border-width: var(--bs-border-width);
+}
+</x-code>
+<h3>Sass variables</h3>
+<x-code lang="scss">
+$modal-backdrop-opacity: 0.6;
+</x-code>
+<h3>Selectors</h3>
+<p>Selectors Bitlariat adds for the no-JS modal:</p>
+<x-code lang="scss">
+.modal                 // the box: fixed, centered horizontally, fit-content tall
+.modal:popover-open    // shown by popovertarget
+.modal[open]           // shown by command="show-modal"
+.modal:target          // shown by URL fragment (backdrop via box-shadow)
+.modal::backdrop       // 60% black dimmer
+body:has(.modal:popover-open) { overflow: hidden }   // scroll lock
+</x-code>

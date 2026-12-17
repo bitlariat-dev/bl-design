@@ -1,0 +1,142 @@
+<!--
+title: Collapse
+description: Show and hide content with a native details element. The height animates where the engine supports it.
+section: Components
+order: 19
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  A collapse is a <code>&lt;details class="collapse"&gt;</code>. The <code>&lt;summary&gt;</code> is the
+  trigger. Style it as a button, a nav link or a list group item. Everything after it is the panel. The
+  <code>open</code> attribute holds the state, so there is no <code>data-bs-toggle</code>,
+  <code>data-bs-target</code> or <code>.show</code> to manage.
+</p>
+<ul>
+  <li><code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code> work in every engine.</li>
+  <li>Engines with <code>::details-content</code> and <code>interpolate-size: allow-keywords</code> animate the height, or the width for the horizontal variant. Other engines open and close the panel instantly.</li>
+  <li>Upstream markup still renders. A <code>&lt;div class="collapse"&gt;</code> is hidden and <code>.collapse.show</code> is visible. With Bootstrap's JS loaded, <code>data-bs-toggle="collapse"</code> toggles them as upstream does. See <a href="../getting-started/compatibility.html">Compatibility</a>.</li>
+</ul>
+<x-callout type="warning">
+  Each panel has one trigger. Only its own <code>&lt;summary&gt;</code> toggles a <code>&lt;details&gt;</code>,
+  so upstream's pattern of one button for several panels, or several buttons for one panel, needs Bootstrap's
+  JS. See <a href="#multiple-targets">Multiple targets</a>.
+</x-callout>
+
+<h2 id="example">Example</h2>
+<p>Click the button to show and hide the panel. The summary has the button classes. The panel is a <code>.card.card-body</code> for padding and a border.</p>
+<x-example>
+  <details class="collapse">
+    <summary class="btn btn-primary">Toggle content</summary>
+    <div class="card card-body mt-3">
+      Some placeholder content for the collapse component. This panel is hidden by default but revealed when the
+      user activates the relevant trigger.
+    </div>
+  </details>
+</x-example>
+<p>Open on load with the <code>open</code> attribute.</p>
+<x-example>
+  <details class="collapse" open>
+    <summary class="btn btn-outline-primary">Toggle content</summary>
+    <div class="card card-body mt-3">
+      This panel starts open. Remove the <code>open</code> attribute to start it closed.
+    </div>
+  </details>
+</x-example>
+<p>The trigger can look like a link.</p>
+<x-example>
+  <details class="collapse">
+    <summary class="btn btn-link px-0">Show details</summary>
+    <ul class="mt-2 mb-0">
+      <li>An item</li>
+      <li>A second item</li>
+      <li>A third item</li>
+    </ul>
+  </details>
+</x-example>
+
+<h2 id="horizontal">Horizontal</h2>
+<p>
+  Add <code>.collapse-horizontal</code> to animate the width instead of the height. Give the inner element a
+  fixed width, as upstream requires. Without <code>::details-content</code> support the panel appears at once.
+</p>
+<x-example>
+  <details class="collapse collapse-horizontal">
+    <summary class="btn btn-primary">Toggle width collapse</summary>
+    <div class="card card-body mt-3" style="width: 300px;">
+      This is some placeholder content for a horizontal collapse. It is hidden by default and shown when
+      triggered.
+    </div>
+  </details>
+</x-example>
+
+<h2 id="multiple-targets">Multiple targets</h2>
+<p>
+  Upstream lets one button open two panels, or two buttons share one panel. A <code>&lt;details&gt;</code> has
+  exactly one summary, so the CSS version cannot do this. Instead:
+</p>
+<ul>
+  <li>Put content that opens together in one panel.</li>
+  <li>Use the <a href="accordion.html">accordion</a> markup with a shared <code>name</code> to close the other panels when one opens.</li>
+  <li>Load Bootstrap's JS and use the upstream markup.</li>
+</ul>
+<p>This example shows two independent collapses side by side, each with its own trigger.</p>
+<x-example>
+  <p>Each button opens only its own panel.</p>
+  <div class="row">
+    <div class="col">
+      <details class="collapse">
+        <summary class="btn btn-primary">Toggle first element</summary>
+        <div class="card card-body mt-3">Some placeholder content for the first collapse component of this example.</div>
+      </details>
+    </div>
+    <div class="col">
+      <details class="collapse">
+        <summary class="btn btn-primary">Toggle second element</summary>
+        <div class="card card-body mt-3">Some placeholder content for the second collapse component of this example.</div>
+      </details>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="upstream-markup">Upstream markup</h2>
+<p>
+  State rendered on the server still works. A <code>&lt;div class="collapse"&gt;</code> without
+  <code>.show</code> is hidden. With <code>.show</code> it is visible. Without Bootstrap's JS nothing toggles
+  it.
+</p>
+<x-example>
+  <div class="collapse show">
+    <div class="card card-body">Visible: a div with the classes collapse and show.</div>
+  </div>
+  <div class="collapse">
+    <div class="card card-body">Hidden: a div with only the collapse class. You cannot see this one.</div>
+  </div>
+</x-example>
+
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+  <li>The <code>&lt;summary&gt;</code> is a native disclosure button. Don't add <code>aria-expanded</code> or <code>aria-controls</code>. The browser exposes the state.</li>
+  <li>Keyboard users Tab to the summary and press Enter or Space to toggle it.</li>
+  <li>In engines that support it, following a link to an <code>id</code> inside a closed <code>&lt;details&gt;</code> opens the panel.</li>
+  <li>Under <code>prefers-reduced-motion: reduce</code> the panel opens without animation.</li>
+</ul>
+
+<h2 id="css">CSS</h2>
+<h3 id="sass-variables">Sass variables</h3>
+<p>Collapse has no component variables. The timing comes from the motion tokens.</p>
+<x-code lang="scss">
+$transition-collapse: height 250ms cubic-bezier(0.2, 0, 0, 1);         // $bl-duration-slow, $bl-ease-standard
+$transition-collapse-width: width 250ms cubic-bezier(0.2, 0, 0, 1);
+</x-code>
+<h3 id="css-selectors">Selectors</h3>
+<p>From <code>scss/components/_transitions.scss</code>:</p>
+<x-code lang="scss">
+details.collapse                              // display: block
+summary.btn, summary.nav-link, ...            // marker removed, pointer cursor
+details.collapse::details-content             // height 0 to auto, animated (progressive)
+details.collapse-horizontal::details-content  // width 0 to auto, animated
+.collapse:not(details):not(.show)             // upstream div stays hidden
+.collapsing                                   // upstream JS transition state
+</x-code>

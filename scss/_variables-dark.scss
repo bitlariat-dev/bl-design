@@ -1,0 +1,60 @@
+// Bootstrap variable overrides — dark mode. Black page, white ink.
+// Loaded before Bootstrap's `_variables-dark.scss`.
+
+$body-color-dark: $bl-white !default;
+$body-bg-dark: $bl-black !default;
+$body-emphasis-color-dark: $bl-white !default;
+$body-secondary-color-dark: $bl-gray-400 !default;
+$body-secondary-bg-dark: $bl-gray-800 !default;
+$body-tertiary-color-dark: $bl-gray-400 !default;
+$body-tertiary-bg-dark: $bl-gray-900 !default;
+
+$primary-text-emphasis-dark: $bl-white !default;
+$secondary-text-emphasis-dark: $bl-gray-300 !default;
+$success-text-emphasis-dark: $bl-green-light !default;
+$info-text-emphasis-dark: $bl-blue-light !default;
+$warning-text-emphasis-dark: $bl-yellow !default;
+$danger-text-emphasis-dark: $bl-red-light !default;
+$light-text-emphasis-dark: $bl-gray-100 !default;
+$dark-text-emphasis-dark: $bl-gray-300 !default;
+
+$primary-bg-subtle-dark: $bl-gray-900 !default;
+$secondary-bg-subtle-dark: $bl-gray-900 !default;
+$light-bg-subtle-dark: $bl-gray-800 !default;
+$dark-bg-subtle-dark: $bl-gray-900 !default;
+
+$primary-border-subtle-dark: $bl-gray-600 !default;
+$secondary-border-subtle-dark: $bl-gray-700 !default;
+$light-border-subtle-dark: $bl-gray-600 !default;
+$dark-border-subtle-dark: $bl-gray-800 !default;
+
+$border-color-dark: $bl-gray-700 !default;
+$border-color-translucent-dark: rgba($bl-white, 0.2) !default;
+
+$link-color-dark: $bl-white !default;
+$link-hover-color-dark: $bl-gray-300 !default;
+$code-color-dark: $bl-white !default;
+$mark-color-dark: $bl-black !default;
+$mark-bg-dark: $bl-yellow !default;
+
+$form-valid-color-dark: $bl-green-light !default;
+$form-valid-border-color-dark: $bl-green-light !default;
+$form-invalid-color-dark: $bl-red-light !default;
+$form-invalid-border-color-dark: $bl-red-light !default;
+$form-select-indicator-color-dark: $bl-white !default;
+$form-switch-color-dark: $bl-gray-400 !default;
+
+$accordion-icon-color-dark: $bl-white !default;
+$accordion-icon-active-color-dark: $bl-white !default;
+
+// Theme colours lifted for text on black (`.text-*`, `.link-*`, outline
+// buttons). The fills keep their light-mode values so `.bg-*` and
+// `.text-bg-*` stay legible.
+$bl-primary-dark: $bl-white !default;
+$bl-lifted-dark: (
+  "primary": $bl-white,
+  "secondary": $bl-gray-400,
+  "success": $bl-green-light,
+  "info": $bl-blue-light,
+  "danger": $bl-red-light,
+) !default;

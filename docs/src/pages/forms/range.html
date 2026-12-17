@@ -1,0 +1,85 @@
+<!--
+title: Range
+description: Native range inputs with a gray track and a black thumb.
+section: Forms
+order: 5
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works in Bitlariat</h2>
+<p>
+  <code>.form-range</code> restyles the native <code>&lt;input type="range"&gt;</code> through its vendor
+  pseudo-elements. Bitlariat sets these values:
+</p>
+<ul>
+  <li>The track is <code>.5rem</code> tall and gray (<code>#d4d4d4</code>).</li>
+  <li>The thumb is a 1rem circle. It is black in light mode and white in dark mode. While dragged it turns dark gray.</li>
+  <li>On focus the thumb gets the shared two-ring focus style.</li>
+  <li>When disabled, the thumb uses <code>--bs-secondary-color</code> and ignores pointer events.</li>
+</ul>
+<p>
+  The thumb and track keep Bootstrap's fixed <code>1rem</code> radius, so the thumb stays round even though
+  other corners are square. The browser handles dragging and arrow keys. No script runs.
+</p>
+
+<h2 id="overview">Overview</h2>
+<p>
+  Create custom <code>&lt;input type="range"&gt;</code> controls with <code>.form-range</code>. The track
+  and thumb look the same in WebKit and Firefox.
+</p>
+<x-example>
+  <label for="range-default" class="form-label">Example range</label>
+  <input type="range" class="form-range" id="range-default" />
+</x-example>
+
+<h2 id="disabled">Disabled</h2>
+<p>
+  Add the <code>disabled</code> boolean attribute to grey out the input, remove pointer events and prevent
+  focus.
+</p>
+<x-example>
+  <label for="range-disabled" class="form-label">Disabled range</label>
+  <input type="range" class="form-range" id="range-disabled" disabled />
+</x-example>
+
+<h2 id="min-and-max">Min and max</h2>
+<p>
+  Range inputs default to a <code>min</code> of <code>0</code> and a <code>max</code> of <code>100</code>.
+  Set other values with the <code>min</code> and <code>max</code> attributes.
+</p>
+<x-example>
+  <label for="range-minmax" class="form-label">Example range</label>
+  <input type="range" class="form-range" min="0" max="5" id="range-minmax" />
+</x-example>
+
+<h2 id="steps">Steps</h2>
+<p>
+  Range inputs snap to whole numbers by default. Set a <code>step</code> value to change this. The example
+  below doubles the number of steps with <code>step="0.5"</code>.
+</p>
+<x-example>
+  <label for="range-step" class="form-label">Example range</label>
+  <input type="range" class="form-range" min="0" max="5" step="0.5" id="range-step" />
+</x-example>
+
+<h2 id="sass-variables">Sass variables</h2>
+<p>From <code>scss/_variables.scss</code>:</p>
+<x-code lang="scss">
+$form-range-thumb-bg: $bl-black;
+$form-range-thumb-active-bg: $bl-gray-700;
+$form-range-track-bg: $bl-gray-300;
+</x-code>
+<p>Bootstrap defaults that still apply:</p>
+<x-code lang="scss">
+$form-range-track-height: .5rem;
+$form-range-track-border-radius: 1rem;
+$form-range-thumb-width: 1rem;
+$form-range-thumb-border-radius: 1rem;
+$form-range-thumb-disabled-bg: var(--#{$prefix}secondary-color);
+$form-range-thumb-focus-box-shadow: 0 0 0 1px $body-bg, $input-focus-box-shadow;
+</x-code>
+<p>
+  Bootstrap compiles <code>$form-range-thumb-bg</code> into the thumb pseudo-elements, not into a custom
+  property. <code>scss/_tokens.scss</code> overrides <code>.form-range::-webkit-slider-thumb</code> and
+  <code>::-moz-range-thumb</code> to make the thumb white in dark mode.
+</p>

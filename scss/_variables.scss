@@ -1,0 +1,220 @@
+// Bootstrap variable overrides — light mode.
+// Loaded before Bootstrap's own `_variables.scss`, so its `!default` values
+// yield to these. Every value here is `!default` too, so a downstream theme
+// that sets a variable before importing Bitlariat wins.
+
+// Options
+$prefix: bs- !default; // kept: upstream markup, docs and plugins expect `--bs-*`
+$enable-dark-mode: true !default;
+$enable-cssgrid: true !default;
+$enable-negative-margins: true !default;
+$enable-shadows: false !default;
+$enable-gradients: false !default;
+$enable-rounded: true !default; // radii are 0, but the variables stay live
+$min-contrast-ratio: 4.5 !default;
+$color-contrast-dark: $bl-black !default;
+$color-contrast-light: $bl-white !default;
+
+// Grays
+$white: $bl-white !default;
+$gray-100: $bl-gray-100 !default;
+$gray-200: $bl-gray-200 !default;
+$gray-300: $bl-gray-300 !default;
+$gray-400: $bl-gray-400 !default;
+$gray-500: $bl-gray-500 !default;
+$gray-600: $bl-gray-600 !default;
+$gray-700: $bl-gray-700 !default;
+$gray-800: $bl-gray-800 !default;
+$gray-900: $bl-gray-900 !default;
+$black: $bl-black !default;
+
+// Base colors (`--bs-blue` etc.). Plain hues; nothing decorative.
+$blue: $bl-blue !default;
+$indigo: #3a2fd0 !default;
+$purple: #6a2fb0 !default;
+$pink: #b0236a !default;
+$red: $bl-red !default;
+$orange: #b84a00 !default;
+$yellow: $bl-yellow !default;
+$green: $bl-green !default;
+$teal: #00745f !default;
+$cyan: $bl-cyan !default;
+
+// Theme colors
+$primary: $bl-black !default; // white in dark mode, see `_tokens.scss`
+$secondary: $bl-gray-600 !default;
+$success: $bl-green !default;
+$info: $bl-blue !default;
+$warning: $bl-yellow !default;
+$danger: $bl-red !default;
+$light: $bl-gray-100 !default;
+$dark: $bl-black !default;
+
+// Emphasis / subtle variants (light). Bootstrap derives the rest.
+$primary-text-emphasis: $bl-black !default;
+$primary-bg-subtle: $bl-gray-100 !default;
+$primary-border-subtle: $bl-gray-300 !default;
+$secondary-bg-subtle: $bl-gray-100 !default;
+$secondary-border-subtle: $bl-gray-300 !default;
+$warning-text-emphasis: #4d3e00 !default;
+$light-text-emphasis: $bl-gray-700 !default;
+$light-bg-subtle: $bl-gray-50 !default;
+$light-border-subtle: $bl-gray-200 !default;
+$dark-text-emphasis: $bl-black !default;
+$dark-bg-subtle: $bl-gray-300 !default;
+$dark-border-subtle: $bl-gray-500 !default;
+
+// Body
+$body-bg: $bl-white !default;
+$body-color: $bl-black !default;
+$body-emphasis-color: $bl-black !default;
+$body-secondary-color: $bl-gray-600 !default;
+$body-secondary-bg: $bl-gray-200 !default;
+$body-tertiary-color: $bl-gray-600 !default; // solid, not translucent: stays AA
+$body-tertiary-bg: $bl-gray-100 !default;
+
+// Links
+$link-color: $bl-black !default;
+$link-hover-color: $bl-gray-700 !default;
+$link-decoration: underline !default;
+$link-underline-offset: 0.15em !default;
+
+// Borders
+$border-width: 1px !default;
+$border-color: $bl-gray-300 !default;
+$border-color-translucent: rgba($bl-black, 0.2) !default;
+$border-radius: $bl-radius !default;
+$border-radius-sm: $bl-radius !default;
+$border-radius-lg: $bl-radius !default;
+$border-radius-xl: $bl-radius !default;
+$border-radius-xxl: $bl-radius !default;
+$border-radius-pill: 50rem !default; // opt-in via `.rounded-pill`
+
+// Shadows (opt-in through `.shadow-*`)
+$box-shadow: $bl-shadow-md !default;
+$box-shadow-sm: $bl-shadow-sm !default;
+$box-shadow-lg: $bl-shadow-lg !default;
+$box-shadow-inset: none !default;
+
+// Focus — a solid, high-contrast ring (WCAG 2.4.11/2.4.13), not a soft glow
+$focus-ring-width: 0.1875rem !default;
+$focus-ring-opacity: 1 !default;
+$focus-ring-color: $bl-black !default;
+$focus-ring-blur: 0 !default;
+$input-btn-focus-color-opacity: 1 !default;
+$input-btn-focus-color: $focus-ring-color !default;
+// Two rings: a gap in the page colour, then the ring. Visible on any fill.
+$focus-ring-box-shadow:
+  0 0 0 0.125rem var(--#{$prefix}body-bg),
+  0 0 0 0.3125rem var(--#{$prefix}focus-ring-color) !default;
+$input-btn-focus-box-shadow: $focus-ring-box-shadow !default;
+$form-select-focus-box-shadow: $focus-ring-box-shadow !default;
+$input-focus-border-color: $bl-black !default;
+
+// Motion
+$transition-base: all $bl-duration-base $bl-ease-standard !default;
+$transition-fade: opacity $bl-duration-fast linear !default;
+$transition-collapse: height $bl-duration-slow $bl-ease-standard !default;
+$transition-collapse-width: width $bl-duration-slow $bl-ease-standard !default;
+$btn-transition:
+  color $bl-duration-fast linear,
+  background-color $bl-duration-fast linear,
+  border-color $bl-duration-fast linear !default;
+$input-transition: border-color $bl-duration-fast linear !default;
+
+// Typography — system fonts only
+$font-family-sans-serif: $bl-font-sans !default;
+$font-family-monospace: $bl-font-mono !default;
+$font-size-base: 1rem !default;
+$line-height-base: 1.5 !default;
+$headings-font-weight: 700 !default;
+$headings-line-height: 1.2 !default;
+$display-font-family: null !default;
+$display-font-weight: 700 !default;
+$lead-font-weight: 400 !default;
+$mark-bg: $bl-yellow !default;
+$mark-color: $bl-black !default;
+$code-color: $bl-black !default;
+$kbd-bg: $bl-black !default;
+$kbd-color: $bl-white !default;
+$blockquote-footer-color: var(--#{$prefix}secondary-color) !default;
+
+// Buttons & forms
+$btn-font-weight: 500 !default;
+$btn-link-color: $bl-black !default;
+$btn-link-disabled-color: $bl-gray-500 !default;
+$btn-box-shadow: none !default;
+$btn-active-box-shadow: none !default;
+$input-bg: var(--#{$prefix}body-bg) !default;
+$input-border-color: var(--#{$prefix}secondary-color) !default; // 3:1 boundary (WCAG 1.4.11)
+$input-placeholder-color: var(--#{$prefix}secondary-color) !default;
+$input-box-shadow: none !default;
+$form-check-input-border: 1px solid var(--#{$prefix}secondary-color) !default;
+$form-check-input-checked-bg-color: $bl-black !default;
+$form-check-input-checked-border-color: $bl-black !default;
+$form-check-input-checked-color: $bl-white !default;
+$form-switch-color: $bl-gray-600 !default;
+$form-range-thumb-bg: var(--#{$prefix}primary) !default;
+$form-range-thumb-active-bg: var(--#{$prefix}secondary-color) !default;
+$form-range-track-bg: var(--#{$prefix}secondary-bg) !default;
+$form-range-thumb-focus-box-shadow: $focus-ring-box-shadow !default;
+$form-select-box-shadow: none !default;
+$input-group-addon-bg: var(--#{$prefix}tertiary-bg) !default;
+$component-active-color: $bl-white !default;
+$component-active-bg: $bl-black !default;
+
+// Navs
+$nav-tabs-link-active-color: var(--#{$prefix}emphasis-color) !default;
+$nav-link-color: var(--#{$prefix}emphasis-color) !default;
+$nav-link-hover-color: var(--#{$prefix}secondary-color) !default;
+$navbar-light-color: rgba(var(--#{$prefix}emphasis-color-rgb), 0.8) !default;
+$navbar-light-hover-color: var(--#{$prefix}emphasis-color) !default;
+$navbar-light-active-color: var(--#{$prefix}emphasis-color) !default;
+$navbar-dark-color: rgba($bl-white, 0.8) !default;
+$navbar-dark-hover-color: $bl-white !default;
+$navbar-dark-active-color: $bl-white !default;
+
+// Components
+$card-cap-bg: var(--#{$prefix}tertiary-bg) !default;
+$card-box-shadow: none !default;
+$dropdown-box-shadow: none !default;
+$dropdown-link-active-color: $bl-white !default;
+$dropdown-link-active-bg: $bl-black !default;
+$dropdown-dark-header-color: $bl-gray-400 !default;
+$dropdown-dark-link-disabled-color: $bl-gray-400 !default;
+$dropdown-dark-link-active-color: $bl-black !default;
+$dropdown-dark-link-active-bg: $bl-white !default;
+$accordion-button-active-color: var(--#{$prefix}emphasis-color) !default;
+$accordion-button-active-bg: var(--#{$prefix}tertiary-bg) !default;
+$accordion-icon-active-color: $bl-black !default;
+$pagination-color: var(--#{$prefix}emphasis-color) !default;
+$pagination-hover-color: var(--#{$prefix}emphasis-color) !default;
+$pagination-focus-color: var(--#{$prefix}emphasis-color) !default;
+$progress-bar-bg: $bl-black !default;
+$progress-box-shadow: none !default;
+$list-group-active-color: $bl-white !default;
+$list-group-active-bg: $bl-black !default;
+$list-group-active-border-color: $bl-black !default;
+$badge-font-weight: 700 !default;
+$modal-content-box-shadow-xs: none !default;
+$modal-content-box-shadow-sm-up: none !default;
+$modal-backdrop-opacity: 0.6 !default;
+$offcanvas-box-shadow: none !default;
+$popover-box-shadow: none !default;
+$toast-box-shadow: none !default;
+$tooltip-opacity: 1 !default;
+$tooltip-bg: $bl-black !default;
+$tooltip-color: $bl-white !default;
+$breadcrumb-divider: "/" !default;
+$table-striped-bg-factor: 0.04 !default;
+$table-active-bg-factor: 0.08 !default;
+$table-hover-bg-factor: 0.06 !default;
+
+// Z-index — Bootstrap's scale, unchanged, plus named levels for utilities
+$zindex-levels: (
+  n1: -1,
+  0: 0,
+  1: 1,
+  2: 2,
+  3: 3,
+) !default;

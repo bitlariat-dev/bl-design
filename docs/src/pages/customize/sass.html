@@ -1,0 +1,225 @@
+<!--
+title: Sass
+description: Import the entry with the right load path, override variables, import parts, and run the build.
+section: Customize
+order: 4
+-->
+<x-toc></x-toc>
+
+<h2 id="import-the-entry">Import the entry</h2>
+<p>
+  The package exports its Sass under <code>./scss/*</code>. Import the entry to get everything: Bootstrap, the no-JS
+  component layer, icons, the accessibility layer, tokens and the utilities API.
+</p>
+<x-code lang="scss">
+// theme.scss
+@import "@bitlariat/bootstrap/scss/bitlariat";
+</x-code>
+<p>
+  The entry imports Bootstrap as <code>bootstrap/scss/...</code>, so Sass needs <code>node_modules</code> on its load
+  path. Without it the compile fails with <code>Can't find stylesheet to import</code>.
+</p>
+<x-code lang="bash">
+# Sass CLI
+npx sass --load-path=node_modules theme.scss dist/theme.css
+</x-code>
+<x-code lang="scss">
+// Node API (sass package)
+// sass.compile("theme.scss", { loadPaths: ["node_modules"] });
+</x-code>
+<p>
+  Bitlariat uses <code>@import</code>, as Bootstrap 5.3 does. Dart Sass prints deprecation warnings for it. See
+  <a href="#build-script">Build script</a> for the flags that silence them.
+</p>
+
+<h2 id="override-variables">Override variables</h2>
+<p>
+  Every Bitlariat variable and every Bootstrap variable is <code>!default</code>. Set yours before the import and they
+  win. You can override at three levels.
+</p>
+<x-code lang="scss">
+// 1. Palette: changes everything derived from it
+$bl-blue: #1d4ed8;
+$bl-gray-600: #4b5563;
+$bl-font-sans: ("Inter", system-ui, sans-serif);
+$bl-radius: 0.375rem;
+$bl-duration-base: 200ms;
+
+// 2. Bootstrap variables: the usual way
+$primary: #1d4ed8;
+$link-color: #1d4ed8;
+$enable-shadows: true;
+
+// 3. Bitlariat options
+$bl-theme-colors: ("brand": #e10600);
+$bl-enable-icons: false;
+
+@import "@bitlariat/bootstrap/scss/bitlariat";
+</x-code>
+<p>
+  The dark-mode primary is a separate variable, <code>$bl-primary-dark</code>, and the dark text shades are in
+  <code>$bl-lifted-dark</code>. Change both if you change <code>$primary</code>. A web font in
+  <code>$bl-font-sans</code> needs its own <code>@font-face</code>; Bitlariat ships none.
+</p>
+<p>The palette variables in <code>scss/_palette.scss</code>:</p>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Group</th><th scope="col">Variables</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Black and white</td><td><code>$bl-black</code>, <code>$bl-white</code></td></tr>
+    <tr><td>Grays</td><td><code>$bl-gray-50</code>, <code>-100</code>, <code>-200</code> to <code>-900</code></td></tr>
+    <tr><td>Hues</td><td><code>$bl-blue</code>, <code>$bl-red</code>, <code>$bl-green</code>, <code>$bl-yellow</code>, <code>$bl-cyan</code></td></tr>
+    <tr><td>Hues for dark mode</td><td><code>$bl-blue-light</code>, <code>$bl-red-light</code>, <code>$bl-green-light</code>, <code>$bl-cyan-light</code></td></tr>
+    <tr><td>Type</td><td><code>$bl-font-sans</code>, <code>$bl-font-mono</code>, <code>$bl-font-display</code></td></tr>
+    <tr><td>Motion</td><td><code>$bl-duration-fast</code>, <code>-base</code>, <code>-slow</code>; <code>$bl-ease-standard</code>, <code>-emphasized</code></td></tr>
+    <tr><td>Shadow</td><td><code>$bl-shadow-sm</code>, <code>-md</code>, <code>-lg</code>; <code>$bl-shadow-sm-dark</code>, <code>-md-dark</code>, <code>-lg-dark</code></td></tr>
+    <tr><td>Shape</td><td><code>$bl-radius</code></td></tr>
+  </tbody>
+</table>
+<p>Other options (<code>$bl-theme-colors</code>, icons, color-mode flags, tab and scrollspy limits) are on <a href="options.html">Options</a>.</p>
+
+<h2 id="import-order">Import order</h2>
+<p>
+  This is <code>scss/bitlariat.scss</code>. Bitlariat's variables load before Bootstrap's so Bootstrap's
+  <code>!default</code> values yield. <code>_maps.scss</code> loads between Bootstrap's variables and its maps.
+  Bitlariat's mixins load after Bootstrap's so they win.
+</p>
+<x-code lang="scss">
+// 1. Configuration
+@import "bootstrap/scss/functions";
+@import "palette";
+@import "variables";
+@import "variables-dark";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "maps";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "mixins";
+@import "bootstrap/scss/utilities";
+@import "utilities";
+
+// 2. Layout and components: Bootstrap's CSS, with _transitions.scss replaced
+@import "bootstrap/scss/root";
+@import "tokens";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+// ... images, containers, grid, tables, forms, buttons
+@import "components/transitions";
+// ... dropdown, button-group, nav, navbar, card, accordion, breadcrumb,
+//     pagination, badge, alert, progress, list-group, close, toasts, modal,
+//     tooltip, popover, carousel, spinners, offcanvas, placeholders, helpers
+
+// 3. JavaScript plugins, rebuilt on native HTML and CSS
+@import "components/forms";
+@import "components/accordion";
+@import "components/dropdown";
+@import "components/navbar";
+@import "components/tabs";
+@import "components/alert";
+@import "components/modal";
+@import "components/offcanvas";
+@import "components/toast";
+@import "components/tooltip";
+@import "components/popover";
+@import "components/carousel";
+@import "components/scrollspy";
+
+// 4. Generic icons, accessibility
+@import "icons";
+@import "a11y";
+
+// 5. Utilities API (last so utilities win)
+@import "bootstrap/scss/utilities/api";
+</x-code>
+<p>
+  <code>components/transitions</code> replaces Bootstrap's <code>_transitions.scss</code>; it holds <code>.fade</code>
+  and <code>details.collapse</code>. <code>tokens</code> follows <code>root</code>, so the <code>--color-*</code>
+  tokens sit next to the variables they read.
+</p>
+
+<h2 id="import-parts">Import parts</h2>
+<p>Copy the order above and drop what you do not need. Keep section 1 whole. This build has only buttons, forms, cards and the modal:</p>
+<x-code lang="scss">
+@import "bootstrap/scss/functions";
+@import "@bitlariat/bootstrap/scss/palette";
+@import "@bitlariat/bootstrap/scss/variables";
+@import "@bitlariat/bootstrap/scss/variables-dark";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "@bitlariat/bootstrap/scss/maps";
+// merge into $theme-colors-text and the other maps here
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "@bitlariat/bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+@import "@bitlariat/bootstrap/scss/utilities";
+
+@import "bootstrap/scss/root";
+@import "@bitlariat/bootstrap/scss/tokens";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+@import "bootstrap/scss/forms";
+@import "bootstrap/scss/buttons";
+@import "@bitlariat/bootstrap/scss/components/transitions";
+@import "bootstrap/scss/card";
+@import "bootstrap/scss/close";
+@import "bootstrap/scss/modal";
+@import "bootstrap/scss/helpers";
+
+@import "@bitlariat/bootstrap/scss/components/forms";
+@import "@bitlariat/bootstrap/scss/components/modal";
+
+@import "@bitlariat/bootstrap/scss/a11y";
+@import "bootstrap/scss/utilities/api";
+</x-code>
+<p>
+  Each file under <code>scss/components/</code> needs the matching Bootstrap partial. The popover component
+  <code>@extend</code>s Bootstrap's <code>.bs-popover-*</code> classes, so keep <code>bootstrap/scss/popover</code>
+  with <code>components/popover</code>. <code>_tokens.scss</code> always emits dark-mode rules for <code>.btn-primary</code>, form checks, pills,
+  pagination and a few other components, even if you drop their partials. They add a few hundred bytes.
+</p>
+
+<h2 id="build-script">Build script</h2>
+<p>The package compiles with <code>scripts/build-css.mjs</code>, a short Node script around the <code>sass</code> package (Dart Sass 1.105). It writes <code>dist/bitlariat.css</code> and <code>dist/bitlariat.min.css</code>, each with a source map.</p>
+<x-code lang="bash">
+npm run build:css      # once
+npm run watch          # recompile on change under scss/
+npm run build          # CSS and docs
+</x-code>
+<p>It passes <code>loadPaths: ["node_modules"]</code>, <code>quietDeps: true</code> and silences four deprecation categories:</p>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Category</th><th scope="col">Trigger</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>import</code></td><td>Bootstrap 5.3 and Bitlariat use <code>@import</code>, not <code>@use</code></td></tr>
+    <tr><td><code>global-builtin</code></td><td>Bootstrap calls <code>map-merge()</code> and <code>map-get()</code> without the <code>map.</code> namespace</td></tr>
+    <tr><td><code>color-functions</code></td><td>Bootstrap's <code>mix()</code>, <code>red()</code> and similar helpers</td></tr>
+    <tr><td><code>if-function</code></td><td>Bootstrap's <code>if()</code> calls</td></tr>
+  </tbody>
+</table>
+<p>If you compile with your own toolchain, pass the same settings:</p>
+<x-code lang="bash">
+npx sass --load-path=node_modules --quiet-deps \
+  --silence-deprecation=import,global-builtin,color-functions,if-function \
+  theme.scss dist/theme.css
+</x-code>
+
+<h2 id="lint-and-format">Lint and test</h2>
+<p>The repo ships a Stylelint config (<code>stylelint-config-standard-scss</code>, with newer CSS features allowed) and a Prettier config.</p>
+<x-code lang="bash">
+npm run lint           # stylelint "scss/**/*.scss"
+npm run format         # prettier --write
+npm run format:check   # prettier --check
+npm test               # checks dist/ and docs/site/
+npm run check          # format:check, lint, build, test, e2e
+</x-code>
+<p>
+  <code>npm test</code> checks that every upstream class and <code>--bs-*</code> property exists, that text tokens reach
+  4.5:1 in both modes, that the minified CSS is under 45 kB gzipped, and that the CSS has no web fonts, remote URLs
+  or <code>backdrop-filter</code>.
+</p>

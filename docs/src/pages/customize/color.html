@@ -1,0 +1,182 @@
+<!--
+title: Color
+description: Eight theme colours, their emphasis and subtle variants, the neutral ramp, contrast rules, and how a theme adds its own colours.
+section: Customize
+order: 3
+-->
+<x-toc></x-toc>
+
+<h2 id="theme-colors">Theme colors</h2>
+<p>
+  Bitlariat keeps Bootstrap's eight theme colour names and gives them neutral values. Primary is black, and white in
+  dark mode. The status colours are plain hues that each reach at least 5.5:1 against white. Every colour gets the
+  full set of classes: <code>.btn-*</code>, <code>.btn-outline-*</code>, <code>.bg-*</code>, <code>.text-*</code>,
+  <code>.text-bg-*</code>, <code>.border-*</code>, <code>.link-*</code>, <code>.alert-*</code>,
+  <code>.list-group-item-*</code>, <code>.focus-ring-*</code>, and <code>--bs-*</code> and <code>--bs-*-rgb</code>.
+</p>
+<div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-2 mb-3">
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-primary)"></div><div><strong>primary</strong><br /><code>#000</code>, dark: <code>#fff</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-secondary)"></div><div><strong>secondary</strong><br /><code>#525252</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-success)"></div><div><strong>success</strong><br /><code>#007a1f</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-info)"></div><div><strong>info</strong><br /><code>#0050d8</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-warning)"></div><div><strong>warning</strong><br /><code>#ffd000</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-danger)"></div><div><strong>danger</strong><br /><code>#c40000</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-light)"></div><div><strong>light</strong><br /><code>#f2f2f2</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-dark)"></div><div><strong>dark</strong><br /><code>#000</code></div></div></div>
+</div>
+<x-example class="d-flex flex-wrap gap-2">
+  <button type="button" class="btn btn-primary">Primary</button>
+  <button type="button" class="btn btn-secondary">Secondary</button>
+  <button type="button" class="btn btn-success">Success</button>
+  <button type="button" class="btn btn-info">Info</button>
+  <button type="button" class="btn btn-warning">Warning</button>
+  <button type="button" class="btn btn-danger">Danger</button>
+  <button type="button" class="btn btn-light">Light</button>
+  <button type="button" class="btn btn-dark">Dark</button>
+</x-example>
+<p>
+  Bootstrap's named colours are also neutral or plain: <code>$blue</code> <code>#0050d8</code>, <code>$red</code>
+  <code>#c40000</code>, <code>$green</code> <code>#007a1f</code>, <code>$yellow</code> <code>#ffd000</code>,
+  <code>$cyan</code> <code>#006d80</code>, <code>$indigo</code> <code>#3a2fd0</code>, <code>$purple</code>
+  <code>#6a2fb0</code>, <code>$pink</code> <code>#b0236a</code>, <code>$orange</code> <code>#b84a00</code>,
+  <code>$teal</code> <code>#00745f</code>.
+</p>
+
+<h2 id="emphasis-subtle">Emphasis, subtle background, subtle border</h2>
+<p>
+  Each theme colour has three more variables for text on a tint: a text colour, a pale background and a pale
+  border. Alerts and list-group variants use them. Values are light / dark.
+</p>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Color</th><th scope="col"><code>-text-emphasis</code></th><th scope="col"><code>-bg-subtle</code></th><th scope="col"><code>-border-subtle</code></th></tr>
+  </thead>
+  <tbody>
+    <tr><td>primary</td><td><code>#000</code> / <code>#fff</code></td><td><code>#f2f2f2</code> / <code>#171717</code></td><td><code>#d4d4d4</code> / <code>#525252</code></td></tr>
+    <tr><td>secondary</td><td>Bootstrap formula / <code>#d4d4d4</code></td><td><code>#f2f2f2</code> / <code>#171717</code></td><td><code>#d4d4d4</code> / <code>#404040</code></td></tr>
+    <tr><td>success</td><td>Bootstrap formula / <code>#5fd27a</code></td><td>Bootstrap formula</td><td>Bootstrap formula</td></tr>
+    <tr><td>info</td><td>Bootstrap formula / <code>#7aa7ff</code></td><td>Bootstrap formula</td><td>Bootstrap formula</td></tr>
+    <tr><td>warning</td><td><code>#4d3e00</code> / <code>#ffd000</code></td><td>Bootstrap formula</td><td>Bootstrap formula</td></tr>
+    <tr><td>danger</td><td>Bootstrap formula / <code>#ff7a7a</code></td><td>Bootstrap formula</td><td>Bootstrap formula</td></tr>
+    <tr><td>light</td><td><code>#404040</code> / <code>#f2f2f2</code></td><td><code>#fafafa</code> / <code>#262626</code></td><td><code>#e6e6e6</code> / <code>#525252</code></td></tr>
+    <tr><td>dark</td><td><code>#000</code> / <code>#d4d4d4</code></td><td><code>#d4d4d4</code> / <code>#171717</code></td><td><code>#737373</code> / <code>#262626</code></td></tr>
+  </tbody>
+</table>
+<p>
+  "Bootstrap formula" means Bootstrap's own defaults: the text is the colour shaded 60%, the light background is
+  tinted 80%, the light border tinted 60%, and the dark versions shaded 80% and 40%. The utilities are
+  <code>.text-{color}-emphasis</code>, <code>.bg-{color}-subtle</code> and <code>.border-{color}-subtle</code>.
+</p>
+<x-example class="d-grid gap-2">
+  <div class="p-3 text-primary-emphasis bg-primary-subtle border border-primary-subtle">.text-primary-emphasis .bg-primary-subtle .border-primary-subtle</div>
+  <div class="p-3 text-success-emphasis bg-success-subtle border border-success-subtle">.text-success-emphasis .bg-success-subtle .border-success-subtle</div>
+  <div class="p-3 text-warning-emphasis bg-warning-subtle border border-warning-subtle">.text-warning-emphasis .bg-warning-subtle .border-warning-subtle</div>
+  <div class="p-3 text-danger-emphasis bg-danger-subtle border border-danger-subtle">.text-danger-emphasis .bg-danger-subtle .border-danger-subtle</div>
+</x-example>
+
+<h2 id="grays">Grays</h2>
+<p>
+  The gray ramp has no hue tint. Bitlariat adds <code>--bs-gray-50</code> to Bootstrap's 100 to 900. There are no
+  utility classes for single steps. Use the semantic variables where you can.
+</p>
+<div class="row row-cols-2 row-cols-md-5 g-2 mb-3">
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-gray-50)"></div><div><code>50</code><br /><code>#fafafa</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-gray-100)"></div><div><code>100</code><br /><code>#f2f2f2</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-gray-200)"></div><div><code>200</code><br /><code>#e6e6e6</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-gray-300)"></div><div><code>300</code><br /><code>#d4d4d4</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-gray-400)"></div><div><code>400</code><br /><code>#a3a3a3</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-gray-500)"></div><div><code>500</code><br /><code>#737373</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-gray-600)"></div><div><code>600</code><br /><code>#525252</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-gray-700)"></div><div><code>700</code><br /><code>#404040</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-gray-800)"></div><div><code>800</code><br /><code>#262626</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-gray-900)"></div><div><code>900</code><br /><code>#171717</code></div></div></div>
+</div>
+
+<h2 id="text-bg">Text on a background</h2>
+<p><code>.text-bg-{color}</code> sets the background and a readable text colour in one class. Use it for badges and small blocks.</p>
+<x-example class="d-flex flex-wrap gap-2">
+  <span class="badge text-bg-secondary">secondary</span>
+  <span class="badge text-bg-success">success</span>
+  <span class="badge text-bg-info">info</span>
+  <span class="badge text-bg-warning">warning</span>
+  <span class="badge text-bg-danger">danger</span>
+  <span class="badge text-bg-light">light</span>
+  <span class="badge text-bg-dark">dark</span>
+</x-example>
+
+<h2 id="contrast">Contrast</h2>
+<p>
+  Bootstrap's <code>color-contrast()</code> picks the text colour for every <code>.btn-*</code>,
+  <code>.text-bg-*</code> and table variant at compile time. Bitlariat sets:
+</p>
+<x-code lang="scss">
+$min-contrast-ratio: 4.5;          // WCAG AA for normal text
+$color-contrast-dark: $bl-black;   // #000
+$color-contrast-light: $bl-white;  // #fff
+</x-code>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Background</th><th scope="col">Text</th><th scope="col">Ratio</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>primary, dark <code>#000</code></td><td><code>#fff</code></td><td>21:1</td></tr>
+    <tr><td>secondary <code>#525252</code></td><td><code>#fff</code></td><td>7.8:1</td></tr>
+    <tr><td>success <code>#007a1f</code></td><td><code>#fff</code></td><td>5.5:1</td></tr>
+    <tr><td>info <code>#0050d8</code></td><td><code>#fff</code></td><td>6.7:1</td></tr>
+    <tr><td>danger <code>#c40000</code></td><td><code>#fff</code></td><td>6.3:1</td></tr>
+    <tr><td>warning <code>#ffd000</code></td><td><code>#000</code></td><td>14.3:1</td></tr>
+    <tr><td>light <code>#f2f2f2</code></td><td><code>#000</code></td><td>18.8:1</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Warning is a fill. Yellow text on white is unreadable, so use <code>.text-warning-emphasis</code> (<code>#4d3e00</code>, 10.5:1) for warning text.</li>
+  <li>Success, info and danger are 3.1:1 to 3.8:1 on black. In dark mode their <code>.text-*</code>, <code>.link-*</code>, <code>.border-*</code> and outline-button forms switch to <code>#5fd27a</code>, <code>#7aa7ff</code> and <code>#ff7a7a</code> (8.3:1 or more).</li>
+  <li><code>scripts/test.mjs</code> fails the build if a text token drops below 4.5:1 on the page in either mode.</li>
+</ul>
+<x-example>
+  <p class="text-success mb-1">.text-success</p>
+  <p class="text-info mb-1">.text-info</p>
+  <p class="text-danger mb-1">.text-danger</p>
+  <p class="text-warning-emphasis mb-1">.text-warning-emphasis</p>
+  <p class="text-body-secondary mb-0">.text-body-secondary</p>
+</x-example>
+<p>More on focus, motion and forced colors on <a href="../getting-started/accessibility.html">Accessibility</a>.</p>
+
+<h2 id="adding-colors">Adding theme colors</h2>
+<p>
+  Bitlariat adds no colours of its own. A theme passes extra colours in <code>$bl-theme-colors</code> before the
+  import, and <code>scss/_maps.scss</code> merges them into every Bootstrap map, including the emphasis and subtle
+  utility maps Bootstrap normally fixes at eight entries.
+</p>
+<x-code lang="scss">
+$bl-theme-colors: (
+  "brand": #e10600,
+);
+
+@import "@bitlariat/bootstrap/scss/bitlariat";
+</x-code>
+<p>
+  You get <code>.btn-brand</code>, <code>.btn-outline-brand</code>, <code>.bg-brand</code>, <code>.text-brand</code>,
+  <code>.text-bg-brand</code>, <code>.text-brand-emphasis</code>, <code>.bg-brand-subtle</code>,
+  <code>.border-brand-subtle</code>, <code>.alert-brand</code>, <code>.list-group-item-brand</code>,
+  <code>.table-brand</code>, <code>.focus-ring-brand</code> and the <code>--bs-brand*</code> variables. The emphasis
+  and subtle shades use Bootstrap's formula. Check the text colour against 4.5:1 yourself.
+</p>
+
+<h2 id="sass">Sass</h2>
+<p>Theme colours are set in <code>scss/_variables.scss</code> from the <code>$bl-*</code> palette in <code>scss/_palette.scss</code>. All are <code>!default</code>.</p>
+<x-code lang="scss">
+$primary: $bl-black !default;   // white in dark mode, see _tokens.scss
+$secondary: $bl-gray-600 !default;
+$success: $bl-green !default;
+$info: $bl-blue !default;
+$warning: $bl-yellow !default;
+$danger: $bl-red !default;
+$light: $bl-gray-100 !default;
+$dark: $bl-black !default;
+</x-code>
+<p>
+  Override the Bootstrap variable (<code>$primary</code>) or the palette variable (<code>$bl-blue</code>) before the
+  import. The dark-mode primary is <code>$bl-primary-dark</code>, and the lighter dark-mode text shades are in
+  <code>$bl-lifted-dark</code>. See <a href="sass.html">Sass</a> and <a href="theming.html">Theming</a>.
+</p>

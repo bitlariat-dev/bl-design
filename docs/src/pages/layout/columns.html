@@ -1,0 +1,272 @@
+<!--
+title: Columns
+description: Modify columns with a handful of options for alignment, ordering, and offsetting thanks to the flexbox grid system.
+section: Layout
+order: 4
+-->
+<x-toc></x-toc>
+
+<h2 id="how-they-work">How they work</h2>
+<ul>
+  <li><strong>Columns build on the grid's flexbox architecture.</strong> Flexbox means you have options for changing individual columns and modifying groups of columns at the row level. You choose how columns grow, shrink or otherwise change.</li>
+  <li><strong>When building grid layouts, all content goes in columns.</strong> The hierarchy goes container, row, column, then your content. You can combine content and column in rare cases, but it can have side effects.</li>
+  <li><strong>Bitlariat includes Bootstrap's predefined classes for responsive layouts.</strong> Six breakpoints and twelve columns at each tier give you dozens of ready classes. Or use the Sass mixins to build your own.</li>
+</ul>
+<x-callout type="info">
+  Many of the classes on this page are <a href="../utilities/flex.html">flex utilities</a> applied to a
+  <code>.row</code>. Anything that works on a flex container works on a row.
+</x-callout>
+
+<h2 id="alignment">Alignment</h2>
+<p>Use flexbox alignment utilities to vertically and horizontally align columns.</p>
+
+<h3 id="vertical-alignment">Vertical alignment</h3>
+<p>
+  Change the vertical alignment with any of the responsive <code>align-items-*</code> classes on the row.
+  The rows below are given a fixed height so you can see the difference.
+</p>
+<x-example>
+  <div class="container text-center">
+    <div class="row align-items-start bg-body-secondary mb-3" style="min-height: 7rem">
+      <div class="col"><div class="border bg-body-tertiary p-3">One of three columns</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">One of three columns</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">One of three columns</div></div>
+    </div>
+    <div class="row align-items-center bg-body-secondary mb-3" style="min-height: 7rem">
+      <div class="col"><div class="border bg-body-tertiary p-3">One of three columns</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">One of three columns</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">One of three columns</div></div>
+    </div>
+    <div class="row align-items-end bg-body-secondary" style="min-height: 7rem">
+      <div class="col"><div class="border bg-body-tertiary p-3">One of three columns</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">One of three columns</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">One of three columns</div></div>
+    </div>
+  </div>
+</x-example>
+<p>Or align a single column with <code>align-self-*</code>:</p>
+<x-example>
+  <div class="container text-center">
+    <div class="row bg-body-secondary" style="min-height: 7rem">
+      <div class="col align-self-start"><div class="border bg-body-tertiary p-3">One of three columns</div></div>
+      <div class="col align-self-center"><div class="border bg-body-tertiary p-3">One of three columns</div></div>
+      <div class="col align-self-end"><div class="border bg-body-tertiary p-3">One of three columns</div></div>
+    </div>
+  </div>
+</x-example>
+
+<h3 id="horizontal-alignment">Horizontal alignment</h3>
+<p>Change the horizontal alignment with any of the responsive <code>justify-content-*</code> classes.</p>
+<x-example>
+  <div class="container text-center">
+    <div class="row justify-content-start mb-3">
+      <div class="col-4"><div class="border bg-body-tertiary p-3">One of two columns</div></div>
+      <div class="col-4"><div class="border bg-body-tertiary p-3">One of two columns</div></div>
+    </div>
+    <div class="row justify-content-center mb-3">
+      <div class="col-4"><div class="border bg-body-tertiary p-3">One of two columns</div></div>
+      <div class="col-4"><div class="border bg-body-tertiary p-3">One of two columns</div></div>
+    </div>
+    <div class="row justify-content-end mb-3">
+      <div class="col-4"><div class="border bg-body-tertiary p-3">One of two columns</div></div>
+      <div class="col-4"><div class="border bg-body-tertiary p-3">One of two columns</div></div>
+    </div>
+    <div class="row justify-content-around mb-3">
+      <div class="col-4"><div class="border bg-body-tertiary p-3">One of two columns</div></div>
+      <div class="col-4"><div class="border bg-body-tertiary p-3">One of two columns</div></div>
+    </div>
+    <div class="row justify-content-between mb-3">
+      <div class="col-4"><div class="border bg-body-tertiary p-3">One of two columns</div></div>
+      <div class="col-4"><div class="border bg-body-tertiary p-3">One of two columns</div></div>
+    </div>
+    <div class="row justify-content-evenly">
+      <div class="col-4"><div class="border bg-body-tertiary p-3">One of two columns</div></div>
+      <div class="col-4"><div class="border bg-body-tertiary p-3">One of two columns</div></div>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="column-wrapping">Column wrapping</h2>
+<p>
+  If more than twelve columns are placed within a single row, each group of extra columns will, as one unit,
+  wrap onto a new line.
+</p>
+<x-example>
+  <div class="container text-center">
+    <div class="row">
+      <div class="col-9"><div class="border bg-body-tertiary p-3">.col-9</div></div>
+      <div class="col-4"><div class="border bg-body-tertiary p-3">.col-4<br>Since 9 + 4 = 13 &gt; 12, this 4-column-wide div gets wrapped onto a new line as one contiguous unit.</div></div>
+      <div class="col-6"><div class="border bg-body-tertiary p-3">.col-6<br>Subsequent columns continue along the new line.</div></div>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="column-breaks">Column breaks</h2>
+<p>
+  Breaking columns to a new line in flexbox requires a small hack: add an element with
+  <code>width: 100%</code> wherever you want to wrap your columns to a new line. Normally this is
+  accomplished with multiple <code>.row</code>s, but not every implementation can account for that.
+</p>
+<x-example>
+  <div class="container text-center">
+    <div class="row">
+      <div class="col-6 col-sm-3"><div class="border bg-body-tertiary p-3">.col-6 .col-sm-3</div></div>
+      <div class="col-6 col-sm-3"><div class="border bg-body-tertiary p-3">.col-6 .col-sm-3</div></div>
+
+      <!-- Force next columns to break to new line -->
+      <div class="w-100"></div>
+
+      <div class="col-6 col-sm-3"><div class="border bg-body-tertiary p-3">.col-6 .col-sm-3</div></div>
+      <div class="col-6 col-sm-3"><div class="border bg-body-tertiary p-3">.col-6 .col-sm-3</div></div>
+    </div>
+  </div>
+</x-example>
+<p>You may also apply this break at specific breakpoints with the responsive <a href="../utilities/display.html">display utilities</a>.</p>
+<x-example>
+  <div class="container text-center">
+    <div class="row">
+      <div class="col-6 col-sm-4"><div class="border bg-body-tertiary p-3">.col-6 .col-sm-4</div></div>
+      <div class="col-6 col-sm-4"><div class="border bg-body-tertiary p-3">.col-6 .col-sm-4</div></div>
+
+      <!-- Force next columns to break to new line at md breakpoint and up -->
+      <div class="w-100 d-none d-md-block"></div>
+
+      <div class="col-6 col-sm-4"><div class="border bg-body-tertiary p-3">.col-6 .col-sm-4</div></div>
+      <div class="col-6 col-sm-4"><div class="border bg-body-tertiary p-3">.col-6 .col-sm-4</div></div>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="reordering">Reordering</h2>
+
+<h3 id="order-classes">Order classes</h3>
+<p>
+  Use <code>.order-*</code> classes for controlling the <strong>visual order</strong> of your content. These
+  classes are responsive, so you can set the order by breakpoint (e.g. <code>.order-1.order-md-2</code>).
+  Includes support for <code>1</code> through <code>5</code> across all six grid tiers. If you need more
+  <code>.order-*</code> classes, change the <code>$utilities</code> map.
+</p>
+<x-example>
+  <div class="container text-center">
+    <div class="row">
+      <div class="col"><div class="border bg-body-tertiary p-3">First in DOM, no order applied</div></div>
+      <div class="col order-5"><div class="border bg-body-tertiary p-3">Second in DOM, with a larger order</div></div>
+      <div class="col order-1"><div class="border bg-body-tertiary p-3">Third in DOM, with an order of 1</div></div>
+    </div>
+  </div>
+</x-example>
+<p>
+  There are also responsive <code>.order-first</code> and <code>.order-last</code> classes that change the
+  <code>order</code> of an element by applying <code>order: -1</code> and <code>order: 6</code>, respectively.
+  These classes can also be intermixed with the numbered <code>.order-*</code> classes as needed.
+</p>
+<x-example>
+  <div class="container text-center">
+    <div class="row">
+      <div class="col order-last"><div class="border bg-body-tertiary p-3">First in DOM, ordered last</div></div>
+      <div class="col"><div class="border bg-body-tertiary p-3">Second in DOM, unordered</div></div>
+      <div class="col order-first"><div class="border bg-body-tertiary p-3">Third in DOM, ordered first</div></div>
+    </div>
+  </div>
+</x-example>
+<x-callout type="warning">
+  Visual order is not reading order. Screen readers and the Tab key follow the DOM. Put the content that
+  must come first at the top of the markup, and use
+  <code>.order-*</code> only for presentation.
+</x-callout>
+
+<h3 id="offsetting-columns">Offsetting columns</h3>
+<p>
+  You can offset grid columns in two ways: the responsive <code>.offset-</code> grid classes and the
+  <a href="../utilities/spacing.html">margin utilities</a>. Grid classes are sized to match columns while
+  margins are more useful for quick layouts where the width of the offset is variable.
+</p>
+
+<h4 id="offset-classes">Offset classes</h4>
+<p>
+  Move columns to the right using <code>.offset-md-*</code> classes. These classes increase the left margin of
+  a column by <code>*</code> columns. For example, <code>.offset-md-4</code> moves <code>.col-md-4</code> over
+  four columns.
+</p>
+<x-example>
+  <div class="container text-center">
+    <div class="row">
+      <div class="col-md-4"><div class="border bg-body-tertiary p-3">.col-md-4</div></div>
+      <div class="col-md-4 offset-md-4"><div class="border bg-body-tertiary p-3">.col-md-4 .offset-md-4</div></div>
+    </div>
+    <div class="row mt-3">
+      <div class="col-md-3 offset-md-3"><div class="border bg-body-tertiary p-3">.col-md-3 .offset-md-3</div></div>
+      <div class="col-md-3 offset-md-3"><div class="border bg-body-tertiary p-3">.col-md-3 .offset-md-3</div></div>
+    </div>
+    <div class="row mt-3">
+      <div class="col-md-6 offset-md-3"><div class="border bg-body-tertiary p-3">.col-md-6 .offset-md-3</div></div>
+    </div>
+  </div>
+</x-example>
+<p>
+  In addition to column clearing at responsive breakpoints, you may need to reset offsets. See this in
+  action in the example below.
+</p>
+<x-example>
+  <div class="container text-center">
+    <div class="row">
+      <div class="col-sm-5 col-md-6"><div class="border bg-body-tertiary p-3">.col-sm-5 .col-md-6</div></div>
+      <div class="col-sm-5 offset-sm-2 col-md-6 offset-md-0"><div class="border bg-body-tertiary p-3">.col-sm-5 .offset-sm-2 .col-md-6 .offset-md-0</div></div>
+    </div>
+    <div class="row mt-3">
+      <div class="col-sm-6 col-md-5 col-lg-6"><div class="border bg-body-tertiary p-3">.col-sm-6 .col-md-5 .col-lg-6</div></div>
+      <div class="col-sm-6 col-md-5 offset-md-2 col-lg-6 offset-lg-0"><div class="border bg-body-tertiary p-3">.col-sm-6 .col-md-5 .offset-md-2 .col-lg-6 .offset-lg-0</div></div>
+    </div>
+  </div>
+</x-example>
+
+<h4 id="margin-utilities">Margin utilities</h4>
+<p>
+  With flexbox you can use margin utilities like <code>.me-auto</code> to force sibling columns away from one
+  another. Fixed margins use Bootstrap's spacer scale, so <code>.ms-5</code> is 3rem.
+</p>
+<x-example>
+  <div class="container text-center">
+    <div class="row">
+      <div class="col-md-4"><div class="border bg-body-tertiary p-3">.col-md-4</div></div>
+      <div class="col-md-4 ms-auto"><div class="border bg-body-tertiary p-3">.col-md-4 .ms-auto</div></div>
+    </div>
+    <div class="row mt-3">
+      <div class="col-md-3 ms-md-auto"><div class="border bg-body-tertiary p-3">.col-md-3 .ms-md-auto</div></div>
+      <div class="col-md-3 ms-md-auto"><div class="border bg-body-tertiary p-3">.col-md-3 .ms-md-auto</div></div>
+    </div>
+    <div class="row mt-3">
+      <div class="col-auto me-auto"><div class="border bg-body-tertiary p-3">.col-auto .me-auto</div></div>
+      <div class="col-auto"><div class="border bg-body-tertiary p-3">.col-auto</div></div>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="standalone-column-classes">Standalone column classes</h2>
+<p>
+  The <code>.col-*</code> classes can also be used outside a <code>.row</code> to give an element a specific
+  width. Whenever column classes are used as non-direct children of a row, the paddings are omitted.
+</p>
+<x-example>
+  <div class="col-3 border bg-body-tertiary p-3 mb-3">.col-3: width of 25%</div>
+  <div class="col-sm-9 border bg-body-tertiary p-3">.col-sm-9: width of 75% above sm breakpoint</div>
+</x-example>
+<p>
+  The classes can be used together with utilities to create responsive floated images. Make sure to wrap
+  the content in a <a href="../helpers/clearfix.html">clearfix</a> wrapper to clear the float if the text is
+  shorter.
+</p>
+<x-example>
+  <div class="clearfix">
+    <svg class="col-md-6 float-md-end mb-3 ms-md-3" width="100%" height="140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Responsive floated image"><rect width="100%" height="100%" fill="var(--bs-secondary-bg)"/><text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em" text-anchor="middle">Responsive floated image</text></svg>
+    <p>
+      A paragraph of placeholder text. We're using it here to show the use of the clearfix class. We're adding
+      quite a few meaningless phrases here to demonstrate how the columns interact with the floated image.
+    </p>
+    <p>
+      As you can see the paragraphs gracefully wrap around the floated image. Now imagine how this would look
+      with some actual content in here, rather than just this boring placeholder text that goes on and on, but
+      actually conveys no tangible information at all. It simply takes up space and should not really be read.
+    </p>
+  </div>
+</x-example>

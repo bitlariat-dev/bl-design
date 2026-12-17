@@ -1,0 +1,114 @@
+<!--
+title: Icons
+description: A small set of generic stroke icons drawn with CSS masks. They take the text colour and need no font or sprite.
+section: Content
+order: 6
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  An icon is an empty element with two classes. <code>.icon</code> sizes it to <code>1em</code> and paints
+  <code>currentColor</code> through a <code>mask-image</code>. <code>.icon-NAME</code> sets the mask. The SVGs
+  are data URIs inside the stylesheet, so there is no extra request, no icon font and no script.
+</p>
+<x-example class="d-flex gap-3 fs-4">
+  <span class="icon icon-search" aria-hidden="true"></span>
+  <span class="icon icon-home" aria-hidden="true"></span>
+  <span class="icon icon-settings" aria-hidden="true"></span>
+  <span class="icon icon-mail text-danger" aria-hidden="true"></span>
+</x-example>
+<p>
+  The set is deliberately plain. A theme with its own visual language replaces it, adds to it or turns it off.
+  See <a href="../customize/theming.html#icons">Theming</a>.
+</p>
+
+<h2 id="accessibility">Accessibility</h2>
+<p>
+  Icons are decorative. Always add <code>aria-hidden="true"</code> and give the control a text name,
+  visible or <code>.visually-hidden</code>. In forced-colors mode the icons paint in <code>CanvasText</code>
+  so they stay visible.
+</p>
+<x-example class="d-flex flex-wrap gap-2">
+  <button type="button" class="btn btn-primary"><span class="icon icon-download" aria-hidden="true"></span> Download</button>
+  <button type="button" class="btn btn-outline-secondary"><span class="icon icon-edit" aria-hidden="true"></span><span class="visually-hidden">Edit</span></button>
+  <button type="button" class="btn btn-outline-danger"><span class="icon icon-trash" aria-hidden="true"></span><span class="visually-hidden">Delete</span></button>
+</x-example>
+
+<h2 id="set">The set</h2>
+<ul class="list-unstyled row row-cols-2 row-cols-sm-3 row-cols-md-4 g-3">
+  <li class="col"><span class="icon icon-lg icon-chevron-up me-2" aria-hidden="true"></span><code>icon-chevron-up</code></li>
+  <li class="col"><span class="icon icon-lg icon-chevron-down me-2" aria-hidden="true"></span><code>icon-chevron-down</code></li>
+  <li class="col"><span class="icon icon-lg icon-chevron-left me-2" aria-hidden="true"></span><code>icon-chevron-left</code></li>
+  <li class="col"><span class="icon icon-lg icon-chevron-right me-2" aria-hidden="true"></span><code>icon-chevron-right</code></li>
+  <li class="col"><span class="icon icon-lg icon-arrow-up me-2" aria-hidden="true"></span><code>icon-arrow-up</code></li>
+  <li class="col"><span class="icon icon-lg icon-arrow-down me-2" aria-hidden="true"></span><code>icon-arrow-down</code></li>
+  <li class="col"><span class="icon icon-lg icon-arrow-left me-2" aria-hidden="true"></span><code>icon-arrow-left</code></li>
+  <li class="col"><span class="icon icon-lg icon-arrow-right me-2" aria-hidden="true"></span><code>icon-arrow-right</code></li>
+  <li class="col"><span class="icon icon-lg icon-external me-2" aria-hidden="true"></span><code>icon-external</code></li>
+  <li class="col"><span class="icon icon-lg icon-x me-2" aria-hidden="true"></span><code>icon-x</code></li>
+  <li class="col"><span class="icon icon-lg icon-check me-2" aria-hidden="true"></span><code>icon-check</code></li>
+  <li class="col"><span class="icon icon-lg icon-plus me-2" aria-hidden="true"></span><code>icon-plus</code></li>
+  <li class="col"><span class="icon icon-lg icon-minus me-2" aria-hidden="true"></span><code>icon-minus</code></li>
+  <li class="col"><span class="icon icon-lg icon-menu me-2" aria-hidden="true"></span><code>icon-menu</code></li>
+  <li class="col"><span class="icon icon-lg icon-more me-2" aria-hidden="true"></span><code>icon-more</code></li>
+  <li class="col"><span class="icon icon-lg icon-search me-2" aria-hidden="true"></span><code>icon-search</code></li>
+  <li class="col"><span class="icon icon-lg icon-info me-2" aria-hidden="true"></span><code>icon-info</code></li>
+  <li class="col"><span class="icon icon-lg icon-warning me-2" aria-hidden="true"></span><code>icon-warning</code></li>
+  <li class="col"><span class="icon icon-lg icon-error me-2" aria-hidden="true"></span><code>icon-error</code></li>
+  <li class="col"><span class="icon icon-lg icon-success me-2" aria-hidden="true"></span><code>icon-success</code></li>
+  <li class="col"><span class="icon icon-lg icon-question me-2" aria-hidden="true"></span><code>icon-question</code></li>
+  <li class="col"><span class="icon icon-lg icon-home me-2" aria-hidden="true"></span><code>icon-home</code></li>
+  <li class="col"><span class="icon icon-lg icon-user me-2" aria-hidden="true"></span><code>icon-user</code></li>
+  <li class="col"><span class="icon icon-lg icon-mail me-2" aria-hidden="true"></span><code>icon-mail</code></li>
+  <li class="col"><span class="icon icon-lg icon-lock me-2" aria-hidden="true"></span><code>icon-lock</code></li>
+  <li class="col"><span class="icon icon-lg icon-calendar me-2" aria-hidden="true"></span><code>icon-calendar</code></li>
+  <li class="col"><span class="icon icon-lg icon-clock me-2" aria-hidden="true"></span><code>icon-clock</code></li>
+  <li class="col"><span class="icon icon-lg icon-download me-2" aria-hidden="true"></span><code>icon-download</code></li>
+  <li class="col"><span class="icon icon-lg icon-upload me-2" aria-hidden="true"></span><code>icon-upload</code></li>
+  <li class="col"><span class="icon icon-lg icon-edit me-2" aria-hidden="true"></span><code>icon-edit</code></li>
+  <li class="col"><span class="icon icon-lg icon-trash me-2" aria-hidden="true"></span><code>icon-trash</code></li>
+  <li class="col"><span class="icon icon-lg icon-copy me-2" aria-hidden="true"></span><code>icon-copy</code></li>
+  <li class="col"><span class="icon icon-lg icon-filter me-2" aria-hidden="true"></span><code>icon-filter</code></li>
+  <li class="col"><span class="icon icon-lg icon-settings me-2" aria-hidden="true"></span><code>icon-settings</code></li>
+  <li class="col"><span class="icon icon-lg icon-sun me-2" aria-hidden="true"></span><code>icon-sun</code></li>
+  <li class="col"><span class="icon icon-lg icon-moon me-2" aria-hidden="true"></span><code>icon-moon</code></li>
+  <li class="col"><span class="icon icon-lg icon-circle me-2" aria-hidden="true"></span><code>icon-circle</code></li>
+  <li class="col"><span class="icon icon-lg icon-square me-2" aria-hidden="true"></span><code>icon-square</code></li>
+</ul>
+
+<h2 id="sizing">Sizing</h2>
+<p>Icons follow the font size. Use <code>.fs-*</code> utilities, or <code>.icon-sm</code> and <code>.icon-lg</code>.</p>
+<x-example class="d-flex align-items-center gap-3">
+  <span class="icon icon-sm icon-check" aria-hidden="true"></span>
+  <span class="icon icon-check" aria-hidden="true"></span>
+  <span class="icon icon-lg icon-check" aria-hidden="true"></span>
+  <span class="icon icon-check fs-1" aria-hidden="true"></span>
+</x-example>
+
+<h2 id="with-text">With text and links</h2>
+<x-example>
+  <p><a class="icon-link" href="#!">Open the guide <span class="icon icon-external" aria-hidden="true"></span></a></p>
+  <p class="text-success mb-0"><span class="icon icon-success" aria-hidden="true"></span> Saved</p>
+</x-example>
+
+<h2 id="sass">Sass</h2>
+<x-code lang="scss">
+  // Add or replace icons. Values are url() SVGs; only the alpha channel matters.
+  $bl-icons: (
+    "logo": url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M0 0h16v16H0z'/></svg>"),
+  );
+
+  $bl-icon-stroke: 1.5;      // stroke width of the built-in set
+  $bl-icon-defaults: true;   // false: start from an empty set
+  $bl-enable-icons: true;    // false: emit no icon CSS at all
+</x-code>
+
+<h2 id="css-variables">CSS variables</h2>
+<p>
+  Each <code>.icon-NAME</code> class only sets <code>--bs-icon</code>. Point it at any image to make a
+  one-off icon.
+</p>
+<x-example>
+  <span class="icon fs-3" style="--bs-icon: url(&quot;data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath d='M8 1l2 5h5l-4 3.5 1.5 5.5L8 12l-4.5 3L5 9.5 1 6h5z'/%3e%3c/svg%3e&quot;)" aria-hidden="true"></span>
+</x-example>

@@ -1,0 +1,315 @@
+<!--
+title: Overview
+description: Form controls, labels, help text and disabled states. The browser validates them, with no script.
+section: Forms
+order: 1
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works in Bitlariat</h2>
+<p>
+  Bootstrap's form classes and markup are unchanged. Bitlariat changes the look and how validation starts.
+</p>
+<ul>
+  <li>
+    Text inputs, textareas and selects sit on the page background. Their border uses
+    <code>--bs-secondary-color</code>, which has at least 3:1 contrast with the page. Corners are square.
+  </li>
+  <li>
+    Focus is a solid two-ring style. A gap in the page colour comes first, then a black ring. In dark mode the
+    ring is white. The input border turns black (white in dark mode) at the same time.
+  </li>
+  <li>
+    Checked checkboxes, radios and switches are black with a white glyph. In dark mode they are white with a
+    black glyph. The range thumb follows the same rule.
+  </li>
+  <li>Input-group addons use <code>--bs-tertiary-bg</code>.</li>
+  <li>
+    Validation needs no script. A field turns green or red through <code>:user-valid</code> and
+    <code>:user-invalid</code> after the user has interacted with it. Bootstrap's <code>.was-validated</code>
+    and <code>.is-invalid</code> classes still work. See <a href="validation.html">Validation</a>.
+  </li>
+</ul>
+<p>The section follows the same split as Bootstrap's docs:</p>
+<ul>
+  <li><a href="form-control.html">Form control</a> covers text inputs, textareas, file and color inputs.</li>
+  <li><a href="select.html">Select</a> covers the custom select menu.</li>
+  <li><a href="checks-radios.html">Checks and radios</a> covers checkboxes, radios, switches and toggle buttons.</li>
+  <li><a href="range.html">Range</a> covers sliders.</li>
+  <li><a href="input-group.html">Input group</a> covers text, icons and buttons on either side of a field.</li>
+  <li><a href="floating-labels.html">Floating labels</a> covers labels that sit inside the field.</li>
+  <li><a href="layout.html">Layout</a> covers grids, horizontal and inline forms.</li>
+  <li><a href="validation.html">Validation</a> covers native constraint validation.</li>
+</ul>
+
+<h2 id="overview">Overview</h2>
+<p>
+  Bootstrap's form controls build on Reboot's form styles with classes. Use these classes to opt into the
+  customized look, which renders the same across browsers and devices.
+</p>
+<p>
+  Use the right <code>type</code> attribute on every input, for example <code>email</code> for email
+  addresses or <code>number</code> for numbers. Touch devices then show the right keyboard, and the browser
+  uses the type for native validation.
+</p>
+<x-example>
+  <form>
+    <div class="mb-3">
+      <label for="overview-email" class="form-label">Email address</label>
+      <input type="email" class="form-control" id="overview-email" aria-describedby="overview-email-help" />
+      <div id="overview-email-help" class="form-text">We'll never share your email with anyone else.</div>
+    </div>
+    <div class="mb-3">
+      <label for="overview-password" class="form-label">Password</label>
+      <input type="password" class="form-control" id="overview-password" />
+    </div>
+    <div class="mb-3 form-check">
+      <input type="checkbox" class="form-check-input" id="overview-check" />
+      <label class="form-check-label" for="overview-check">Check me out</label>
+    </div>
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </form>
+</x-example>
+
+<h2 id="form-text">Form text</h2>
+<p>
+  Create block-level or inline help text with <code>.form-text</code>. It uses
+  <code>--bs-secondary-color</code> at <code>.875em</code>.
+</p>
+<x-callout type="info">
+  Link the text to its control with <code>aria-describedby</code>. Screen readers then read the help text
+  when the user focuses the field.
+</x-callout>
+<p>A block-level <code>.form-text</code> below an input gets a top margin.</p>
+<x-example>
+  <label for="overview-input-password" class="form-label">Password</label>
+  <input type="password" id="overview-input-password" class="form-control" aria-describedby="overview-password-help" />
+  <div id="overview-password-help" class="form-text">
+    Your password must be 8-20 characters long, contain letters and numbers, and must not contain spaces,
+    special characters, or emoji.
+  </div>
+</x-example>
+<p>Inline text can use any inline HTML element with the <code>.form-text</code> class.</p>
+<x-example>
+  <div class="row g-3 align-items-center">
+    <div class="col-auto">
+      <label for="overview-inline-pw" class="col-form-label">Password</label>
+    </div>
+    <div class="col-auto">
+      <input type="password" id="overview-inline-pw" class="form-control" aria-describedby="overview-inline-pw-help" />
+    </div>
+    <div class="col-auto">
+      <span id="overview-inline-pw-help" class="form-text">Must be 8-20 characters long.</span>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="disabled-forms">Disabled forms</h2>
+<p>
+  Add the <code>disabled</code> boolean attribute to an input to block interaction and make it look lighter.
+  Disabled inputs use <code>--bs-secondary-bg</code> as their background.
+</p>
+<x-code lang="html">
+<input class="form-control" id="disabledInput" type="text" placeholder="Disabled input here..." disabled />
+</x-code>
+<p>
+  Add the <code>disabled</code> attribute to a <code>&lt;fieldset&gt;</code> to disable every control inside
+  it. Browsers treat each native form control in a <code>&lt;fieldset disabled&gt;</code> as disabled, so it
+  gets no keyboard focus and no clicks.
+</p>
+<x-example>
+  <form>
+    <fieldset disabled>
+      <legend>Disabled fieldset example</legend>
+      <div class="mb-3">
+        <label for="overview-disabled-text" class="form-label">Disabled input</label>
+        <input type="text" id="overview-disabled-text" class="form-control" placeholder="Disabled input" />
+      </div>
+      <div class="mb-3">
+        <label for="overview-disabled-select" class="form-label">Disabled select menu</label>
+        <select id="overview-disabled-select" class="form-select">
+          <option>Disabled select</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="overview-disabled-check" />
+          <label class="form-check-label" for="overview-disabled-check">Can't check this</label>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </fieldset>
+  </form>
+</x-example>
+<x-callout type="warning">
+  Link-styled buttons such as <code>&lt;a class="btn btn-primary"&gt;</code> inside a disabled fieldset only
+  get <code>pointer-events: none</code>. They stay focusable and keyboard users can still activate them. Add
+  <code>tabindex="-1"</code> and <code>aria-disabled="true"</code> to them yourself.
+</x-callout>
+
+<h2 id="accessibility">Accessibility</h2>
+<p>
+  Every form control needs an accessible name so assistive technologies can tell users what it is for. The
+  simplest way is a <code>&lt;label&gt;</code> element. For buttons, use descriptive text inside the
+  <code>&lt;button&gt;</code>.
+</p>
+<p>When a visible label is not possible, use one of these, in order of preference:</p>
+<ul>
+  <li>A <code>&lt;label&gt;</code> hidden with <code>.visually-hidden</code>.</li>
+  <li>An existing element that can act as the label, referenced with <code>aria-labelledby</code>.</li>
+  <li>A <code>title</code> attribute.</li>
+  <li>An <code>aria-label</code> attribute.</li>
+</ul>
+<p>
+  If none of these exist, assistive technologies may fall back to the <code>placeholder</code> attribute on
+  <code>&lt;input&gt;</code> and <code>&lt;textarea&gt;</code>. Do not rely on it. The placeholder disappears
+  once the user types.
+</p>
+<p>
+  Two notes specific to Bitlariat. Keep the focus ring; no example on these pages removes it. Validation
+  colours appear only after interaction, so pair every state with a <code>.valid-feedback</code> or
+  <code>.invalid-feedback</code> message. Colour alone is not enough.
+</p>
+
+<h2 id="complete-example">A complete example</h2>
+<p>
+  This form combines a grid layout, labels, help text, an input group, a select, radios and a required
+  checkbox. Each field validates natively. Tab through it and leave a required field empty to see the
+  invalid state. The form has no <code>novalidate</code>, so the browser also shows its own messages on
+  submit.
+</p>
+<x-example>
+  <form class="row g-3">
+    <div class="col-md-6">
+      <label for="overview-full-first" class="form-label">First name</label>
+      <input type="text" class="form-control" id="overview-full-first" required />
+      <div class="invalid-feedback">Please enter your first name.</div>
+    </div>
+    <div class="col-md-6">
+      <label for="overview-full-last" class="form-label">Last name</label>
+      <input type="text" class="form-control" id="overview-full-last" required />
+      <div class="invalid-feedback">Please enter your last name.</div>
+    </div>
+    <div class="col-md-6">
+      <label for="overview-full-username" class="form-label">Username</label>
+      <div class="input-group has-validation">
+        <span class="input-group-text" id="overview-full-at">@</span>
+        <input type="text" class="form-control" id="overview-full-username" aria-describedby="overview-full-at" required />
+        <div class="invalid-feedback">Please choose a username.</div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <label for="overview-full-email" class="form-label">Email</label>
+      <input type="email" class="form-control" id="overview-full-email" placeholder="name@example.com" aria-describedby="overview-full-email-help" />
+      <div id="overview-full-email-help" class="form-text">Optional. Used for shipping updates.</div>
+    </div>
+    <div class="col-12">
+      <label for="overview-full-address" class="form-label">Address</label>
+      <input type="text" class="form-control" id="overview-full-address" placeholder="1234 Main St" required />
+      <div class="invalid-feedback">Please enter your address.</div>
+    </div>
+    <div class="col-md-6">
+      <label for="overview-full-city" class="form-label">City</label>
+      <input type="text" class="form-control" id="overview-full-city" required />
+      <div class="invalid-feedback">Please provide a valid city.</div>
+    </div>
+    <div class="col-md-4">
+      <label for="overview-full-state" class="form-label">State</label>
+      <select id="overview-full-state" class="form-select" required>
+        <option value="" selected>Choose...</option>
+        <option>...</option>
+      </select>
+      <div class="invalid-feedback">Please select a valid state.</div>
+    </div>
+    <div class="col-md-2">
+      <label for="overview-full-zip" class="form-label">Zip</label>
+      <input type="text" class="form-control" id="overview-full-zip" required />
+      <div class="invalid-feedback">Please provide a valid zip.</div>
+    </div>
+    <fieldset class="col-12">
+      <legend class="col-form-label pt-0">Payment</legend>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="overview-full-payment" id="overview-full-credit" value="credit" checked />
+        <label class="form-check-label" for="overview-full-credit">Credit card</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="overview-full-payment" id="overview-full-debit" value="debit" />
+        <label class="form-check-label" for="overview-full-debit">Debit card</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="overview-full-payment" id="overview-full-paypal" value="paypal" />
+        <label class="form-check-label" for="overview-full-paypal">PayPal</label>
+      </div>
+    </fieldset>
+    <div class="col-12">
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="overview-full-agree" required />
+        <label class="form-check-label" for="overview-full-agree">Agree to terms and conditions</label>
+        <div class="invalid-feedback">You must agree before submitting.</div>
+      </div>
+    </div>
+    <div class="col-12">
+      <button type="submit" class="btn btn-primary">Submit form</button>
+      <button type="reset" class="btn btn-outline-secondary">Reset</button>
+    </div>
+  </form>
+</x-example>
+
+<h2 id="no-javascript">No JavaScript</h2>
+<p>
+  Stock Bootstrap's form docs use one piece of JavaScript: a snippet that adds <code>.was-validated</code> on
+  submit. Bitlariat replaces it with two CSS pseudo-classes, <code>:user-invalid</code> and
+  <code>:user-valid</code>. Browsers set them after the user edits a field or tries to submit. Labels, help
+  text, disabled fieldsets, input groups, floating labels and toggle buttons were already plain HTML and CSS
+  in Bootstrap.
+</p>
+<p>
+  <code>scss/components/_forms.scss</code> adds two small rules. <code>label.btn</code> loses its bottom
+  margin so toggle buttons line up. <code>&lt;input type="checkbox" switch&gt;</code> keeps the Bootstrap
+  switch look instead of Safari's native one.
+</p>
+
+<h2 id="sass-variables">Sass variables</h2>
+<p>
+  Bitlariat's form overrides live in <code>scss/_variables.scss</code>. Every other <code>$input-*</code>
+  and <code>$form-*</code> variable keeps Bootstrap's default. Radii come from <code>$border-radius</code>,
+  which is <code>0</code>.
+</p>
+<x-code lang="scss">
+$input-bg: var(--#{$prefix}body-bg);
+$input-border-color: var(--#{$prefix}secondary-color); // 3:1 boundary (WCAG 1.4.11)
+$input-placeholder-color: $bl-gray-600;
+$input-box-shadow: none;
+$input-focus-border-color: $bl-black;
+$input-btn-focus-box-shadow: $focus-ring-box-shadow;
+$form-select-focus-box-shadow: $focus-ring-box-shadow;
+$form-check-input-border: 1px solid var(--#{$prefix}secondary-color);
+$form-check-input-checked-bg-color: $bl-black;
+$form-check-input-checked-border-color: $bl-black;
+$form-check-input-checked-color: $bl-white;
+$form-switch-color: $bl-gray-600;
+$form-range-thumb-bg: $bl-black;
+$form-range-thumb-active-bg: $bl-gray-700;
+$form-range-track-bg: $bl-gray-300;
+$form-select-box-shadow: none;
+$input-group-addon-bg: var(--#{$prefix}tertiary-bg);
+</x-code>
+<p>The focus ring is two box shadows:</p>
+<x-code lang="scss">
+$focus-ring-box-shadow:
+  0 0 0 0.125rem var(--#{$prefix}body-bg),
+  0 0 0 0.3125rem var(--#{$prefix}focus-ring-color);
+</x-code>
+<p>Dark-mode form colours are set in <code>scss/_variables-dark.scss</code>:</p>
+<x-code lang="scss">
+$form-valid-color-dark: $bl-green-light;         // #5fd27a
+$form-valid-border-color-dark: $bl-green-light;
+$form-invalid-color-dark: $bl-red-light;         // #ff7a7a
+$form-invalid-border-color-dark: $bl-red-light;
+$form-select-indicator-color-dark: $bl-white;
+$form-switch-color-dark: $bl-gray-400;
+</x-code>
+<p>
+  Bootstrap compiles the checked colour of checks and the range thumb from <code>$primary</code> at build
+  time. <code>scss/_tokens.scss</code> switches them to white for dark mode.
+</p>

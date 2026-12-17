@@ -1,0 +1,142 @@
+<!--
+title: Z-index
+description: The z-index scale that layers navigation, overlays and other components.
+section: Layout
+order: 7
+-->
+<x-toc></x-toc>
+
+<h2 id="the-scale">The scale</h2>
+<p>
+  Several components use <code>z-index</code> to layer navigation, tooltips, popovers and modals over the page.
+  Bitlariat uses Bootstrap's default scale unchanged, from 1000 to 1090.
+</p>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Sass variable</th><th scope="col">Value</th><th scope="col">Runtime variable</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>$zindex-dropdown</code></td><td>1000</td><td><code>--bs-dropdown-zindex</code></td></tr>
+    <tr><td><code>$zindex-sticky</code></td><td>1020</td><td>None</td></tr>
+    <tr><td><code>$zindex-fixed</code></td><td>1030</td><td>None</td></tr>
+    <tr><td><code>$zindex-offcanvas-backdrop</code></td><td>1040</td><td>None</td></tr>
+    <tr><td><code>$zindex-offcanvas</code></td><td>1045</td><td><code>--bs-offcanvas-zindex</code></td></tr>
+    <tr><td><code>$zindex-modal-backdrop</code></td><td>1050</td><td><code>--bs-backdrop-zindex</code></td></tr>
+    <tr><td><code>$zindex-modal</code></td><td>1055</td><td><code>--bs-modal-zindex</code></td></tr>
+    <tr><td><code>$zindex-popover</code></td><td>1070</td><td><code>--bs-popover-zindex</code></td></tr>
+    <tr><td><code>$zindex-tooltip</code></td><td>1080</td><td><code>--bs-tooltip-zindex</code></td></tr>
+    <tr><td><code>$zindex-toast</code></td><td>1090</td><td><code>--bs-toast-zindex</code></td></tr>
+  </tbody>
+</table>
+<p>
+  The order matters more than the numbers. Each layer sits above the one before it. A dropdown in a sticky
+  header shows over the header. A modal covers an offcanvas. A tooltip shows over a modal. A toast shows over
+  everything.
+</p>
+<x-callout type="warning">
+  Do not change these values one at a time. If you change one, you will likely need to change them all. Keep your
+  own layers below 1000 so they do not compete with a component.
+</x-callout>
+
+<h2 id="design-tokens">Design tokens</h2>
+<p>
+  The <a href="../customize/tokens.html">token layer</a> sets eight <code>--z-*</code> custom properties on
+  <code>:root</code>. Each one reads its value from the Sass scale above.
+</p>
+<table class="table table-sm">
+  <thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead>
+  <tbody>
+    <tr><td><code>--z-dropdown</code></td><td>1000</td><td><code>$zindex-dropdown</code></td></tr>
+    <tr><td><code>--z-sticky</code></td><td>1020</td><td><code>$zindex-sticky</code></td></tr>
+    <tr><td><code>--z-fixed</code></td><td>1030</td><td><code>$zindex-fixed</code></td></tr>
+    <tr><td><code>--z-offcanvas</code></td><td>1045</td><td><code>$zindex-offcanvas</code></td></tr>
+    <tr><td><code>--z-modal</code></td><td>1055</td><td><code>$zindex-modal</code></td></tr>
+    <tr><td><code>--z-popover</code></td><td>1070</td><td><code>$zindex-popover</code></td></tr>
+    <tr><td><code>--z-tooltip</code></td><td>1080</td><td><code>$zindex-tooltip</code></td></tr>
+    <tr><td><code>--z-toast</code></td><td>1090</td><td><code>$zindex-toast</code></td></tr>
+  </tbody>
+</table>
+<p>Use the tokens in your own CSS when a custom element needs to sit on a component layer.</p>
+<x-code lang="css">
+.custom-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+}
+</x-code>
+
+<h2 id="top-layer">The top layer</h2>
+<p>
+  Bitlariat has <a href="../getting-started/no-javascript.html">no JavaScript</a>, so most overlay components
+  open through the Popover API or <code>&lt;dialog&gt;</code>. The browser renders those elements in the
+  <strong>top layer</strong>. The top layer sits above every <code>z-index</code> in the document. Inside it,
+  the element opened last is on top.
+</p>
+<p>The scale above only decides stacking for elements that are still in normal flow.</p>
+<table class="table table-sm">
+  <thead><tr><th scope="col">Component</th><th scope="col">Uses z-index when</th><th scope="col">Ignores it when</th></tr></thead>
+  <tbody>
+    <tr><td><a href="../components/dropdowns.html">Dropdown</a></td><td>Built on <code>&lt;details&gt;</code>, or a static <code>.show</code> menu</td><td>The menu has the <code>popover</code> attribute</td></tr>
+    <tr><td><a href="../components/modal.html">Modal</a></td><td>Opened by the <code>:target</code> fallback</td><td>Opened by <code>popovertarget</code> or <code>command="show-modal"</code></td></tr>
+    <tr><td><a href="../components/offcanvas.html">Offcanvas</a></td><td>Opened by <code>:target</code>, or the responsive <code>.offcanvas-lg</code> variant while it is in normal flow</td><td>Opened by <code>popovertarget</code></td></tr>
+    <tr><td><a href="../components/popovers.html">Popover</a></td><td>Never. It is always a <code>popover</code> element.</td><td>Always</td></tr>
+    <tr><td><a href="../components/toasts.html">Toast</a></td><td>A static <code>.toast.show</code> stack</td><td>Live toasts with <code>popover="manual"</code></td></tr>
+    <tr><td><a href="../components/tooltips.html">Tooltip</a></td><td>Always. It is drawn with pseudo-elements on the trigger.</td><td>Never</td></tr>
+    <tr><td><a href="../helpers/position.html">Sticky and fixed</a></td><td>Always</td><td>Never</td></tr>
+  </tbody>
+</table>
+<p>This has two effects:</p>
+<ul>
+  <li>A tooltip (1080) cannot show over a modal opened with the Popover API, because the modal is in the top layer and the tooltip is not. Put the tooltip trigger inside the modal. Its pseudo-elements then belong to the top layer too.</li>
+  <li>If you open a toast and then a modal, the modal covers the toast. Top-layer order follows opening order, not 1090 over 1055. Open the modal first and the toast shows on top.</li>
+</ul>
+
+<h2 id="utilities">Utilities</h2>
+<p>
+  The <a href="../utilities/z-index.html">z-index utilities</a> set small values for stacking elements inside
+  the page. Like every utility, they use <code>!important</code>.
+</p>
+<table class="table table-sm">
+  <thead><tr><th scope="col">Class</th><th scope="col">Value</th></tr></thead>
+  <tbody>
+    <tr><td><code>.z-n1</code></td><td>-1</td></tr>
+    <tr><td><code>.z-0</code></td><td>0</td></tr>
+    <tr><td><code>.z-1</code></td><td>1</td></tr>
+    <tr><td><code>.z-2</code></td><td>2</td></tr>
+    <tr><td><code>.z-3</code></td><td>3</td></tr>
+  </tbody>
+</table>
+<p><code>.z-*</code> only affects positioned elements. Here five overlapping boxes stack in order.</p>
+<x-example>
+  <div class="position-relative" style="height: 9rem">
+    <div class="position-absolute top-0 start-0 z-3 border bg-body-tertiary p-3" style="width: 9rem">z-3</div>
+    <div class="position-absolute z-2 border bg-body-tertiary p-3" style="top: 1.5rem; left: 2.5rem; width: 9rem">z-2</div>
+    <div class="position-absolute z-1 border bg-body-tertiary p-3" style="top: 3rem; left: 5rem; width: 9rem">z-1</div>
+    <div class="position-absolute z-0 border bg-body-tertiary p-3" style="top: 4.5rem; left: 7.5rem; width: 9rem">z-0</div>
+    <div class="position-absolute z-n1 border bg-body-tertiary p-3" style="top: 6rem; left: 10rem; width: 9rem">z-n1</div>
+  </div>
+</x-example>
+
+<h2 id="sass">Sass</h2>
+<p>Bootstrap's defaults. Set any of them before importing Bitlariat to change the scale.</p>
+<x-code lang="scss">
+$zindex-dropdown: 1000;
+$zindex-sticky: 1020;
+$zindex-fixed: 1030;
+$zindex-offcanvas-backdrop: 1040;
+$zindex-offcanvas: 1045;
+$zindex-modal-backdrop: 1050;
+$zindex-modal: 1055;
+$zindex-popover: 1070;
+$zindex-tooltip: 1080;
+$zindex-toast: 1090;
+
+// Utility values (.z-*)
+$zindex-levels: (
+  n1: -1,
+  0: 0,
+  1: 1,
+  2: 2,
+  3: 3,
+);
+</x-code>

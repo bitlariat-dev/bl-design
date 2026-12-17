@@ -1,0 +1,245 @@
+// Theme-color extension point. Loaded after Bootstrap's `_variables*.scss`
+// and before its `_maps.scss`.
+//
+// Bitlariat adds no colours of its own. A downstream theme passes extra
+// colours here and gets the full set: `.btn-brand`, `.bg-brand`,
+// `.text-brand-emphasis`, `.bg-brand-subtle`, `.alert-brand`, `--bs-brand`, …
+//
+//   $bl-theme-colors: ("brand": #e10600);
+//   @import "@bitlariat/bootstrap/scss/bitlariat";
+//
+// Subtle and emphasis shades use Bootstrap's own formula.
+
+$bl-theme-colors: () !default;
+
+$theme-colors: map-merge($theme-colors, $bl-theme-colors);
+
+$_bl-text: ();
+$_bl-bg-subtle: ();
+$_bl-border-subtle: ();
+$_bl-text-dark: ();
+$_bl-bg-subtle-dark: ();
+$_bl-border-subtle-dark: ();
+$_bl-emphasis-utilities: ();
+$_bl-bg-subtle-utilities: ();
+$_bl-border-subtle-utilities: ();
+
+@each $name, $value in $bl-theme-colors {
+  $_bl-text: map-merge(
+    $_bl-text,
+    (
+      $name: shade-color($value, 60%),
+    )
+  );
+  $_bl-bg-subtle: map-merge(
+    $_bl-bg-subtle,
+    (
+      $name: tint-color($value, 80%),
+    )
+  );
+  $_bl-border-subtle: map-merge(
+    $_bl-border-subtle,
+    (
+      $name: tint-color($value, 60%),
+    )
+  );
+  $_bl-text-dark: map-merge(
+    $_bl-text-dark,
+    (
+      $name: tint-color($value, 40%),
+    )
+  );
+  $_bl-bg-subtle-dark: map-merge(
+    $_bl-bg-subtle-dark,
+    (
+      $name: shade-color($value, 80%),
+    )
+  );
+  $_bl-border-subtle-dark: map-merge(
+    $_bl-border-subtle-dark,
+    (
+      $name: shade-color($value, 40%),
+    )
+  );
+  $_bl-emphasis-utilities: map-merge(
+    $_bl-emphasis-utilities,
+    (
+      "#{$name}-emphasis": var(--#{$prefix}#{$name}-text-emphasis),
+    )
+  );
+  $_bl-bg-subtle-utilities: map-merge(
+    $_bl-bg-subtle-utilities,
+    (
+      "#{$name}-subtle": var(--#{$prefix}#{$name}-bg-subtle),
+    )
+  );
+  $_bl-border-subtle-utilities: map-merge(
+    $_bl-border-subtle-utilities,
+    (
+      "#{$name}-subtle": var(--#{$prefix}#{$name}-border-subtle),
+    )
+  );
+}
+
+$theme-colors-text: map-merge(
+  (
+    "primary": $primary-text-emphasis,
+    "secondary": $secondary-text-emphasis,
+    "success": $success-text-emphasis,
+    "info": $info-text-emphasis,
+    "warning": $warning-text-emphasis,
+    "danger": $danger-text-emphasis,
+    "light": $light-text-emphasis,
+    "dark": $dark-text-emphasis,
+  ),
+  $_bl-text
+);
+
+$theme-colors-bg-subtle: map-merge(
+  (
+    "primary": $primary-bg-subtle,
+    "secondary": $secondary-bg-subtle,
+    "success": $success-bg-subtle,
+    "info": $info-bg-subtle,
+    "warning": $warning-bg-subtle,
+    "danger": $danger-bg-subtle,
+    "light": $light-bg-subtle,
+    "dark": $dark-bg-subtle,
+  ),
+  $_bl-bg-subtle
+);
+
+$theme-colors-border-subtle: map-merge(
+  (
+    "primary": $primary-border-subtle,
+    "secondary": $secondary-border-subtle,
+    "success": $success-border-subtle,
+    "info": $info-border-subtle,
+    "warning": $warning-border-subtle,
+    "danger": $danger-border-subtle,
+    "light": $light-border-subtle,
+    "dark": $dark-border-subtle,
+  ),
+  $_bl-border-subtle
+);
+
+$theme-colors-text-dark: map-merge(
+  (
+    "primary": $primary-text-emphasis-dark,
+    "secondary": $secondary-text-emphasis-dark,
+    "success": $success-text-emphasis-dark,
+    "info": $info-text-emphasis-dark,
+    "warning": $warning-text-emphasis-dark,
+    "danger": $danger-text-emphasis-dark,
+    "light": $light-text-emphasis-dark,
+    "dark": $dark-text-emphasis-dark,
+  ),
+  $_bl-text-dark
+);
+
+$theme-colors-bg-subtle-dark: map-merge(
+  (
+    "primary": $primary-bg-subtle-dark,
+    "secondary": $secondary-bg-subtle-dark,
+    "success": $success-bg-subtle-dark,
+    "info": $info-bg-subtle-dark,
+    "warning": $warning-bg-subtle-dark,
+    "danger": $danger-bg-subtle-dark,
+    "light": $light-bg-subtle-dark,
+    "dark": $dark-bg-subtle-dark,
+  ),
+  $_bl-bg-subtle-dark
+);
+
+$theme-colors-border-subtle-dark: map-merge(
+  (
+    "primary": $primary-border-subtle-dark,
+    "secondary": $secondary-border-subtle-dark,
+    "success": $success-border-subtle-dark,
+    "info": $info-border-subtle-dark,
+    "warning": $warning-border-subtle-dark,
+    "danger": $danger-border-subtle-dark,
+    "light": $light-border-subtle-dark,
+    "dark": $dark-border-subtle-dark,
+  ),
+  $_bl-border-subtle-dark
+);
+
+// Bootstrap hard-codes the eight default names in these utility maps
+$utilities-text-emphasis-colors: map-merge(
+  (
+    "primary-emphasis": var(--#{$prefix}primary-text-emphasis),
+    "secondary-emphasis": var(--#{$prefix}secondary-text-emphasis),
+    "success-emphasis": var(--#{$prefix}success-text-emphasis),
+    "info-emphasis": var(--#{$prefix}info-text-emphasis),
+    "warning-emphasis": var(--#{$prefix}warning-text-emphasis),
+    "danger-emphasis": var(--#{$prefix}danger-text-emphasis),
+    "light-emphasis": var(--#{$prefix}light-text-emphasis),
+    "dark-emphasis": var(--#{$prefix}dark-text-emphasis),
+  ),
+  $_bl-emphasis-utilities
+);
+
+$utilities-bg-subtle: map-merge(
+  (
+    "primary-subtle": var(--#{$prefix}primary-bg-subtle),
+    "secondary-subtle": var(--#{$prefix}secondary-bg-subtle),
+    "success-subtle": var(--#{$prefix}success-bg-subtle),
+    "info-subtle": var(--#{$prefix}info-bg-subtle),
+    "warning-subtle": var(--#{$prefix}warning-bg-subtle),
+    "danger-subtle": var(--#{$prefix}danger-bg-subtle),
+    "light-subtle": var(--#{$prefix}light-bg-subtle),
+    "dark-subtle": var(--#{$prefix}dark-bg-subtle),
+  ),
+  $_bl-bg-subtle-utilities
+);
+
+$utilities-border-subtle: map-merge(
+  (
+    "primary-subtle": var(--#{$prefix}primary-border-subtle),
+    "secondary-subtle": var(--#{$prefix}secondary-border-subtle),
+    "success-subtle": var(--#{$prefix}success-border-subtle),
+    "info-subtle": var(--#{$prefix}info-border-subtle),
+    "warning-subtle": var(--#{$prefix}warning-border-subtle),
+    "danger-subtle": var(--#{$prefix}danger-border-subtle),
+    "light-subtle": var(--#{$prefix}light-border-subtle),
+    "dark-subtle": var(--#{$prefix}dark-border-subtle),
+  ),
+  $_bl-border-subtle-utilities
+);
+
+@each $name, $value in $bl-theme-colors {
+  $table-variants: map-merge(
+    $table-variants,
+    (
+      $name: shift-color($value, $table-bg-scale),
+    )
+  );
+}
+
+// Neutral ramp exposed as `--bs-gray-50` … alongside Bootstrap's grays
+$colors: map-merge(
+  $colors,
+  (
+    "gray-50": $bl-gray-50,
+  )
+);
+
+// Validation focus uses the same two-ring style as every other control
+@each $state in map-keys($form-validation-states) {
+  $_rgb: if($state == "valid", success, danger);
+  $form-validation-states: map-merge(
+    $form-validation-states,
+    (
+      $state: map-merge(
+          map-get($form-validation-states, $state),
+          (
+            "focus-box-shadow": (
+                0 0 0 0.125rem var(--#{$prefix}body-bg),
+                0 0 0 0.3125rem rgba(var(--#{$prefix}#{$_rgb}-rgb), 1),
+              ),
+          )
+        ),
+    )
+  );
+}

@@ -1,0 +1,259 @@
+<!--
+title: Spacing
+description: Responsive margin, padding and gap utilities on Bootstrap's six-step spacing scale.
+section: Utilities
+order: 16
+-->
+<x-toc></x-toc>
+
+<h2 id="margin-and-padding">Margin and padding</h2>
+<p>
+  Assign responsive <code>margin</code> or <code>padding</code> values to an element or to some of its sides
+  with shorthand classes. The classes cover single sides, all sides, and the vertical and horizontal pairs.
+  They are built from the <code>$spacers</code> map, which runs from <code>.25rem</code> to <code>3rem</code>.
+  Bitlariat uses Bootstrap's default scale unchanged.
+</p>
+<p>Using CSS grid layout? Use <a href="#gap">the gap utility</a> instead.</p>
+
+<h3 id="notation">Notation</h3>
+<p>
+  Spacing utilities that apply to all breakpoints, from <code>xs</code> to <code>xxl</code>, have no
+  breakpoint abbreviation in them. They apply from <code>min-width: 0</code> up and have no media query. The
+  other breakpoints include an abbreviation.
+</p>
+<p>
+  The classes use the format <code>{property}{sides}-{size}</code> for <code>xs</code> and
+  <code>{property}{sides}-{breakpoint}-{size}</code> for <code>sm</code>, <code>md</code>, <code>lg</code>,
+  <code>xl</code> and <code>xxl</code>.
+</p>
+<p>Where <em>property</em> is one of:</p>
+<ul>
+  <li><code>m</code> for classes that set <code>margin</code></li>
+  <li><code>p</code> for classes that set <code>padding</code></li>
+</ul>
+<p>Where <em>sides</em> is one of:</p>
+<ul>
+  <li><code>t</code> for classes that set <code>margin-top</code> or <code>padding-top</code></li>
+  <li><code>b</code> for classes that set <code>margin-bottom</code> or <code>padding-bottom</code></li>
+  <li><code>s</code> (start) for classes that set <code>margin-left</code> or <code>padding-left</code> in LTR, <code>margin-right</code> or <code>padding-right</code> in RTL</li>
+  <li><code>e</code> (end) for classes that set <code>margin-right</code> or <code>padding-right</code> in LTR, <code>margin-left</code> or <code>padding-left</code> in RTL</li>
+  <li><code>x</code> for classes that set both <code>*-left</code> and <code>*-right</code></li>
+  <li><code>y</code> for classes that set both <code>*-top</code> and <code>*-bottom</code></li>
+  <li>blank for classes that set a <code>margin</code> or <code>padding</code> on all 4 sides of the element</li>
+</ul>
+<p>Where <em>size</em> is one of:</p>
+<ul>
+  <li><code>0</code> sets the <code>margin</code> or <code>padding</code> to <code>0</code></li>
+  <li><code>1</code> sets it to <code>$spacer * .25</code></li>
+  <li><code>2</code> sets it to <code>$spacer * .5</code></li>
+  <li><code>3</code> sets it to <code>$spacer</code></li>
+  <li><code>4</code> sets it to <code>$spacer * 1.5</code></li>
+  <li><code>5</code> sets it to <code>$spacer * 3</code></li>
+  <li><code>auto</code> sets the <code>margin</code> to auto (margin only)</li>
+</ul>
+<p>Add more sizes by adding entries to the <code>$spacers</code> Sass map.</p>
+
+<h3 id="the-scale">The scale</h3>
+<p>Each step has a matching <code>--space-*</code> token, so custom CSS and utility classes use the same values.</p>
+<table class="table">
+  <thead>
+    <tr><th scope="col">Size</th><th scope="col">Value</th><th scope="col">Pixels</th><th scope="col">Token</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>0</code></td><td>0</td><td>0</td><td><code>--space-0</code></td></tr>
+    <tr><td><code>1</code></td><td>.25rem</td><td>4px</td><td><code>--space-1</code></td></tr>
+    <tr><td><code>2</code></td><td>.5rem</td><td>8px</td><td><code>--space-2</code></td></tr>
+    <tr><td><code>3</code></td><td>1rem</td><td>16px</td><td><code>--space-3</code></td></tr>
+    <tr><td><code>4</code></td><td>1.5rem</td><td>24px</td><td><code>--space-4</code></td></tr>
+    <tr><td><code>5</code></td><td>3rem</td><td>48px</td><td><code>--space-5</code></td></tr>
+  </tbody>
+</table>
+<p>Each step at size. The number in each box is its <code>.p-*</code> class.</p>
+<x-example class="d-flex flex-wrap align-items-end gap-3">
+  <div class="bg-body-tertiary border p-0"><div class="text-bg-secondary text-center" style="min-width: 2rem">0</div></div>
+  <div class="bg-body-tertiary border p-1"><div class="text-bg-secondary text-center" style="min-width: 2rem">1</div></div>
+  <div class="bg-body-tertiary border p-2"><div class="text-bg-secondary text-center" style="min-width: 2rem">2</div></div>
+  <div class="bg-body-tertiary border p-3"><div class="text-bg-secondary text-center" style="min-width: 2rem">3</div></div>
+  <div class="bg-body-tertiary border p-4"><div class="text-bg-secondary text-center" style="min-width: 2rem">4</div></div>
+  <div class="bg-body-tertiary border p-5"><div class="text-bg-secondary text-center" style="min-width: 2rem">5</div></div>
+</x-example>
+
+<h3 id="examples">Examples</h3>
+<p>Here are some representative examples of these classes:</p>
+<x-code lang="scss">
+.mt-0 {
+  margin-top: 0 !important;
+}
+
+.ms-1 {
+  margin-left: ($spacer * .25) !important;
+}
+
+.px-2 {
+  padding-left: ($spacer * .5) !important;
+  padding-right: ($spacer * .5) !important;
+}
+
+.p-3 {
+  padding: $spacer !important;
+}
+</x-code>
+<p>The outer box carries the padding class. The inner block is its content.</p>
+<x-example class="d-flex flex-wrap gap-3 align-items-start">
+  <div class="p-2 bg-body-tertiary border"><div class="text-bg-secondary px-2">.p-2</div></div>
+  <div class="p-3 bg-body-tertiary border"><div class="text-bg-secondary px-2">.p-3</div></div>
+  <div class="px-5 py-2 bg-body-tertiary border"><div class="text-bg-secondary px-2">.px-5 .py-2</div></div>
+  <div class="pt-5 bg-body-tertiary border"><div class="text-bg-secondary px-2">.pt-5</div></div>
+</x-example>
+
+<h3 id="horizontal-centering">Horizontal centering</h3>
+<p>
+  Bootstrap also includes <code>.mx-auto</code> to center fixed-width block content horizontally. The element
+  needs <code>display: block</code> and a <code>width</code>. The class sets the horizontal margins to
+  <code>auto</code>.
+</p>
+<x-example>
+  <div class="mx-auto p-2 text-bg-secondary" style="width: 200px;">
+    Centered element
+  </div>
+</x-example>
+
+<h2 id="negative-margin">Negative margin</h2>
+<p>
+  In CSS, <code>margin</code> properties can take negative values. <code>padding</code> cannot. Bootstrap
+  turns negative margin utilities off by default. Bitlariat turns them on with
+  <code>$enable-negative-margins: true</code>, so <code>.m-n1</code> to <code>.m-n5</code> and every side and
+  breakpoint variant exist. The syntax matches the positive margin utilities, with <code>n</code> before the
+  size.
+</p>
+<p>Here is the class that does the opposite of <code>.mt-1</code>:</p>
+<x-code lang="scss">
+.mt-n1 {
+  margin-top: -0.25rem !important;
+}
+</x-code>
+<p>A common use is to cancel a parent's padding so a strip runs edge to edge.</p>
+<x-example>
+  <div class="p-3 bg-body-tertiary border">
+    <p class="mb-3">A box with <code>.p-3</code>.</p>
+    <div class="mx-n3 p-2 text-bg-secondary text-center">.mx-n3 cancels the parent padding</div>
+    <p class="mt-3 mb-0">Back inside the padding.</p>
+  </div>
+</x-example>
+
+<h2 id="gap">Gap</h2>
+<p>
+  With <code>display: grid</code> or <code>display: flex</code>, put <code>gap</code> utilities on the parent
+  element. This saves adding margin utilities to each child. Gap utilities are responsive by default and are
+  generated from the <code>$spacers</code> map through the utility API.
+</p>
+<x-example>
+  <div class="grid gap-3">
+    <div class="p-2 g-col-6 bg-body-tertiary border">Grid item 1</div>
+    <div class="p-2 g-col-6 bg-body-tertiary border">Grid item 2</div>
+    <div class="p-2 g-col-6 bg-body-tertiary border">Grid item 3</div>
+    <div class="p-2 g-col-6 bg-body-tertiary border">Grid item 4</div>
+  </div>
+</x-example>
+<p>
+  Support includes responsive options for all of Bootstrap's grid breakpoints, and six sizes from the
+  <code>$spacers</code> map (<code>0</code> to <code>5</code>). There is no <code>.gap-auto</code> utility
+  class, because it would do the same as <code>.gap-0</code>.
+</p>
+
+<h3 id="row-gap">row-gap</h3>
+<p><code>row-gap</code> sets the vertical space between children in the container.</p>
+<x-example>
+  <div class="grid gap-0 row-gap-3">
+    <div class="p-2 g-col-6 bg-body-tertiary border">Grid item 1</div>
+    <div class="p-2 g-col-6 bg-body-tertiary border">Grid item 2</div>
+    <div class="p-2 g-col-6 bg-body-tertiary border">Grid item 3</div>
+    <div class="p-2 g-col-6 bg-body-tertiary border">Grid item 4</div>
+  </div>
+</x-example>
+
+<h3 id="column-gap">column-gap</h3>
+<p><code>column-gap</code> sets the horizontal space between children in the container.</p>
+<x-example>
+  <div class="grid gap-0 column-gap-3">
+    <div class="p-2 g-col-6 bg-body-tertiary border">Grid item 1</div>
+    <div class="p-2 g-col-6 bg-body-tertiary border">Grid item 2</div>
+    <div class="p-2 g-col-6 bg-body-tertiary border">Grid item 3</div>
+    <div class="p-2 g-col-6 bg-body-tertiary border">Grid item 4</div>
+  </div>
+</x-example>
+<p>
+  The flexbox grid uses <a href="../layout/gutters.html">gutters</a> (<code>.g-*</code>, <code>.gx-*</code>,
+  <code>.gy-*</code>) instead of gap. They use the same scale. The CSS grid layout
+  (<code>.grid</code>, <code>.g-col-*</code>) is on <a href="../layout/css-grid.html">CSS grid</a>.
+</p>
+
+<h2 id="css">CSS</h2>
+
+<h3 id="sass-maps">Sass maps</h3>
+<p>Spacing utilities come from a Sass map and the utility API.</p>
+<x-code lang="scss">
+$spacer: 1rem;
+$spacers: (
+  0: 0,
+  1: $spacer * .25,
+  2: $spacer * .5,
+  3: $spacer,
+  4: $spacer * 1.5,
+  5: $spacer * 3,
+);
+</x-code>
+
+<h3 id="css-variables">CSS variables</h3>
+<p>The token layer in <code>scss/_tokens.scss</code> writes the same map out as custom properties.</p>
+<x-code lang="css">
+:root, [data-bs-theme="light"] {
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 3rem;
+}
+</x-code>
+
+<h3 id="sass-utilities-api">Sass utilities API</h3>
+<p>Spacing utilities are declared in Bootstrap's <code>scss/_utilities.scss</code>. See the <a href="api.html">utility API</a> to change them.</p>
+<x-code lang="scss">
+"margin": (
+  responsive: true,
+  property: margin,
+  class: m,
+  values: map-merge($spacers, (auto: auto))
+),
+"negative-margin": (
+  responsive: true,
+  property: margin,
+  class: m,
+  values: $negative-spacers
+),
+"padding": (
+  responsive: true,
+  property: padding,
+  class: p,
+  values: $spacers
+),
+"gap": (
+  responsive: true,
+  property: gap,
+  class: gap,
+  values: $spacers
+),
+"row-gap": (
+  responsive: true,
+  property: row-gap,
+  class: row-gap,
+  values: $spacers
+),
+"column-gap": (
+  responsive: true,
+  property: column-gap,
+  class: column-gap,
+  values: $spacers
+),
+</x-code>

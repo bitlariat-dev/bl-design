@@ -1,0 +1,189 @@
+<!--
+title: Alerts
+description: Contextual feedback messages in the eight theme colours, dismissible through a native dialog form.
+section: Components
+order: 11
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  A static alert is a <code>&lt;div class="alert"&gt;</code>, as in upstream Bootstrap. A dismissible alert is a
+  <code>&lt;dialog open class="alert alert-dismissible"&gt;</code>. Its close button sits inside a
+  <code>&lt;form method="dialog"&gt;</code>. Submitting that form removes the <code>open</code> attribute and the
+  alert disappears.
+</p>
+<ul>
+  <li><code>&lt;dialog open&gt;</code> and <code>&lt;form method="dialog"&gt;</code> work in every current engine.</li>
+  <li><code>.fade</code> is accepted so upstream markup still matches. A closed dialog gets <code>display: none</code> at once, so there is no fade-out.</li>
+  <li>A dialog without <code>open</code> stays hidden, so a closed alert does not come back.</li>
+</ul>
+<x-callout type="warning">
+  <code>data-bs-dismiss="alert"</code> does nothing without Bootstrap's JS. <code>scss/components/_alert.scss</code>
+  resets <code>dialog.alert</code> to a normal block in the document flow, with no centering and no max-width. A
+  theme that loads Bootstrap's JS can keep the upstream markup. See
+  <a href="../getting-started/compatibility.html">Compatibility</a>.
+</x-callout>
+
+<h2 id="examples">Examples</h2>
+<p>
+  Alerts take one of the eight contextual classes, such as <code>.alert-success</code>. Each uses the matching
+  <code>*-bg-subtle</code>, <code>*-border-subtle</code> and <code>*-text-emphasis</code> colours. Those switch
+  values in dark mode.
+</p>
+<x-example>
+  <div class="alert alert-primary" role="alert">A simple primary alert. Check it out!</div>
+  <div class="alert alert-secondary" role="alert">A simple secondary alert. Check it out!</div>
+  <div class="alert alert-success" role="alert">A simple success alert. Check it out!</div>
+  <div class="alert alert-danger" role="alert">A simple danger alert. Check it out!</div>
+  <div class="alert alert-warning" role="alert">A simple warning alert. Check it out!</div>
+  <div class="alert alert-info" role="alert">A simple info alert. Check it out!</div>
+  <div class="alert alert-light" role="alert">A simple light alert. Check it out!</div>
+  <div class="alert alert-dark" role="alert">A simple dark alert. Check it out!</div>
+</x-example>
+<p>
+  A theme adds a colour by setting <code>$bl-theme-colors: ("brand": #e10600);</code> before importing Bitlariat.
+  That generates <code>.alert-brand</code> along with <code>.btn-brand</code>, <code>.bg-brand</code> and the
+  rest. See <a href="../customize/theming.html">Theming</a>.
+</p>
+<x-callout type="info">
+  Colour alone does not convey meaning. Put the context in the text, or in a <code>.visually-hidden</code>
+  prefix, so screen reader users and people with colour blindness get it too.
+</x-callout>
+
+<h2 id="live-example">Live example</h2>
+<p>
+  Click the close button and the alert closes. Nothing brings it back until you reload the page.
+</p>
+<x-example>
+  <dialog open class="alert alert-warning alert-dismissible fade" aria-label="Warning">
+    <strong>Holy guacamole!</strong> You should check in on some of those fields below.
+    <form method="dialog">
+      <button type="submit" class="btn-close" aria-label="Close"></button>
+    </form>
+  </dialog>
+</x-example>
+
+<h2 id="link-color">Link color</h2>
+<p>Add <code>.alert-link</code> to links inside an alert. They take the alert's text emphasis colour.</p>
+<x-example>
+  <div class="alert alert-primary" role="alert">A simple primary alert with <a href="#!" class="alert-link">an example link</a>. Give it a click if you like.</div>
+  <div class="alert alert-secondary" role="alert">A simple secondary alert with <a href="#!" class="alert-link">an example link</a>. Give it a click if you like.</div>
+  <div class="alert alert-success" role="alert">A simple success alert with <a href="#!" class="alert-link">an example link</a>. Give it a click if you like.</div>
+  <div class="alert alert-danger" role="alert">A simple danger alert with <a href="#!" class="alert-link">an example link</a>. Give it a click if you like.</div>
+  <div class="alert alert-warning" role="alert">A simple warning alert with <a href="#!" class="alert-link">an example link</a>. Give it a click if you like.</div>
+  <div class="alert alert-info" role="alert">A simple info alert with <a href="#!" class="alert-link">an example link</a>. Give it a click if you like.</div>
+  <div class="alert alert-light" role="alert">A simple light alert with <a href="#!" class="alert-link">an example link</a>. Give it a click if you like.</div>
+  <div class="alert alert-dark" role="alert">A simple dark alert with <a href="#!" class="alert-link">an example link</a>. Give it a click if you like.</div>
+</x-example>
+
+<h2 id="additional-content">Additional content</h2>
+<p>Alerts can hold headings (<code>.alert-heading</code>), paragraphs and dividers.</p>
+<x-example>
+  <div class="alert alert-success" role="alert">
+    <h4 class="alert-heading">Well done!</h4>
+    <p>Aw yeah, you successfully read this important alert message. This example text is going to run a bit longer so that you can see how spacing within an alert works with this kind of content.</p>
+    <hr>
+    <p class="mb-0">Whenever you need to, be sure to use margin utilities to keep things nice and tidy.</p>
+  </div>
+</x-example>
+
+<h2 id="icons">Icons</h2>
+<p>
+  Use the generic <code>.icon</code> classes and <a href="../utilities/flex.html">flex utilities</a> to line an
+  icon up with the text. Icons take <code>currentColor</code>. They are decorative, so put the meaning in a
+  <code>.visually-hidden</code> label.
+</p>
+<x-example>
+  <div class="alert alert-primary d-flex align-items-center" role="alert">
+    <span class="icon icon-info icon-lg flex-shrink-0 me-2" aria-hidden="true"></span>
+    <div><span class="visually-hidden">Info: </span>An example alert with an icon</div>
+  </div>
+  <div class="alert alert-success d-flex align-items-center" role="alert">
+    <span class="icon icon-success icon-lg flex-shrink-0 me-2" aria-hidden="true"></span>
+    <div><span class="visually-hidden">Success: </span>An example success alert with an icon</div>
+  </div>
+  <div class="alert alert-warning d-flex align-items-center" role="alert">
+    <span class="icon icon-warning icon-lg flex-shrink-0 me-2" aria-hidden="true"></span>
+    <div><span class="visually-hidden">Warning: </span>An example warning alert with an icon</div>
+  </div>
+  <div class="alert alert-danger d-flex align-items-center" role="alert">
+    <span class="icon icon-error icon-lg flex-shrink-0 me-2" aria-hidden="true"></span>
+    <div><span class="visually-hidden">Danger: </span>An example danger alert with an icon</div>
+  </div>
+</x-example>
+
+<h2 id="dismissing">Dismissing</h2>
+<p>To make an alert dismissible:</p>
+<ol>
+  <li>Use <code>&lt;dialog open&gt;</code> instead of <code>&lt;div&gt;</code>. The <code>open</code> attribute shows it.</li>
+  <li>Add <code>.alert-dismissible</code>. It adds right padding for the close button.</li>
+  <li>Put a <code>&lt;button type="submit" class="btn-close"&gt;</code> inside a <code>&lt;form method="dialog"&gt;</code>. The form has <code>display: contents</code>, so the button sits in the top-right corner as usual.</li>
+</ol>
+<x-example>
+  <dialog open class="alert alert-warning alert-dismissible fade" aria-label="Warning">
+    <strong>Holy guacamole!</strong> You should check in on some of those fields below.
+    <form method="dialog">
+      <button type="submit" class="btn-close" aria-label="Close"></button>
+    </form>
+  </dialog>
+</x-example>
+<p>
+  Any submit button in the form closes the dialog, so a text button works too. Each alert in a stack needs its
+  own dialog.
+</p>
+<x-example>
+  <dialog open class="alert alert-info alert-dismissible" aria-label="Notice">
+    <h4 class="alert-heading">Update available</h4>
+    <p class="mb-2">A new version is ready. Reload the page to use it.</p>
+    <form method="dialog" class="d-flex gap-2">
+      <button type="submit" class="btn btn-sm btn-primary">Got it</button>
+      <button type="submit" class="btn-close" aria-label="Close"></button>
+    </form>
+  </dialog>
+</x-example>
+<x-callout type="info">
+  A <code>&lt;dialog&gt;</code> has an implicit <code>dialog</code> role. Give it an <code>aria-label</code> or
+  <code>aria-labelledby</code>. Don't add <code>role="alert"</code> as well.
+</x-callout>
+
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+  <li>Use <code>role="alert"</code> only on alerts that appear after the page loads. For content present on load, use a plain <code>&lt;div&gt;</code> or <code>role="status"</code>.</li>
+  <li>The browser removes a closed <code>&lt;dialog&gt;</code> from the accessibility tree.</li>
+  <li>The close button is a real <code>&lt;button&gt;</code> with an <code>aria-label</code>.</li>
+  <li>In dark mode <code>--bs-btn-close-filter</code> inverts the <code>.btn-close</code> icon.</li>
+</ul>
+
+<h2 id="css">CSS</h2>
+<h3 id="css-variables">Variables</h3>
+<p>All of Bootstrap's <code>--bs-alert-*</code> variables apply. Corners are square.</p>
+<x-code lang="scss">
+.alert {
+  --bs-alert-bg: transparent;
+  --bs-alert-padding-x: 1rem;
+  --bs-alert-padding-y: 1rem;
+  --bs-alert-margin-bottom: 1rem;
+  --bs-alert-color: inherit;
+  --bs-alert-border-color: transparent;
+  --bs-alert-border: var(--bs-border-width) solid var(--bs-alert-border-color);
+  --bs-alert-border-radius: var(--bs-border-radius);   // 0
+  --bs-alert-link-color: inherit;
+}
+</x-code>
+<p>Each variant sets the colour variables, for example:</p>
+<x-code lang="scss">
+.alert-success {
+  --bs-alert-color: var(--bs-success-text-emphasis);
+  --bs-alert-bg: var(--bs-success-bg-subtle);
+  --bs-alert-border-color: var(--bs-success-border-subtle);
+  --bs-alert-link-color: var(--bs-success-text-emphasis);
+}
+</x-code>
+<h3 id="css-dialog">Dialog rules</h3>
+<p>From <code>scss/components/_alert.scss</code>:</p>
+<x-code lang="scss">
+dialog.alert               // reset to a normal in-flow block
+dialog.alert:not([open])   // hidden once dismissed
+.alert-dismissible > form  // display: contents, so .btn-close positions against the alert
+</x-code>

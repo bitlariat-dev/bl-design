@@ -1,0 +1,34 @@
+// Utility API extensions. Loaded after Bootstrap's `_utilities.scss`.
+
+$utilities: map-merge(
+  $utilities,
+  (
+    "transition": (
+      property: transition,
+      class: transition,
+      values: (
+        base: var(--#{$prefix}transition-base),
+        fade: var(--#{$prefix}transition-fade),
+        none: none,
+      ),
+    ),
+    "scroll-snap": (
+      property: scroll-snap-type,
+      class: snap,
+      values: (
+        x: x mandatory,
+        y: y mandatory,
+        both: both mandatory,
+        none: none,
+      ),
+    ),
+    "content-visibility": (
+      property: content-visibility,
+      class: cv,
+      values: (
+        auto: auto,
+        visible: visible,
+      ),
+    ),
+  )
+);

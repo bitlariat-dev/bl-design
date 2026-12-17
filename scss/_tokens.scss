@@ -1,0 +1,209 @@
+// Design tokens.
+//
+// A small, framework-neutral layer of custom properties (`--color-*`,
+// `--space-*`, `--radius-*`, …) aliased onto Bootstrap's own variables, so
+// both layers always agree, including inside `[data-bs-theme]` regions.
+// Themes that skip Bootstrap's classes (canvas, WebGL, web components) read
+// these instead of re-declaring a palette.
+
+:root,
+[data-bs-theme="light"] {
+  // Semantic
+  --color-bg: var(--#{$prefix}body-bg);
+  --color-bg-elevated: var(--#{$prefix}tertiary-bg);
+  --color-fg: var(--#{$prefix}body-color);
+  --color-fg-muted: var(--#{$prefix}secondary-color);
+  --color-accent: var(--#{$prefix}primary);
+  --color-accent-fg: #{color-contrast($primary)};
+  --color-link: var(--#{$prefix}link-color);
+  --color-link-hover: var(--#{$prefix}link-hover-color);
+  --color-border: var(--#{$prefix}border-color);
+  --color-focus: var(--#{$prefix}focus-ring-color);
+  --color-danger: var(--#{$prefix}danger);
+  --color-success: var(--#{$prefix}success);
+  --color-warning: var(--#{$prefix}warning);
+  --color-info: var(--#{$prefix}info);
+
+  // Typography
+  --#{$prefix}font-display: #{inspect($bl-font-display)};
+  --font-sans: var(--#{$prefix}font-sans-serif);
+  --font-display: var(--#{$prefix}font-display);
+  --font-mono: var(--#{$prefix}font-monospace);
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: #{$font-size-sm};
+  --font-size-md: #{$font-size-base};
+  --font-size-lg: #{$font-size-lg};
+  --line-height-tight: #{$headings-line-height};
+  --line-height-normal: #{$line-height-base};
+
+  // Spacing — Bootstrap's scale
+  @each $key, $value in $spacers {
+    --space-#{$key}: #{$value};
+  }
+
+  // Radius
+  --radius-sm: var(--#{$prefix}border-radius-sm);
+  --radius-md: var(--#{$prefix}border-radius);
+  --radius-lg: var(--#{$prefix}border-radius-lg);
+  --radius-pill: var(--#{$prefix}border-radius-pill);
+
+  // Shadow
+  --shadow-sm: var(--#{$prefix}box-shadow-sm);
+  --shadow-md: var(--#{$prefix}box-shadow);
+  --shadow-lg: var(--#{$prefix}box-shadow-lg);
+
+  // Motion
+  --duration-fast: #{$bl-duration-fast};
+  --duration-base: #{$bl-duration-base};
+  --duration-slow: #{$bl-duration-slow};
+  --ease-standard: #{$bl-ease-standard};
+  --ease-emphasized: #{$bl-ease-emphasized};
+  --#{$prefix}transition-base: #{$transition-base};
+  --#{$prefix}transition-fade: #{$transition-fade};
+  --#{$prefix}transition-collapse: #{$transition-collapse};
+
+  // Z-index
+  --z-dropdown: #{$zindex-dropdown};
+  --z-sticky: #{$zindex-sticky};
+  --z-fixed: #{$zindex-fixed};
+  --z-offcanvas: #{$zindex-offcanvas};
+  --z-modal: #{$zindex-modal};
+  --z-popover: #{$zindex-popover};
+  --z-tooltip: #{$zindex-tooltip};
+  --z-toast: #{$zindex-toast};
+}
+
+// Dark mode: the accent flips to white, the focus ring with it, and shadows
+// become hairlines (a shadow on black reads as nothing).
+@include color-mode(dark, true) {
+  --#{$prefix}primary: #{$bl-primary-dark};
+  --#{$prefix}primary-rgb: #{to-rgb($bl-primary-dark)};
+  --#{$prefix}focus-ring-color: #{$bl-white};
+  --#{$prefix}box-shadow: #{$bl-shadow-md-dark};
+  --#{$prefix}box-shadow-sm: #{$bl-shadow-sm-dark};
+  --#{$prefix}box-shadow-lg: #{$bl-shadow-lg-dark};
+  --color-accent-fg: #{color-contrast($bl-primary-dark)};
+}
+
+// Components whose accent Bootstrap compiles from `$primary` at build time
+$_bl-ink-dark: color-contrast($bl-primary-dark);
+$_bl-check-dark: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='none' stroke='#{$_bl-ink-dark}' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/></svg>");
+$_bl-radio-dark: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'><circle r='2' fill='#{$_bl-ink-dark}'/></svg>");
+$_bl-indeterminate-dark: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='none' stroke='#{$_bl-ink-dark}' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10h8'/></svg>");
+$_bl-switch-dark: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'><circle r='3' fill='#{$_bl-ink-dark}'/></svg>");
+
+@include color-mode(dark) {
+  .btn-primary {
+    @include button-variant($bl-primary-dark, $bl-primary-dark);
+  }
+
+  .form-check-input:checked,
+  .form-check-input[type="checkbox"]:indeterminate {
+    background-color: $bl-primary-dark;
+    border-color: $bl-primary-dark;
+  }
+
+  .form-check-input:checked[type="checkbox"] {
+    --#{$prefix}form-check-bg-image: #{escape-svg($_bl-check-dark)};
+  }
+
+  .form-check-input:checked[type="radio"] {
+    --#{$prefix}form-check-bg-image: #{escape-svg($_bl-radio-dark)};
+  }
+
+  .form-check-input[type="checkbox"]:indeterminate {
+    --#{$prefix}form-check-bg-image: #{escape-svg($_bl-indeterminate-dark)};
+  }
+
+  .form-switch .form-check-input:checked {
+    --#{$prefix}form-switch-bg: #{escape-svg($_bl-switch-dark)};
+  }
+
+  .btn-check:checked + .btn-outline-primary,
+  .btn-check:active + .btn-outline-primary {
+    color: $_bl-ink-dark;
+    background-color: $bl-primary-dark;
+    border-color: $bl-primary-dark;
+  }
+
+  .form-control:focus,
+  .form-select:focus {
+    border-color: $bl-primary-dark;
+  }
+
+  .nav-pills {
+    --#{$prefix}nav-pills-link-active-color: #{$_bl-ink-dark};
+    --#{$prefix}nav-pills-link-active-bg: #{$bl-primary-dark};
+  }
+
+  .pagination {
+    --#{$prefix}pagination-active-color: #{$_bl-ink-dark};
+    --#{$prefix}pagination-active-bg: #{$bl-primary-dark};
+    --#{$prefix}pagination-active-border-color: #{$bl-primary-dark};
+  }
+
+  .list-group {
+    --#{$prefix}list-group-active-color: #{$_bl-ink-dark};
+    --#{$prefix}list-group-active-bg: #{$bl-primary-dark};
+    --#{$prefix}list-group-active-border-color: #{$bl-primary-dark};
+  }
+
+  .progress,
+  .progress-stacked {
+    --#{$prefix}progress-bar-color: #{$_bl-ink-dark};
+    --#{$prefix}progress-bar-bg: #{$bl-primary-dark};
+  }
+
+  .dropdown-menu {
+    --#{$prefix}dropdown-link-active-color: #{$_bl-ink-dark};
+    --#{$prefix}dropdown-link-active-bg: #{$bl-primary-dark};
+  }
+
+  .tooltip,
+  [data-bs-toggle="tooltip"] {
+    --#{$prefix}tooltip-color: #{$_bl-ink-dark};
+    --#{$prefix}tooltip-bg: #{$bl-primary-dark};
+  }
+
+  .btn-link {
+    --#{$prefix}btn-color: var(--#{$prefix}link-color);
+    --#{$prefix}btn-hover-color: var(--#{$prefix}link-hover-color);
+    --#{$prefix}btn-active-color: var(--#{$prefix}link-hover-color);
+  }
+
+  // Text-facing theme colours lifted for contrast on black. `--bs-*` itself
+  // stays put so `.bg-*` / `.text-bg-*` keep their fills.
+  @each $name, $value in $bl-lifted-dark {
+    .btn-outline-#{$name} {
+      @include button-outline-variant($value);
+    }
+
+    .text-#{$name},
+    .link-#{$name},
+    .border-#{$name} {
+      --#{$prefix}#{$name}-rgb: #{to-rgb($value)};
+    }
+
+    // Upstream compiles the hover shade from the light-mode colour
+    .link-#{$name}:hover,
+    .link-#{$name}:focus {
+      $_hover: tint-color($value, 20%);
+      color: RGBA(
+        #{to-rgb($_hover)},
+        var(--#{$prefix}link-opacity, 1)
+      ) !important; // stylelint-disable-line declaration-no-important
+      text-decoration-color: RGBA(
+        #{to-rgb($_hover)},
+        var(--#{$prefix}link-underline-opacity, 1)
+      ) !important; // stylelint-disable-line declaration-no-important
+    }
+  }
+
+  // The primary fill is white here, so its paired text turns black
+  .text-bg-primary {
+    color: #{$_bl-ink-dark} !important; // stylelint-disable-line declaration-no-important
+  }
+}

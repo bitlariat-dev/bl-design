@@ -1,0 +1,262 @@
+<!--
+title: Color modes
+description: Light and dark ship together. The page follows the OS unless you pin it, a radio toggle switches it without JavaScript, and any element can switch on its own.
+section: Customize
+order: 2
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  Stock Bootstrap switches modes only when something sets <code>data-bs-theme="dark"</code>. Bitlariat overrides the
+  <code>color-mode()</code> mixin so every dark block compiles to three selectors: the attribute, a checked
+  <code>.color-mode-check</code> radio, and a <code>prefers-color-scheme: dark</code> media query for a root that is
+  not pinned light.
+</p>
+<x-code lang="css">
+/* explicit, or the toggle set to dark */
+[data-bs-theme="dark"],
+:root:has(.color-mode-check[value="dark"]:checked) { --bs-body-bg: #000; ... }
+
+/* automatic */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme="light"]):not(:has(.color-mode-check[value="light"]:checked)) {
+    --bs-body-bg: #000; ...
+  }
+}
+</x-code>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Markup</th><th scope="col">Result</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>&lt;html&gt;</code> (no attribute, no toggle)</td><td>Follows the OS.</td></tr>
+    <tr><td><code>&lt;html data-bs-theme="dark"&gt;</code></td><td>Always dark.</td></tr>
+    <tr><td><code>&lt;html data-bs-theme="light"&gt;</code></td><td>Light. The media query no longer applies.</td></tr>
+    <tr><td><code>&lt;div data-bs-theme="dark"&gt;</code> or <code>"light"</code></td><td>That subtree switches.</td></tr>
+    <tr><td>A checked <code>.color-mode-check</code> radio</td><td>Forces dark or light, or hands back to the OS. See <a href="#toggle">the toggle</a>.</td></tr>
+  </tbody>
+</table>
+<p>Add <code>&lt;meta name="color-scheme" content="light dark"&gt;</code> so native form controls and scrollbars follow too. The dark rules also set <code>color-scheme: dark</code>.</p>
+
+<h2 id="what-swaps">What swaps in dark</h2>
+<p>Dark mode is a black page with white text. Grays step down the same neutral ramp. Status colours used as text step up to lighter shades.</p>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Variable</th><th scope="col">Light</th><th scope="col">Dark</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>--bs-body-bg</code></td><td><code>#fff</code></td><td><code>#000</code></td></tr>
+    <tr><td><code>--bs-body-color</code>, <code>--bs-emphasis-color</code></td><td><code>#000</code></td><td><code>#fff</code></td></tr>
+    <tr><td><code>--bs-primary</code> and <code>--bs-primary-rgb</code></td><td><code>#000</code></td><td><code>#fff</code></td></tr>
+    <tr><td><code>--bs-secondary-color</code>, <code>--bs-tertiary-color</code></td><td><code>#525252</code></td><td><code>#a3a3a3</code></td></tr>
+    <tr><td><code>--bs-secondary-bg</code></td><td><code>#e6e6e6</code></td><td><code>#262626</code></td></tr>
+    <tr><td><code>--bs-tertiary-bg</code></td><td><code>#f2f2f2</code></td><td><code>#171717</code></td></tr>
+    <tr><td><code>--bs-link-color</code> and hover</td><td><code>#000</code>, <code>#404040</code></td><td><code>#fff</code>, <code>#d4d4d4</code></td></tr>
+    <tr><td><code>--bs-border-color</code></td><td><code>#d4d4d4</code></td><td><code>#404040</code></td></tr>
+    <tr><td><code>--bs-border-color-translucent</code></td><td>black at 20%</td><td>white at 20%</td></tr>
+    <tr><td><code>--bs-focus-ring-color</code></td><td><code>#000</code></td><td><code>#fff</code></td></tr>
+    <tr><td><code>--bs-box-shadow</code>, <code>-sm</code>, <code>-lg</code></td><td>Soft black shadows</td><td>1 px white hairlines at 15%, 20%, 25%</td></tr>
+    <tr><td><code>--bs-success-text-emphasis</code>, <code>info</code>, <code>danger</code></td><td>Dark shades</td><td><code>#5fd27a</code>, <code>#7aa7ff</code>, <code>#ff7a7a</code></td></tr>
+    <tr><td><code>--bs-form-valid-color</code>, <code>--bs-form-invalid-color</code></td><td><code>#007a1f</code>, <code>#c40000</code></td><td><code>#5fd27a</code>, <code>#ff7a7a</code></td></tr>
+  </tbody>
+</table>
+<p>
+  Bootstrap does not normally change <code>--bs-primary</code> between modes. Bitlariat flips it in
+  <code>scss/_tokens.scss</code>, and re-emits the components that compile <code>$primary</code> into their rules:
+  <code>.btn-primary</code>, checked checks and radios, switches, the range thumb, active pills, pagination,
+  list-group and dropdown items, the progress bar and tooltips. Outline buttons, <code>.text-*</code>,
+  <code>.link-*</code> and <code>.border-*</code> for primary, secondary, success, info and danger use the lighter
+  shades. The <code>.bg-*</code> and <code>.text-bg-*</code> fills keep their light-mode values.
+</p>
+
+<h2 id="explicit">Explicit regions</h2>
+<p>Set <code>data-bs-theme</code> on any element. Everything inside follows: text, borders, links, forms, alerts and primary.</p>
+<x-example>
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div data-bs-theme="dark" class="p-4 bg-body text-body border">
+        <p class="h4">data-bs-theme="dark"</p>
+        <p>White text on black. <a href="#cm-dark-anchor" id="cm-dark-anchor">A link</a>.</p>
+        <button type="button" class="btn btn-primary">Primary</button>
+        <button type="button" class="btn btn-outline-secondary">Secondary</button>
+        <div class="mt-3">
+          <label class="form-label" for="cm-dark-input">Email address</label>
+          <input type="email" class="form-control" id="cm-dark-input" placeholder="name@example.com" />
+        </div>
+        <div class="form-check mt-2">
+          <input class="form-check-input" type="checkbox" id="cm-dark-check" checked />
+          <label class="form-check-label" for="cm-dark-check">Checked checkbox</label>
+        </div>
+        <div class="alert alert-danger mt-3 mb-0">A simple danger alert.</div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div data-bs-theme="light" class="p-4 bg-body text-body border">
+        <p class="h4">data-bs-theme="light"</p>
+        <p>Black text on white. <a href="#cm-light-anchor" id="cm-light-anchor">A link</a>.</p>
+        <button type="button" class="btn btn-primary">Primary</button>
+        <button type="button" class="btn btn-outline-secondary">Secondary</button>
+        <div class="mt-3">
+          <label class="form-label" for="cm-light-input">Email address</label>
+          <input type="email" class="form-control" id="cm-light-input" placeholder="name@example.com" />
+        </div>
+        <div class="form-check mt-2">
+          <input class="form-check-input" type="checkbox" id="cm-light-check" checked />
+          <label class="form-check-label" for="cm-light-check">Checked checkbox</label>
+        </div>
+        <div class="alert alert-danger mt-3 mb-0">A simple danger alert.</div>
+      </div>
+    </div>
+  </div>
+</x-example>
+<p>
+  <code>data-bs-theme</code> changes variables, not paint. Add <code>.bg-body</code> and <code>.text-body</code>
+  (or other background utilities) so the box renders in its mode.
+</p>
+
+<h2 id="cards">Cards and navigation</h2>
+<x-example>
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="card" data-bs-theme="dark">
+        <div class="card-header">Featured</div>
+        <div class="card-body">
+          <h3 class="card-title h5">Card title</h3>
+          <p class="card-text">The card reads <code>--bs-card-bg</code> from the dark body background.</p>
+          <ul class="nav nav-pills">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="#cm-pill-a" id="cm-pill-a">Active</a></li>
+            <li class="nav-item"><a class="nav-link" href="#cm-pill-b" id="cm-pill-b">Link</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card" data-bs-theme="light">
+        <div class="card-header">Featured</div>
+        <div class="card-body">
+          <h3 class="card-title h5">Card title</h3>
+          <p class="card-text">Same markup, pinned light.</p>
+          <ul class="nav nav-pills">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="#cm-pill-c" id="cm-pill-c">Active</a></li>
+            <li class="nav-item"><a class="nav-link" href="#cm-pill-d" id="cm-pill-d">Link</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</x-example>
+<p>Cards, alerts and list groups set their own background, so they do not need <code>.bg-body</code>.</p>
+
+<h2 id="toggle">A toggle without JavaScript</h2>
+<p>
+  Bitlariat reads a radio group anywhere in the document. Give the inputs the class <code>color-mode-check</code>
+  and the values <code>auto</code>, <code>light</code> and <code>dark</code>. The root rules use
+  <code>:has()</code> to apply the mode. The docs navbar has one.
+</p>
+<ul>
+  <li><code>auto</code>, or no toggle, follows <code>prefers-color-scheme</code>.</li>
+  <li><code>light</code> blocks the automatic dark rules when the OS is dark.</li>
+  <li><code>dark</code> applies the dark rules when the OS is light. It also wins over <code>data-bs-theme="light"</code> on <code>&lt;html&gt;</code>, because <code>:root:has(...)</code> has higher specificity.</li>
+  <li>Nested <code>data-bs-theme</code> regions keep their own mode.</li>
+</ul>
+<x-callout type="warning">
+  No script means no storage. The choice lasts for the current page and resets on navigation. The browser may
+  restore it on back and forward. To keep it across pages, a theme needs a few lines of script that read a cookie
+  or <code>localStorage</code> and set <code>data-bs-theme</code> before first paint.
+</x-callout>
+<x-example>
+  <fieldset class="color-mode-toggle btn-group">
+    <legend class="visually-hidden">Color mode</legend>
+    <input type="radio" class="btn-check color-mode-check" name="color-modes-demo" value="auto" id="color-modes-demo-auto" autocomplete="off" checked>
+    <label class="btn btn-outline-primary" for="color-modes-demo-auto">Auto</label>
+    <input type="radio" class="btn-check color-mode-check" name="color-modes-demo" value="light" id="color-modes-demo-light" autocomplete="off">
+    <label class="btn btn-outline-primary" for="color-modes-demo-light">Light</label>
+    <input type="radio" class="btn-check color-mode-check" name="color-modes-demo" value="dark" id="color-modes-demo-dark" autocomplete="off">
+    <label class="btn btn-outline-primary" for="color-modes-demo-dark">Dark</label>
+  </fieldset>
+</x-example>
+<x-callout type="info">
+  This page has two toggles: this demo and the navbar. Both are read. A <code>dark</code> selection in either forces
+  dark, and a <code>light</code> selection in either blocks automatic dark. Use one per page in real sites.
+</x-callout>
+<p>Two Sass flags in <code>scss/_mixins.scss</code> control the output. Both default to <code>true</code>.</p>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Variable</th><th scope="col">Set to <code>false</code></th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>$bl-color-mode-auto</code></td><td>Drops the <code>prefers-color-scheme</code> rules. Dark mode needs the attribute or the toggle.</td></tr>
+    <tr><td><code>$bl-color-mode-toggle</code></td><td>Drops the <code>:has(.color-mode-check)</code> selectors. Use this if your theme sets <code>data-bs-theme</code> with its own script.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="pinning">Pinning the whole page</h2>
+<x-code lang="html">
+<!-- Always light, whatever the OS says -->
+<html lang="en" data-bs-theme="light">
+
+<!-- Always dark -->
+<html lang="en" data-bs-theme="dark">
+
+<!-- A dark navbar on an automatic page -->
+<nav class="navbar navbar-expand-lg" data-bs-theme="dark">...</nav>
+</x-code>
+<p>
+  Pin on <code>&lt;html&gt;</code>, not <code>&lt;body&gt;</code>. The automatic rules target
+  <code>:root:not([data-bs-theme="light"])</code>, so only the root attribute switches them off.
+</p>
+
+<h2 id="limitations">Limitations</h2>
+<p>
+  Variables cascade, so a nested region is almost always right. A few dark rules are descendant selectors rather
+  than variables. In automatic or toggled dark mode they compile to
+  <code>:root:not([data-bs-theme="light"]) .thing</code> or <code>:root:has(...) .thing</code>. Those selectors still
+  match a <code>.thing</code> inside a nested <code>data-bs-theme="light"</code> region, so these parts stay dark:
+</p>
+<ul>
+  <li>The accordion chevron and its active colour.</li>
+  <li>The navbar toggler icon, the select arrow, the unchecked switch dot, the carousel control filter.</li>
+  <li>The re-emitted primaries: <code>.btn-primary</code>, checked checks, the range thumb, active pills, pagination, list-group and dropdown items, the progress bar, tooltips.</li>
+  <li>The lighter <code>.text-*</code>, <code>.link-*</code>, <code>.border-*</code> and outline-button shades.</li>
+</ul>
+<p>
+  The reverse works. A <code>data-bs-theme="dark"</code> region inside a light page is correct, because the
+  explicit <code>[data-bs-theme="dark"] .thing</code> selector exists. For a light region inside a dark page, pin
+  the root dark with the attribute instead of relying on the OS.
+</p>
+
+<h2 id="sass">Sass</h2>
+<p>
+  The mixin is in <code>scss/_mixins.scss</code> and loads after Bootstrap's, so it also wraps Bootstrap's own dark
+  blocks (accordion, carousel, close button, navbar, form check and select). This is the output with both flags on:
+</p>
+<x-code lang="scss">
+@mixin color-mode($mode: light, $root: false) {
+  @if $mode == dark {
+    [data-bs-theme="dark"],
+    :root:has(.color-mode-check[value="dark"]:checked) { @content; }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-bs-theme="light"]):not(:has(.color-mode-check[value="light"]:checked)) {
+        @content;
+      }
+    }
+  } @else {
+    [data-bs-theme="#{$mode}"] { @content; }
+  }
+}
+</x-code>
+<p>Use it for your own dark styles so they get all three triggers.</p>
+<x-code lang="scss">
+.site-logo {
+  background-image: url("logo-light.svg");
+}
+
+@include color-mode(dark) {
+  .site-logo {
+    background-image: url("logo-dark.svg");
+  }
+}
+</x-code>
+<p>Dark values live in <code>scss/_variables-dark.scss</code> (<code>$body-bg-dark</code>, <code>$link-color-dark</code> and others). The lighter text shades are in <code>$bl-lifted-dark</code>. See <a href="sass.html">Sass</a> and <a href="color.html">Color</a>.</p>

@@ -1,0 +1,76 @@
+<!--
+title: Colored links
+description: Colored links with hover states, in the eight theme colors plus body emphasis.
+section: Helpers
+order: 3
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  A plain link in Bitlariat is black (<code>#000</code>) and turns <code>#404040</code> on hover. In dark mode
+  it is white and turns <code>#d4d4d4</code>. <code>.link-*</code> sets the link to a theme color. Hover and
+  focus shift the color 20%, the same way <code>.btn-*</code> does: lighter for dark colors, darker for light
+  ones.
+</p>
+<x-callout type="warning">
+  <code>.link-warning</code> and <code>.link-light</code> fall well under 4.5:1 on a white page. Use them on
+  dark backgrounds only. A link that relies on color alone fails WCAG 1.4.1, so keep the underline.
+</x-callout>
+<x-example>
+  <p><a href="#!" class="link-primary">Primary link</a></p>
+  <p><a href="#!" class="link-secondary">Secondary link</a></p>
+  <p><a href="#!" class="link-success">Success link</a></p>
+  <p><a href="#!" class="link-danger">Danger link</a></p>
+  <p><a href="#!" class="link-warning">Warning link</a></p>
+  <p><a href="#!" class="link-info">Info link</a></p>
+  <p><a href="#!" class="link-light">Light link</a></p>
+  <p><a href="#!" class="link-dark">Dark link</a></p>
+  <p class="mb-0"><a href="#!" class="link-body-emphasis">Emphasis link</a></p>
+</x-example>
+
+<h2 id="on-dark-backgrounds">On dark backgrounds</h2>
+<p>The light colors work on a dark background.</p>
+<x-example>
+  <div class="text-bg-dark p-3">
+    <p>This is a dark block with a <a href="#!" class="link-light">light link</a> and a <a href="#!" class="link-warning">warning link</a>.</p>
+    <p class="mb-0"><a href="#!" class="link-light link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">Light link with a faded underline that fills on hover</a></p>
+  </div>
+</x-example>
+
+<h2 id="link-utilities">Link utilities</h2>
+<p>
+  <code>.link-*</code> colors read two variables, <code>--bs-link-opacity</code> and
+  <code>--bs-link-underline-opacity</code>. The <a href="../utilities/link.html">link utilities</a> work on top
+  of them with no extra CSS.
+</p>
+<x-example>
+  <p><a href="#!" class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">Primary link, 25% underline until hover</a></p>
+  <p><a href="#!" class="link-info link-opacity-50 link-opacity-100-hover">Info link, 50% opacity until hover</a></p>
+  <p><a href="#!" class="link-danger link-underline-dark link-offset-3">Danger link with a dark underline, offset 3</a></p>
+  <p class="mb-0"><a href="#!" class="link-dark link-underline-opacity-0 link-underline-opacity-75-hover">Dark link, no underline until hover</a></p>
+</x-example>
+<p>The generated classes in <code>dist/bitlariat.css</code>:</p>
+<ul>
+  <li>Color: <code>.link-{primary|secondary|success|info|warning|danger|light|dark|body-emphasis}</code></li>
+  <li>Opacity: <code>.link-opacity-{10|25|50|75|100}</code>, each with a <code>-hover</code> variant</li>
+  <li>Underline color: <code>.link-underline</code> and <code>.link-underline-{primary|...|dark}</code></li>
+  <li>Underline opacity: <code>.link-underline-opacity-{0|10|25|50|75|100}</code>, each with a <code>-hover</code> variant</li>
+  <li>Underline offset: <code>.link-offset-{1|2|3}</code>, each with a <code>-hover</code> variant</li>
+</ul>
+
+<h2 id="css">CSS</h2>
+<x-code lang="css">
+.link-danger {
+  color: RGBA(var(--bs-danger-rgb), var(--bs-link-opacity, 1)) !important;
+  text-decoration-color: RGBA(var(--bs-danger-rgb), var(--bs-link-underline-opacity, 1)) !important;
+}
+.link-danger:hover, .link-danger:focus {
+  color: RGBA(157, 0, 0, var(--bs-link-opacity, 1)) !important;
+  text-decoration-color: RGBA(157, 0, 0, var(--bs-link-underline-opacity, 1)) !important;
+}
+</x-code>
+<p>
+  Sass computes the hover color at build time, so it is a fixed value. It does not follow the dark-mode value of
+  <code>--bs-primary</code>. <code>.link-primary:hover</code> is always <code>#000</code>.
+</p>

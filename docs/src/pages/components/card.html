@@ -1,0 +1,496 @@
+<!--
+title: Card
+description: A flexible content container with optional header, footer, images and list groups.
+section: Components
+order: 16
+-->
+<x-toc></x-toc>
+
+<h2 id="about">About</h2>
+<p>
+  Cards are CSS only, as in upstream Bootstrap. Bitlariat gives them square corners, a translucent border
+  (<code>--bs-border-color-translucent</code>) and a header and footer on the tertiary background. Cards have
+  no fixed width. Place them in the <a href="../layout/grid.html">grid</a> or size them with
+  <a href="../utilities/sizing.html">sizing utilities</a>.
+</p>
+<p>
+  The images in these examples are inline SVG placeholders, so the page loads no external files. Replace them
+  with an <code>&lt;img&gt;</code> that has the same class.
+</p>
+
+<h2 id="example">Example</h2>
+<x-example>
+  <div class="card" style="width: 18rem;">
+    <svg class="card-img-top" width="100%" height="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="100%" height="100%" fill="var(--bs-secondary-bg)"/><text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em" text-anchor="middle">Image cap</text></svg>
+    <div class="card-body">
+      <h5 class="card-title">Card title</h5>
+      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+      <a href="#!" class="btn btn-primary">Go somewhere</a>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="content-types">Content types</h2>
+<h3 id="body">Body</h3>
+<p><code>.card-body</code> is the padded section of a card. Use it on its own for a padded box.</p>
+<x-example>
+  <div class="card">
+    <div class="card-body">This is some text within a card body.</div>
+  </div>
+</x-example>
+
+<h3 id="titles-text-and-links">Titles, text, and links</h3>
+<p>
+  Add <code>.card-title</code> to a heading and <code>.card-subtitle</code> to the heading under it.
+  <code>.card-text</code> on a paragraph removes the bottom margin of the last one. <code>.card-link</code> on
+  links adds space between them.
+</p>
+<x-example>
+  <div class="card" style="width: 18rem;">
+    <div class="card-body">
+      <h5 class="card-title">Card title</h5>
+      <h6 class="card-subtitle mb-2 text-body-secondary">Card subtitle</h6>
+      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+      <a href="#!" class="card-link">Card link</a>
+      <a href="#!" class="card-link">Another link</a>
+    </div>
+  </div>
+</x-example>
+
+<h3 id="images">Images</h3>
+<p><code>.card-img-top</code> places an image at the top of the card. Put it before the body.</p>
+<x-example>
+  <div class="card" style="width: 18rem;">
+    <svg class="card-img-top" width="100%" height="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="100%" height="100%" fill="var(--bs-secondary-bg)"/><text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em" text-anchor="middle">Image cap</text></svg>
+    <div class="card-body">
+      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+    </div>
+  </div>
+</x-example>
+
+<h3 id="list-groups">List groups</h3>
+<p>A <a href="list-group.html">list group</a> with <code>.list-group-flush</code> sits edge to edge.</p>
+<x-example>
+  <div class="card" style="width: 18rem;">
+    <ul class="list-group list-group-flush">
+      <li class="list-group-item">An item</li>
+      <li class="list-group-item">A second item</li>
+      <li class="list-group-item">A third item</li>
+    </ul>
+  </div>
+</x-example>
+<x-example>
+  <div class="card" style="width: 18rem;">
+    <div class="card-header">Featured</div>
+    <ul class="list-group list-group-flush">
+      <li class="list-group-item">An item</li>
+      <li class="list-group-item">A second item</li>
+      <li class="list-group-item">A third item</li>
+    </ul>
+  </div>
+</x-example>
+<x-example>
+  <div class="card" style="width: 18rem;">
+    <ul class="list-group list-group-flush">
+      <li class="list-group-item">An item</li>
+      <li class="list-group-item">A second item</li>
+      <li class="list-group-item">A third item</li>
+    </ul>
+    <div class="card-footer">Card footer</div>
+  </div>
+</x-example>
+
+<h3 id="kitchen-sink">Kitchen sink</h3>
+<x-example>
+  <div class="card" style="width: 18rem;">
+    <svg class="card-img-top" width="100%" height="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="100%" height="100%" fill="var(--bs-secondary-bg)"/><text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em" text-anchor="middle">Image cap</text></svg>
+    <div class="card-body">
+      <h5 class="card-title">Card title</h5>
+      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+    </div>
+    <ul class="list-group list-group-flush">
+      <li class="list-group-item">An item</li>
+      <li class="list-group-item">A second item</li>
+      <li class="list-group-item">A third item</li>
+    </ul>
+    <div class="card-body">
+      <a href="#!" class="card-link">Card link</a>
+      <a href="#!" class="card-link">Another link</a>
+    </div>
+  </div>
+</x-example>
+
+<h3 id="header-and-footer">Header and footer</h3>
+<p>Add an optional header or footer with <code>.card-header</code> and <code>.card-footer</code>. Both use <code>--bs-tertiary-bg</code>.</p>
+<x-example>
+  <div class="card">
+    <div class="card-header">Featured</div>
+    <div class="card-body">
+      <h5 class="card-title">Special title treatment</h5>
+      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+      <a href="#!" class="btn btn-primary">Go somewhere</a>
+    </div>
+  </div>
+</x-example>
+<p>A heading used as <code>.card-header</code> has no bottom margin.</p>
+<x-example>
+  <div class="card">
+    <h5 class="card-header">Header</h5>
+    <div class="card-body">
+      <h5 class="card-title">Special title treatment</h5>
+      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+      <a href="#!" class="btn btn-primary">Go somewhere</a>
+    </div>
+  </div>
+</x-example>
+<x-example>
+  <div class="card text-center">
+    <div class="card-header">Quote</div>
+    <div class="card-body">
+      <blockquote class="blockquote mb-0">
+        <p>A well-known quote, contained in a blockquote element.</p>
+        <footer class="blockquote-footer">Someone famous in <cite title="Source Title">Source Title</cite></footer>
+      </blockquote>
+    </div>
+  </div>
+</x-example>
+<x-example>
+  <div class="card text-center">
+    <div class="card-header">Featured</div>
+    <div class="card-body">
+      <h5 class="card-title">Special title treatment</h5>
+      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+      <a href="#!" class="btn btn-primary">Go somewhere</a>
+    </div>
+    <div class="card-footer text-body-secondary">2 days ago</div>
+  </div>
+</x-example>
+
+<h2 id="sizing">Sizing</h2>
+<p>Cards fill their parent. Constrain them with the grid, with sizing utilities, or with inline styles.</p>
+<h3 id="using-grid-markup">Using grid markup</h3>
+<x-example>
+  <div class="row">
+    <div class="col-sm-6 mb-3 mb-sm-0">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Special title treatment</h5>
+          <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+          <a href="#!" class="btn btn-primary">Go somewhere</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Special title treatment</h5>
+          <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+          <a href="#!" class="btn btn-primary">Go somewhere</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</x-example>
+<h3 id="using-utilities">Using utilities</h3>
+<x-example>
+  <div class="card w-75 mb-3">
+    <div class="card-body">
+      <h5 class="card-title">Card title</h5>
+      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+      <a href="#!" class="btn btn-primary">Button</a>
+    </div>
+  </div>
+  <div class="card w-50">
+    <div class="card-body">
+      <h5 class="card-title">Card title</h5>
+      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+      <a href="#!" class="btn btn-primary">Button</a>
+    </div>
+  </div>
+</x-example>
+<h3 id="using-custom-css">Using custom CSS</h3>
+<x-example>
+  <div class="card" style="width: 18rem;">
+    <div class="card-body">
+      <h5 class="card-title">Special title treatment</h5>
+      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+      <a href="#!" class="btn btn-primary">Go somewhere</a>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="text-alignment">Text alignment</h2>
+<p>Use <a href="../utilities/text.html">text utilities</a> on the card or on individual parts.</p>
+<x-example>
+  <div class="card mb-3" style="width: 18rem;">
+    <div class="card-body">
+      <h5 class="card-title">Special title treatment</h5>
+      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+      <a href="#!" class="btn btn-primary">Go somewhere</a>
+    </div>
+  </div>
+  <div class="card text-center mb-3" style="width: 18rem;">
+    <div class="card-body">
+      <h5 class="card-title">Special title treatment</h5>
+      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+      <a href="#!" class="btn btn-primary">Go somewhere</a>
+    </div>
+  </div>
+  <div class="card text-end" style="width: 18rem;">
+    <div class="card-body">
+      <h5 class="card-title">Special title treatment</h5>
+      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+      <a href="#!" class="btn btn-primary">Go somewhere</a>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="navigation">Navigation</h2>
+<p>
+  Put a nav in the header with <code>.card-header-tabs</code> or <code>.card-header-pills</code>. These are
+  plain links. Mark the current one with <code>.active</code> and <code>aria-current="page"</code>. For tabs
+  that switch panes without loading a page, see the radio pattern on <a href="navs-tabs.html">Navs and tabs</a>.
+</p>
+<x-example>
+  <div class="card text-center">
+    <div class="card-header">
+      <ul class="nav nav-tabs card-header-tabs">
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="#!">Active</a></li>
+        <li class="nav-item"><a class="nav-link" href="#!">Link</a></li>
+        <li class="nav-item"><a class="nav-link disabled" aria-disabled="true">Disabled</a></li>
+      </ul>
+    </div>
+    <div class="card-body">
+      <h5 class="card-title">Special title treatment</h5>
+      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+      <a href="#!" class="btn btn-primary">Go somewhere</a>
+    </div>
+  </div>
+</x-example>
+<x-example>
+  <div class="card text-center">
+    <div class="card-header">
+      <ul class="nav nav-pills card-header-pills">
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="#!">Active</a></li>
+        <li class="nav-item"><a class="nav-link" href="#!">Link</a></li>
+        <li class="nav-item"><a class="nav-link disabled" aria-disabled="true">Disabled</a></li>
+      </ul>
+    </div>
+    <div class="card-body">
+      <h5 class="card-title">Special title treatment</h5>
+      <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+      <a href="#!" class="btn btn-primary">Go somewhere</a>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="images-1">Images</h2>
+<h3 id="image-caps">Image caps</h3>
+<p>Use <code>.card-img-top</code> or <code>.card-img-bottom</code> to place an image at the top or bottom of a card.</p>
+<x-example>
+  <div class="card mb-3">
+    <svg class="card-img-top" width="100%" height="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="100%" height="100%" fill="var(--bs-secondary-bg)"/><text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em" text-anchor="middle">Image cap</text></svg>
+    <div class="card-body">
+      <h5 class="card-title">Card title</h5>
+      <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+      <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <h5 class="card-title">Card title</h5>
+      <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+      <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+    </div>
+    <svg class="card-img-bottom" width="100%" height="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="100%" height="100%" fill="var(--bs-secondary-bg)"/><text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em" text-anchor="middle">Image cap</text></svg>
+  </div>
+</x-example>
+
+<h3 id="image-overlays">Image overlays</h3>
+<p>
+  Use <code>.card-img</code> for the background image and <code>.card-img-overlay</code> for the text on top.
+  The image sets the card height, so it must be tall enough for the text. Use <code>.text-bg-dark</code> or a
+  dark image so the text stays readable.
+</p>
+<x-example>
+  <div class="card text-bg-dark">
+    <svg class="card-img" width="100%" height="270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Card image" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="100%" height="100%" fill="var(--bs-gray-800)"/><text x="50%" y="50%" fill="var(--bs-gray-400)" dy=".3em" text-anchor="middle">Card image</text></svg>
+    <div class="card-img-overlay">
+      <h5 class="card-title">Card title</h5>
+      <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+      <p class="card-text"><small>Last updated 3 mins ago</small></p>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="horizontal">Horizontal</h2>
+<p>A grid row with <code>.g-0</code> puts the image beside the body. The columns stack below <code>md</code>.</p>
+<x-example>
+  <div class="card mb-3" style="max-width: 540px;">
+    <div class="row g-0">
+      <div class="col-md-4">
+        <svg class="img-fluid" width="100%" height="250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Image" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="100%" height="100%" fill="var(--bs-secondary-bg)"/><text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em" text-anchor="middle">Image</text></svg>
+      </div>
+      <div class="col-md-8">
+        <div class="card-body">
+          <h5 class="card-title">Card title</h5>
+          <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+          <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="card-styles">Card styles</h2>
+<h3 id="background-and-color">Background and color</h3>
+<p>
+  <code>.text-bg-{color}</code> sets a background and a contrasting text colour. It works with all eight theme
+  colours and any colour a theme adds. See <a href="../customize/theming.html">Theming</a>.
+</p>
+<x-example class="row row-cols-1 row-cols-md-3 g-4">
+  <div class="col"><div class="card text-bg-primary mb-3"><div class="card-header">Header</div><div class="card-body"><h5 class="card-title">Primary card title</h5><p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p></div></div></div>
+  <div class="col"><div class="card text-bg-secondary mb-3"><div class="card-header">Header</div><div class="card-body"><h5 class="card-title">Secondary card title</h5><p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p></div></div></div>
+  <div class="col"><div class="card text-bg-success mb-3"><div class="card-header">Header</div><div class="card-body"><h5 class="card-title">Success card title</h5><p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p></div></div></div>
+  <div class="col"><div class="card text-bg-danger mb-3"><div class="card-header">Header</div><div class="card-body"><h5 class="card-title">Danger card title</h5><p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p></div></div></div>
+  <div class="col"><div class="card text-bg-warning mb-3"><div class="card-header">Header</div><div class="card-body"><h5 class="card-title">Warning card title</h5><p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p></div></div></div>
+  <div class="col"><div class="card text-bg-info mb-3"><div class="card-header">Header</div><div class="card-body"><h5 class="card-title">Info card title</h5><p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p></div></div></div>
+  <div class="col"><div class="card text-bg-light mb-3"><div class="card-header">Header</div><div class="card-body"><h5 class="card-title">Light card title</h5><p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p></div></div></div>
+  <div class="col"><div class="card text-bg-dark mb-3"><div class="card-header">Header</div><div class="card-body"><h5 class="card-title">Dark card title</h5><p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p></div></div></div>
+</x-example>
+
+<h3 id="border">Border</h3>
+<p>Use <a href="../utilities/borders.html">border utilities</a> to change the border colour, and <code>.text-*</code> for the body text.</p>
+<x-example class="row row-cols-1 row-cols-md-3 g-4">
+  <div class="col"><div class="card border-primary mb-3"><div class="card-header">Header</div><div class="card-body text-primary"><h5 class="card-title">Primary card title</h5><p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p></div></div></div>
+  <div class="col"><div class="card border-secondary mb-3"><div class="card-header">Header</div><div class="card-body text-secondary"><h5 class="card-title">Secondary card title</h5><p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p></div></div></div>
+  <div class="col"><div class="card border-success mb-3"><div class="card-header">Header</div><div class="card-body text-success"><h5 class="card-title">Success card title</h5><p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p></div></div></div>
+  <div class="col"><div class="card border-danger mb-3"><div class="card-header">Header</div><div class="card-body text-danger"><h5 class="card-title">Danger card title</h5><p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p></div></div></div>
+  <div class="col"><div class="card border-warning mb-3"><div class="card-header">Header</div><div class="card-body"><h5 class="card-title">Warning card title</h5><p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p></div></div></div>
+  <div class="col"><div class="card border-info mb-3"><div class="card-header">Header</div><div class="card-body text-info"><h5 class="card-title">Info card title</h5><p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p></div></div></div>
+  <div class="col"><div class="card border-light mb-3"><div class="card-header">Header</div><div class="card-body"><h5 class="card-title">Light card title</h5><p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p></div></div></div>
+  <div class="col"><div class="card border-dark mb-3"><div class="card-header">Header</div><div class="card-body text-dark"><h5 class="card-title">Dark card title</h5><p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p></div></div></div>
+</x-example>
+
+<h3 id="mixins-utilities">Mixins utilities</h3>
+<p>Headers, footers and bodies take the same utilities. This example removes the header and footer background and reuses the border colour.</p>
+<x-example>
+  <div class="card border-success mb-3" style="max-width: 18rem;">
+    <div class="card-header bg-transparent border-success">Header</div>
+    <div class="card-body text-success">
+      <h5 class="card-title">Success card title</h5>
+      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+    </div>
+    <div class="card-footer bg-transparent border-success">Footer</div>
+  </div>
+</x-example>
+
+<h2 id="card-layout">Card layout</h2>
+<h3 id="card-groups">Card groups</h3>
+<p>
+  <code>.card-group</code> joins cards into one row of equal-height columns from <code>sm</code> up. Footers
+  in a group line up because the cards share a height.
+</p>
+<x-example>
+  <div class="card-group">
+    <div class="card">
+      <svg class="card-img-top" width="100%" height="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="100%" height="100%" fill="var(--bs-secondary-bg)"/><text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em" text-anchor="middle">Image cap</text></svg>
+      <div class="card-body">
+        <h5 class="card-title">Card title</h5>
+        <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+      </div>
+      <div class="card-footer"><small class="text-body-secondary">Last updated 3 mins ago</small></div>
+    </div>
+    <div class="card">
+      <svg class="card-img-top" width="100%" height="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="100%" height="100%" fill="var(--bs-secondary-bg)"/><text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em" text-anchor="middle">Image cap</text></svg>
+      <div class="card-body">
+        <h5 class="card-title">Card title</h5>
+        <p class="card-text">This card has supporting text below as a natural lead-in to additional content.</p>
+      </div>
+      <div class="card-footer"><small class="text-body-secondary">Last updated 3 mins ago</small></div>
+    </div>
+    <div class="card">
+      <svg class="card-img-top" width="100%" height="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="100%" height="100%" fill="var(--bs-secondary-bg)"/><text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em" text-anchor="middle">Image cap</text></svg>
+      <div class="card-body">
+        <h5 class="card-title">Card title</h5>
+        <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.</p>
+      </div>
+      <div class="card-footer"><small class="text-body-secondary">Last updated 3 mins ago</small></div>
+    </div>
+  </div>
+</x-example>
+
+<h3 id="grid-cards">Grid cards</h3>
+<p>
+  Use <code>.row-cols-*</code> for a responsive card grid, <code>.g-*</code> for gutters and
+  <code>.h-100</code> on each card for equal heights.
+</p>
+<x-example>
+  <div class="row row-cols-1 row-cols-md-2 g-4">
+    <div class="col">
+      <div class="card h-100">
+        <svg class="card-img-top" width="100%" height="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="100%" height="100%" fill="var(--bs-secondary-bg)"/><text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em" text-anchor="middle">Image cap</text></svg>
+        <div class="card-body">
+          <h5 class="card-title">Card title</h5>
+          <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card h-100">
+        <svg class="card-img-top" width="100%" height="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="100%" height="100%" fill="var(--bs-secondary-bg)"/><text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em" text-anchor="middle">Image cap</text></svg>
+        <div class="card-body">
+          <h5 class="card-title">Card title</h5>
+          <p class="card-text">This is a short card.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card h-100">
+        <svg class="card-img-top" width="100%" height="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="100%" height="100%" fill="var(--bs-secondary-bg)"/><text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em" text-anchor="middle">Image cap</text></svg>
+        <div class="card-body">
+          <h5 class="card-title">Card title</h5>
+          <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card h-100">
+        <svg class="card-img-top" width="100%" height="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="100%" height="100%" fill="var(--bs-secondary-bg)"/><text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em" text-anchor="middle">Image cap</text></svg>
+        <div class="card-body">
+          <h5 class="card-title">Card title</h5>
+          <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+        </div>
+        <div class="card-footer"><small class="text-body-secondary">Last updated 3 mins ago</small></div>
+      </div>
+    </div>
+  </div>
+</x-example>
+
+<h2 id="css">CSS</h2>
+<h3 id="css-variables">Variables</h3>
+<p>All of Bootstrap's <code>--bs-card-*</code> variables apply.</p>
+<x-code lang="scss">
+.card {
+  --bs-card-spacer-y: 1rem;
+  --bs-card-spacer-x: 1rem;
+  --bs-card-title-spacer-y: 0.5rem;
+  --bs-card-border-width: var(--bs-border-width);
+  --bs-card-border-color: var(--bs-border-color-translucent);   // rgba(0, 0, 0, .2); white at .2 in dark mode
+  --bs-card-border-radius: var(--bs-border-radius);             // 0
+  --bs-card-box-shadow: none;
+  --bs-card-inner-border-radius: calc(var(--bs-border-radius) - (var(--bs-border-width)));
+  --bs-card-cap-padding-y: 0.5rem;
+  --bs-card-cap-padding-x: 1rem;
+  --bs-card-cap-bg: var(--bs-tertiary-bg);                      // $card-cap-bg
+  --bs-card-bg: var(--bs-body-bg);
+  --bs-card-img-overlay-padding: 1rem;
+  --bs-card-group-margin: 0.75rem;
+}
+</x-code>
+<h3 id="sass-variables">Sass variables</h3>
+<p>Bitlariat sets these in <code>scss/_variables.scss</code>. The rest are upstream defaults.</p>
+<x-code lang="scss">
+$card-cap-bg: var(--bs-tertiary-bg);
+$card-box-shadow: none;
+</x-code>

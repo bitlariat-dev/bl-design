@@ -1,0 +1,294 @@
+<!--
+title: API
+description: The utility API is a Sass tool that generates utility classes from one map.
+section: Utilities
+order: 1
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  Bootstrap generates every utility class, such as <code>.mt-3</code>, <code>.text-danger</code> and
+  <code>.d-md-flex</code>, from one Sass map called <code>$utilities</code>. Each entry names a CSS property,
+  a class prefix and a list of values. A loop in <code>utilities/_api.scss</code> turns each entry into CSS,
+  with responsive and print variants where the entry asks for them.
+</p>
+<p>
+  Bitlariat loads Bootstrap's map, then <code>scss/_utilities.scss</code> merges three entries into it. The
+  API runs last in <code>scss/bitlariat.scss</code>, so utilities override component styles. Add your own
+  entries at the same point.
+</p>
+<x-code lang="scss">
+@import "bootstrap/scss/utilities";      // Bootstrap's $utilities
+@import "utilities";                     // Bitlariat additions (map-merge)
+// layout and components
+@import "bootstrap/scss/utilities/api";  // generates the classes, last
+</x-code>
+
+<h2 id="changing-utilities">Changing utilities</h2>
+<p>
+  Override a utility by adding a key with the same name. A new key adds a new utility. The options below
+  control the output.
+</p>
+<table class="table table-sm">
+  <thead><tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>property</code></td><td>Required</td><td></td><td>Name of the property. A string or a list of strings, such as <code>margin-right margin-left</code>.</td></tr>
+    <tr><td><code>values</code></td><td>Required</td><td></td><td>List of values, or a map if the class name should differ from the value. A <code>null</code> key emits no class suffix.</td></tr>
+    <tr><td><code>class</code></td><td>Optional</td><td>null</td><td>Name of the generated class. Without it, the class uses the first <code>property</code> name.</td></tr>
+    <tr><td><code>css-var</code></td><td>Optional</td><td><code>false</code></td><td>Generate CSS variables instead of CSS rules.</td></tr>
+    <tr><td><code>css-variable-name</code></td><td>Optional</td><td>null</td><td>Custom un-prefixed name for the CSS variable inside the ruleset.</td></tr>
+    <tr><td><code>local-vars</code></td><td>Optional</td><td>null</td><td>Map of local CSS variables to set alongside the rules.</td></tr>
+    <tr><td><code>state</code></td><td>Optional</td><td>null</td><td>Pseudo-class variants to generate, such as <code>:hover</code> or <code>:focus</code>.</td></tr>
+    <tr><td><code>responsive</code></td><td>Optional</td><td><code>false</code></td><td>Generate a class for each breakpoint.</td></tr>
+    <tr><td><code>rfs</code></td><td>Optional</td><td><code>false</code></td><td>Enable fluid rescaling with RFS.</td></tr>
+    <tr><td><code>print</code></td><td>Optional</td><td><code>false</code></td><td>Generate print classes.</td></tr>
+    <tr><td><code>rtl</code></td><td>Optional</td><td><code>true</code></td><td>Keep the utility in RTL builds.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="api-explained">API explained</h2>
+<p>All utility entries are added to <code>$utilities</code> and need at least <code>property</code> and <code>values</code>.</p>
+<x-code lang="scss">
+$utilities: (
+  "opacity": (
+    property: opacity,
+    values: (
+      0: 0,
+      25: .25,
+      50: .5,
+      75: .75,
+      100: 1,
+    )
+  )
+);
+</x-code>
+<p>Which outputs:</p>
+<x-code lang="css">
+.opacity-0 { opacity: 0 !important; }
+.opacity-25 { opacity: .25 !important; }
+.opacity-50 { opacity: .5 !important; }
+.opacity-75 { opacity: .75 !important; }
+.opacity-100 { opacity: 1 !important; }
+</x-code>
+
+<h3 id="property">Property</h3>
+<p>
+  <code>property</code> is required. It holds one CSS property or a list of them. The API also uses it as the
+  class name when <code>class</code> is not set.
+</p>
+<x-code lang="scss">
+$utilities: (
+  "text-decoration": (
+    property: text-decoration,
+    values: none underline line-through
+  )
+);
+</x-code>
+
+<h3 id="values">Values</h3>
+<p>
+  <code>values</code> lists the values for the property. A list uses each value as its own class suffix. A map
+  sets the suffix and the value separately. A <code>null</code> key gives a class with no suffix, which is how
+  <code>.shadow</code> exists next to <code>.shadow-sm</code>.
+</p>
+<x-code lang="scss">
+values: none block flex,
+values: (0: 0, 50: 50%, 100: 100%),
+values: (null: var(--bs-box-shadow), sm: var(--bs-box-shadow-sm)),
+</x-code>
+
+<h3 id="class">Class</h3>
+<p>Use <code>class</code> to change the prefix. This entry outputs <code>.o-0</code> to <code>.o-100</code>:</p>
+<x-code lang="scss">
+"opacity": (
+  property: opacity,
+  class: o,
+  values: (0: 0, 25: .25, 50: .5, 75: .75, 100: 1)
+),
+</x-code>
+
+<h3 id="states">States</h3>
+<p>
+  <code>state</code> adds pseudo-class variants. With <code>state: hover</code> the API outputs
+  <code>.opacity-50-hover:hover</code> next to <code>.opacity-50</code>. The
+  <a href="link.html">link utilities</a> use this.
+</p>
+
+<h3 id="responsive">Responsive</h3>
+<p>
+  <code>responsive: true</code> outputs one class per breakpoint: <code>sm</code>, <code>md</code>,
+  <code>lg</code>, <code>xl</code> and <code>xxl</code>.
+</p>
+<x-code lang="css">
+.opacity-50 { opacity: .5 !important; }
+@media (min-width: 768px) {
+  .opacity-md-50 { opacity: .5 !important; }
+}
+</x-code>
+
+<h3 id="print">Print</h3>
+<p><code>print: true</code> adds a <code>-print</code> variant inside <code>@media print</code>, as the display utility does with <code>.d-print-none</code>.</p>
+
+<h2 id="bitlariat-additions">Bitlariat additions</h2>
+<p>
+  <code>scss/_utilities.scss</code> is one <code>map-merge</code> with three new entries. Every class below is
+  in <code>dist/bitlariat.css</code>.
+</p>
+
+<h3 id="transition">Transition</h3>
+<p>
+  <code>.transition-base</code>, <code>.transition-fade</code> and <code>.transition-none</code> set
+  <code>transition</code>. <code>base</code> is <code>all 150ms cubic-bezier(.2, 0, 0, 1)</code> and
+  <code>fade</code> is <code>opacity 100ms linear</code>. Under <code>prefers-reduced-motion: reduce</code>
+  both variables become <code>none</code>, so the utilities turn off too.
+</p>
+<x-code lang="scss">
+"transition": (
+  property: transition,
+  class: transition,
+  values: (
+    base: var(--#{$prefix}transition-base),
+    fade: var(--#{$prefix}transition-fade),
+    none: none,
+  ),
+),
+</x-code>
+<x-example class="d-flex flex-wrap gap-2">
+  <a href="#transition" class="btn btn-outline-primary transition-base">Transition base</a>
+  <a href="#transition" class="btn btn-outline-primary transition-none">Transition none</a>
+</x-example>
+
+<h3 id="scroll-snap">Scroll snap</h3>
+<p>
+  <code>.snap-x</code>, <code>.snap-y</code>, <code>.snap-both</code> and <code>.snap-none</code> set
+  <code>scroll-snap-type</code> on a scroll container. The no-JS
+  <a href="../components/carousel.html">carousel</a> uses scroll snapping. Children still need
+  <code>scroll-snap-align</code>, which has no utility.
+</p>
+<x-code lang="scss">
+"scroll-snap": (
+  property: scroll-snap-type,
+  class: snap,
+  values: (
+    x: x mandatory,
+    y: y mandatory,
+    both: both mandatory,
+    none: none,
+  ),
+),
+</x-code>
+<x-example>
+  <div class="d-flex overflow-x-auto snap-x gap-3 pb-2">
+    <div class="flex-shrink-0 w-75 p-4 text-bg-secondary text-center" style="scroll-snap-align: start">Slide 1</div>
+    <div class="flex-shrink-0 w-75 p-4 text-bg-secondary text-center" style="scroll-snap-align: start">Slide 2</div>
+    <div class="flex-shrink-0 w-75 p-4 text-bg-secondary text-center" style="scroll-snap-align: start">Slide 3</div>
+  </div>
+</x-example>
+
+<h3 id="content-visibility">Content visibility</h3>
+<p>
+  <code>.cv-auto</code> and <code>.cv-visible</code> set <code>content-visibility</code>. With
+  <code>auto</code>, the browser skips layout and paint for a section until it nears the viewport. Put it on
+  long page sections to cut rendering work on low-end devices. Give the section a
+  <code>contain-intrinsic-size</code> so the scrollbar does not jump when it renders.
+</p>
+<x-code lang="scss">
+"content-visibility": (
+  property: content-visibility,
+  class: cv,
+  values: (
+    auto: auto,
+    visible: visible,
+  ),
+),
+</x-code>
+<x-code lang="html">
+<section class="cv-auto" style="contain-intrinsic-size: auto 800px">
+  ...
+</section>
+</x-code>
+
+<h2 id="adding-utilities">Add utilities</h2>
+<p>
+  Merge your entries after Bitlariat's utilities and before the API import. A new key adds a utility. An
+  existing key is replaced as a whole, so extend it when you only want more values.
+</p>
+<x-code lang="scss">
+@import "bootstrap/scss/functions";
+// variables, maps and mixins as in scss/bitlariat.scss
+@import "bootstrap/scss/utilities";
+@import "@bitlariat/bootstrap/scss/utilities";
+
+$utilities: map-merge(
+  $utilities,
+  (
+    "cursor": (
+      property: cursor,
+      class: cursor,
+      responsive: true,
+      values: auto pointer grab,
+    )
+  )
+);
+
+@import "bootstrap/scss/utilities/api";
+</x-code>
+
+<h2 id="modify-utilities">Modify utilities</h2>
+<p>Use <code>map-get</code> to read an entry, change one option, and merge it back. This adds a responsive variant and a <code>10%</code> step to <code>.w-*</code>:</p>
+<x-code lang="scss">
+$utilities: map-merge(
+  $utilities,
+  (
+    "width": map-merge(
+      map-get($utilities, "width"),
+      (
+        responsive: true,
+        values: map-merge(
+          map-get(map-get($utilities, "width"), "values"),
+          (10: 10%)
+        ),
+      )
+    ),
+  )
+);
+</x-code>
+
+<h2 id="remove-utilities">Remove utilities</h2>
+<p>Use <code>map-remove</code>, or set the key to <code>null</code>. The API skips both.</p>
+<x-code lang="scss">
+$utilities: map-remove($utilities, "float", "user-select");
+
+$utilities: map-merge(
+  $utilities,
+  ("float": null)
+);
+</x-code>
+
+<h2 id="importance">Importance</h2>
+<p>
+  Every utility ends in <code>!important</code> because <code>$enable-important-utilities</code> is
+  <code>true</code>. Set it to <code>false</code> before the import to drop it. Source order then decides
+  which rule wins.
+</p>
+<x-code lang="scss">
+$enable-important-utilities: false;
+</x-code>
+<p>
+  Other options that change the output are on <a href="../customize/options.html">Options</a>.
+  <code>$enable-negative-margins</code> is on, which gives <code>.mt-n1</code> to <code>.mt-n5</code>.
+  <code>$enable-cssgrid</code> is on, see <a href="../layout/css-grid.html">CSS grid</a>.
+</p>
+
+<h2 id="using-the-api">Using the API</h2>
+<p>
+  <code>generate-utility($utility, $infix)</code> outputs one entry. Wrap it in your own media query to build
+  a variant Bootstrap does not ship.
+</p>
+<x-code lang="scss">
+@media (prefers-reduced-motion: reduce) {
+  @include generate-utility(map-get($utilities, "transition"), "-reduced");
+}
+// outputs .transition-reduced-base, .transition-reduced-fade, .transition-reduced-none
+</x-code>

@@ -1,0 +1,220 @@
+<!--
+title: Colors
+description: Convey meaning through color with color utilities. Includes support for styling links with hover states.
+section: Utilities
+order: 4
+-->
+<x-toc></x-toc>
+
+<x-callout type="warning">
+  <strong>Accessibility tip.</strong> Using colour to add meaning only gives a visual cue, which does not
+  reach users of assistive technology like screen readers. Make sure the meaning is clear from the content
+  itself, or include it through other means such as visually hidden text.
+</x-callout>
+
+<h2 id="colors">Colors</h2>
+<p>
+  Colourize text with colour utilities. To colourize links, use the
+  <a href="../helpers/colored-links.html"><code>.link-*</code> helper classes</a>, which have
+  <code>:hover</code> and <code>:focus</code> states.
+</p>
+<p>
+  Bitlariat keeps every text colour at 4.5:1 or better against the page. <code>.text-primary</code> is black
+  in light mode and white in dark mode. In dark mode, <code>.text-secondary</code>,
+  <code>.text-success</code>, <code>.text-info</code> and <code>.text-danger</code> switch to lighter shades.
+  The matching <code>.link-*</code>, <code>.border-*</code> and outline buttons switch with them.
+</p>
+<x-example>
+  <p class="text-primary">.text-primary</p>
+  <p class="text-primary-emphasis">.text-primary-emphasis</p>
+  <p class="text-secondary">.text-secondary</p>
+  <p class="text-secondary-emphasis">.text-secondary-emphasis</p>
+  <p class="text-success">.text-success</p>
+  <p class="text-success-emphasis">.text-success-emphasis</p>
+  <p class="text-danger">.text-danger</p>
+  <p class="text-danger-emphasis">.text-danger-emphasis</p>
+  <p class="text-warning bg-dark">.text-warning</p>
+  <p class="text-warning-emphasis">.text-warning-emphasis</p>
+  <p class="text-info">.text-info</p>
+  <p class="text-info-emphasis">.text-info-emphasis</p>
+  <p class="text-light bg-dark">.text-light</p>
+  <p class="text-light-emphasis">.text-light-emphasis</p>
+  <p class="text-dark bg-white">.text-dark</p>
+  <p class="text-dark-emphasis">.text-dark-emphasis</p>
+
+  <p class="text-body">.text-body</p>
+  <p class="text-body-emphasis">.text-body-emphasis</p>
+  <p class="text-body-secondary">.text-body-secondary</p>
+  <p class="text-body-tertiary">.text-body-tertiary</p>
+
+  <p class="text-black bg-white">.text-black</p>
+  <p class="text-white bg-dark">.text-white</p>
+  <p class="text-black-50 bg-white">.text-black-50</p>
+  <p class="text-white-50 bg-dark mb-0">.text-white-50</p>
+</x-example>
+<p>
+  <code>.text-warning</code> (<code>#ffd000</code>) is for dark surfaces only. On white it fails contrast.
+  Use <code>.text-warning-emphasis</code> on light backgrounds.
+</p>
+<x-callout type="warning">
+  <strong>Deprecation:</strong> with the addition of the <code>.text-opacity-*</code> utilities and CSS
+  variables for text utilities, <code>.text-black-50</code> and <code>.text-white-50</code> are deprecated
+  upstream. <code>.text-muted</code> is also deprecated. Use <code>.text-body-secondary</code> instead.
+</x-callout>
+<p>
+  A theme can add more colours. Each one gets <code>.text-*</code> and <code>.text-*-emphasis</code>
+  classes. See <a href="../customize/theming.html">Theming</a>.
+</p>
+
+<h2 id="opacity">Opacity</h2>
+<p>
+  Text colour utilities are generated with Sass using CSS variables. This lets you change the opacity in real
+  time without compiling.
+</p>
+
+<h3 id="how-it-works">How it works</h3>
+<p>Consider the default <code>.text-success</code> utility.</p>
+<x-code lang="css">
+.text-success {
+  --bs-text-opacity: 1;
+  color: rgba(var(--bs-success-rgb), var(--bs-text-opacity)) !important;
+}
+</x-code>
+<p>
+  The utility uses the RGB version of <code>--bs-success</code> and attaches a second variable,
+  <code>--bs-text-opacity</code>, for the alpha transparency.
+</p>
+
+<h3 id="example">Example</h3>
+<p>To change that opacity, override <code>--bs-text-opacity</code> with custom styles or inline styles.</p>
+<x-example>
+  <div class="text-success">This is default success text</div>
+  <div class="text-success" style="--bs-text-opacity: .5;">This is 50% opacity success text</div>
+</x-example>
+<p>Or choose from any of the <code>.text-opacity</code> utilities:</p>
+<x-example>
+  <div class="text-success">This is default success text</div>
+  <div class="text-success text-opacity-75">This is 75% opacity success text</div>
+  <div class="text-success text-opacity-50">This is 50% opacity success text</div>
+  <div class="text-success text-opacity-25">This is 25% opacity success text</div>
+</x-example>
+<p>Faded text loses contrast. Below 100% it will not meet 4.5:1, so keep it for non-essential text.</p>
+
+<h2 id="specificity">Specificity</h2>
+<p>
+  Sometimes a contextual class cannot apply because of the specificity of another selector. In some cases a
+  good workaround is to wrap the element's content in a <code>&lt;div&gt;</code> or a more semantic element
+  with the class you want.
+</p>
+<p>
+  Links do not inherit a parent's <code>.text-*</code> colour. They keep <code>--bs-link-color</code> unless
+  they get their own class.
+</p>
+<x-example>
+  <p class="text-danger mb-0">Danger text with a <a href="#specificity">default link</a> and a <a href="#specificity" class="link-danger">danger link</a>.</p>
+</x-example>
+
+<h2 id="css">CSS</h2>
+<p>In addition to the Sass functionality below, use the <a href="../customize/css-variables.html">CSS variables</a> to change colours.</p>
+
+<h3 id="css-variables">CSS variables</h3>
+<p>Light and dark values of the variables behind the emphasis and body utilities:</p>
+<table class="table table-sm">
+  <thead><tr><th scope="col">Variable</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+  <tbody>
+    <tr><td><code>--bs-primary-text-emphasis</code></td><td>#000</td><td>#fff</td></tr>
+    <tr><td><code>--bs-secondary-text-emphasis</code></td><td>#525252 shaded 60%</td><td>#d4d4d4</td></tr>
+    <tr><td><code>--bs-success-text-emphasis</code></td><td>#007a1f shaded 60%</td><td>#5fd27a</td></tr>
+    <tr><td><code>--bs-info-text-emphasis</code></td><td>#0050d8 shaded 60%</td><td>#7aa7ff</td></tr>
+    <tr><td><code>--bs-warning-text-emphasis</code></td><td>#4d3e00</td><td>#ffd000</td></tr>
+    <tr><td><code>--bs-danger-text-emphasis</code></td><td>#c40000 shaded 60%</td><td>#ff7a7a</td></tr>
+    <tr><td><code>--bs-light-text-emphasis</code></td><td>#404040</td><td>#f2f2f2</td></tr>
+    <tr><td><code>--bs-dark-text-emphasis</code></td><td>#000</td><td>#d4d4d4</td></tr>
+    <tr><td><code>--bs-body-color</code></td><td>#000</td><td>#fff</td></tr>
+    <tr><td><code>--bs-emphasis-color</code></td><td>#000</td><td>#fff</td></tr>
+    <tr><td><code>--bs-secondary-color</code></td><td>#525252</td><td>#a3a3a3</td></tr>
+    <tr><td><code>--bs-tertiary-color</code></td><td>#525252</td><td>#a3a3a3</td></tr>
+  </tbody>
+</table>
+<p>
+  <code>--bs-tertiary-color</code> is solid in Bitlariat. Bootstrap makes it 50% transparent, which fails
+  contrast.
+</p>
+
+<h3 id="sass-variables">Sass variables</h3>
+<p>Theme colours and emphasis overrides from <code>scss/_variables.scss</code> and <code>scss/_variables-dark.scss</code>:</p>
+<x-code lang="scss">
+$primary: $bl-black;
+$secondary: $bl-gray-600;
+$success: $bl-green;
+$info: $bl-blue;
+$warning: $bl-yellow;
+$danger: $bl-red;
+$light: $bl-gray-100;
+$dark: $bl-black;
+
+$primary-text-emphasis: $bl-black;
+$warning-text-emphasis: #4d3e00;
+$light-text-emphasis: $bl-gray-700;
+$dark-text-emphasis: $bl-black;
+
+$success-text-emphasis-dark: $bl-green-light; // #5fd27a
+$info-text-emphasis-dark: $bl-blue-light;     // #7aa7ff
+$danger-text-emphasis-dark: $bl-red-light;    // #ff7a7a
+</x-code>
+
+<h3 id="sass-maps">Sass maps</h3>
+<p>
+  Bootstrap builds <code>$utilities-text-colors</code> from <code>$theme-colors-rgb</code>. Bitlariat builds
+  <code>$utilities-text-emphasis-colors</code> in <code>scss/_maps.scss</code> so that colours added through
+  <code>$bl-theme-colors</code> get emphasis classes too.
+</p>
+<x-code lang="scss">
+$utilities-text-emphasis-colors: map-merge(
+  (
+    "primary-emphasis": var(--#{$prefix}primary-text-emphasis),
+    "secondary-emphasis": var(--#{$prefix}secondary-text-emphasis),
+    // success, info, warning, danger, light, dark
+  ),
+  $_bl-emphasis-utilities
+);
+</x-code>
+
+<h3 id="sass-utilities-api">Sass utilities API</h3>
+<p>Colour utilities are declared in Bootstrap's <code>scss/_utilities.scss</code>. See the <a href="api.html">utility API</a>.</p>
+<x-code lang="scss">
+"color": (
+  property: color,
+  class: text,
+  local-vars: (
+    "text-opacity": 1
+  ),
+  values: map-merge(
+    $utilities-text-colors,
+    (
+      "muted": var(--#{$prefix}secondary-color), // deprecated
+      "black-50": rgba($black, .5), // deprecated
+      "white-50": rgba($white, .5), // deprecated
+      "body-secondary": var(--#{$prefix}secondary-color),
+      "body-tertiary": var(--#{$prefix}tertiary-color),
+      "body-emphasis": var(--#{$prefix}emphasis-color),
+      "reset": inherit,
+    )
+  )
+),
+"text-opacity": (
+  css-var: true,
+  class: text-opacity,
+  values: (
+    25: .25,
+    50: .5,
+    75: .75,
+    100: 1
+  )
+),
+"text-color": (
+  property: color,
+  class: text,
+  values: $utilities-text-emphasis-colors
+),
+</x-code>

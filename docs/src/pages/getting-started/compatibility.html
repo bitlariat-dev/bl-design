@@ -1,0 +1,189 @@
+<!--
+title: Compatibility
+description: What stays the same as upstream Bootstrap, which browsers Bitlariat targets
+section: Getting started
+order: 3
+-->
+<x-toc></x-toc>
+
+<h2 id="upstream">Upstream Bootstrap</h2>
+<p>
+  Bitlariat compiles Bootstrap 5.3's own Sass, pinned as a peer dependency, then layers its changes on top. It does not
+  fork the source files. Updating Bootstrap is a version bump and a test run.
+</p>
+<ul>
+  <li>
+    Every class in
+    <code>bootstrap.css</code>
+    exists in
+    <code>bitlariat.css</code>
+    .
+  </li>
+  <li>
+    Every
+    <code>--bs-*</code>
+    custom property upstream declares is declared here too.
+  </li>
+  <li>
+    The prefix stays
+    <code>bs-</code>
+    . Attributes such as
+    <code>data-bs-theme</code>
+    and
+    <code>data-bs-title</code>
+    keep their names.
+  </li>
+  <li>Every Sass variable, map, function and mixin is still there. Bitlariat only changes default values.</li>
+</ul>
+<p>
+  <code>npm test</code>
+  checks the first two by diffing the compiled CSS against
+  <code>node_modules/bootstrap/dist/css/bootstrap.css</code>
+  .
+</p>
+
+<h2 id="what-changes">What changes</h2>
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">Area</th>
+      <th scope="col">Upstream</th>
+      <th scope="col">Bitlariat</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Colours</td>
+      <td>Blue primary, coloured palette</td>
+      <td>Black primary (white in dark mode), neutral grays, plain hues</td>
+    </tr>
+    <tr>
+      <td>Corners</td>
+      <td>0.375rem</td>
+      <td>0 (pill and circle stay)</td>
+    </tr>
+    <tr>
+      <td>Focus</td>
+      <td>Translucent 0.25rem glow</td>
+      <td>Solid two-ring outline, forced-colors outline</td>
+    </tr>
+    <tr>
+      <td>Color modes</td>
+      <td>
+        <code>data-bs-theme</code>
+        only
+      </td>
+      <td>Also follows the OS, plus a no-JS toggle</td>
+    </tr>
+    <tr>
+      <td><code>.fade</code></td>
+      <td>
+        Hidden until JS adds
+        <code>.show</code>
+      </td>
+      <td>Visible; only opts into the transition</td>
+    </tr>
+    <tr>
+      <td>Interactive components</td>
+      <td>
+        Need
+        <code>bootstrap.js</code>
+      </td>
+      <td>
+        Work with native HTML. See
+        <a href="no-javascript.html">No JavaScript</a>
+      </td>
+    </tr>
+    <tr>
+      <td>Icons</td>
+      <td>None in the CSS</td>
+      <td>
+        <code>.icon</code>
+        +
+        <code>.icon-*</code>
+        mask icons
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="browsers">Browsers</h2>
+<p>
+  Bitlariat targets current evergreen browsers: the last two versions of Chrome, Edge, Firefox and Safari, desktop and
+  mobile. The baseline features are all Baseline 2024 or older:
+  <code>&lt;details name&gt;</code>
+  ,
+  <code>&lt;dialog&gt;</code>
+  , the Popover API,
+  <code>:has()</code>
+  ,
+  <code>:user-invalid</code>
+  and
+  <code>@starting-style</code>
+  .
+</p>
+<p>Some parts are progressive. Browsers without them get a working, plainer result.</p>
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">Feature</th>
+      <th scope="col">Used for</th>
+      <th scope="col">Without it</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Anchor positioning</td>
+      <td>Dropdown, popover and tooltip placement</td>
+      <td>Popover menus become a bottom sheet; tooltips sit above the trigger</td>
+    </tr>
+    <tr>
+      <td><code>::details-content</code></td>
+      <td>Collapse and accordion animation</td>
+      <td>Opens without animation</td>
+    </tr>
+    <tr>
+      <td>
+        <code>::scroll-button</code>
+        ,
+        <code>::scroll-marker</code>
+      </td>
+      <td>Carousel controls</td>
+      <td>Hand-written indicator links</td>
+    </tr>
+    <tr>
+      <td>Scroll-driven animations</td>
+      <td>Scrollspy, carousel fade</td>
+      <td>Plain anchor list, no fade</td>
+    </tr>
+    <tr>
+      <td>Invoker commands</td>
+      <td>True modal dialog (inert page)</td>
+      <td>Popover modal with light dismiss</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="performance">Performance</h2>
+<p>
+  The minified stylesheet is about 42 kB gzipped against upstream's 31 kB. The extra weight is mostly color-mode rules:
+  each dark-mode block exists for the attribute, the toggle and the OS preference. There is no JavaScript to parse, no
+  font download and no remote request. Nothing uses
+  <code>backdrop-filter</code>
+  or large blurs, which are slow on low-end GPUs. Transitions are 100 to 250ms and turn off under
+  <code>prefers-reduced-motion</code>
+  . For long pages,
+  <code>.cv-auto</code>
+  sets
+  <code>content-visibility: auto</code>
+  so the browser skips layout for off-screen sections.
+</p>
+<p>
+  Build only what you use: comment out component imports in a copy of
+  <code>scss/bitlariat.scss</code>
+  , or turn off
+  <code>$enable-cssgrid</code>
+  and
+  <code>$bl-enable-icons</code>
+  .
+</p>

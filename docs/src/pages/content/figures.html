@@ -1,0 +1,75 @@
+<!--
+title: Figures
+description: Show an image with an optional caption using the figure, figure-img and figure-caption classes.
+section: Content
+order: 5
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>
+  Use a <code>&lt;figure&gt;</code> when you need to show an image with an optional caption. The
+  <code>.figure</code>, <code>.figure-img</code> and <code>.figure-caption</code> classes give the HTML
+  <code>&lt;figure&gt;</code> and <code>&lt;figcaption&gt;</code> elements some baseline styles. Images in
+  figures have no explicit size, so add <code>.img-fluid</code> to the <code>&lt;img&gt;</code> to make it
+  responsive.
+</p>
+<ul>
+  <li><code>.figure</code> is <code>display: inline-block</code>. It shrinks to the width of its image.</li>
+  <li><code>.figure-img</code> adds a <code>.5rem</code> bottom margin and <code>line-height: 1</code>.</li>
+  <li>
+    <code>.figure-caption</code> is <code>.875em</code> in <code>--bs-secondary-color</code>. That is
+    <code>#525252</code> in light mode and <code>#a3a3a3</code> in dark mode.
+  </li>
+  <li><code>.rounded</code> has no visible effect by default, because every radius in Bitlariat is 0.</li>
+</ul>
+
+<h2 id="example">Example</h2>
+<x-example>
+  <figure class="figure">
+    <svg class="figure-img img-fluid rounded" width="400" height="300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: 400x300"><rect width="100%" height="100%" fill="var(--bs-secondary-bg)"/><text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em" text-anchor="middle">400x300</text></svg>
+    <figcaption class="figure-caption">A caption for the above image.</figcaption>
+  </figure>
+</x-example>
+<x-code lang="html">
+<figure class="figure">
+  <img src="..." class="figure-img img-fluid rounded" alt="...">
+  <figcaption class="figure-caption">A caption for the above image.</figcaption>
+</figure>
+</x-code>
+
+<h2 id="alignment">Alignment</h2>
+<p>Align the caption with the <a href="../utilities/text.html">text utilities</a>.</p>
+<x-example>
+  <figure class="figure">
+    <svg class="figure-img img-fluid rounded" width="400" height="300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: 400x300"><rect width="100%" height="100%" fill="var(--bs-secondary-bg)"/><text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em" text-anchor="middle">400x300</text></svg>
+    <figcaption class="figure-caption text-end">A caption for the above image.</figcaption>
+  </figure>
+</x-example>
+<x-code lang="html">
+<figure class="figure">
+  <img src="..." class="figure-img img-fluid rounded" alt="...">
+  <figcaption class="figure-caption text-end">A caption for the above image.</figcaption>
+</figure>
+</x-code>
+
+<h2 id="with-a-thumbnail">With a thumbnail</h2>
+<p>
+  <code>.figure-img</code> works with <code>.img-thumbnail</code> from the <a href="images.html">images</a>
+  page. The thumbnail adds a 1px border and <code>.25rem</code> of padding.
+</p>
+<x-example>
+  <figure class="figure">
+    <svg class="figure-img img-fluid img-thumbnail" width="320" height="240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: 320x240"><rect width="100%" height="100%" fill="var(--bs-secondary-bg)"/><text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em" text-anchor="middle">320x240</text></svg>
+    <figcaption class="figure-caption">A caption for the above image.</figcaption>
+  </figure>
+</x-example>
+
+<h2 id="sass">Sass</h2>
+
+<h3 id="sass-variables">Variables</h3>
+<p>Bitlariat keeps Bootstrap's defaults.</p>
+<x-code lang="scss">
+$figure-caption-font-size:  $small-font-size;          // .875em
+$figure-caption-color:      var(--bs-secondary-color);
+</x-code>

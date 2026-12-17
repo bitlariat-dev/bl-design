@@ -1,0 +1,335 @@
+<!--
+title: Layout
+description: Stack fields, place them on the grid, or lay them out horizontally and inline.
+section: Forms
+order: 8
+-->
+<x-toc></x-toc>
+
+<h2 id="forms">Forms</h2>
+<p>
+  Put every group of form fields in a <code>&lt;form&gt;</code> element. Bootstrap adds no styles to
+  <code>&lt;form&gt;</code>. The browser still gives it useful behaviour, including native validation, which
+  Bitlariat uses.
+</p>
+<ul>
+  <li>New to browser forms? Read the MDN forms docs for an overview and a full list of attributes.</li>
+  <li><code>&lt;button&gt;</code>s inside a <code>&lt;form&gt;</code> default to <code>type="submit"</code>. Always set a <code>type</code>.</li>
+  <li>Add <code>disabled</code> to a <code>&lt;fieldset&gt;</code> to disable every control inside it.</li>
+</ul>
+<p>
+  Bootstrap gives almost every form control <code>display: block</code> and <code>width: 100%</code>, so
+  forms stack vertically by default. Use the classes below to change the layout per form.
+</p>
+
+<h2 id="utilities">Utilities</h2>
+<p>
+  Margin utilities are the simplest way to add structure to a form. They group labels, controls, form text
+  and validation messages. Use <code>margin-bottom</code> utilities, and keep one direction throughout the
+  form.
+</p>
+<p>
+  Bitlariat uses Bootstrap's spacing scale, 0 to 5. <code>.mb-3</code> is <code>1rem</code>. See
+  <a href="../utilities/spacing.html">Spacing</a>.
+</p>
+<x-example>
+  <div class="mb-3">
+    <label for="layout-email" class="form-label">Email address</label>
+    <input type="email" class="form-control" id="layout-email" placeholder="name@example.com" />
+  </div>
+  <div class="mb-3">
+    <label for="layout-textarea" class="form-label">Example textarea</label>
+    <textarea class="form-control" id="layout-textarea" rows="3"></textarea>
+  </div>
+</x-example>
+
+<h2 id="form-grid">Form grid</h2>
+<p>
+  Build more complex forms with the grid classes. Use them for layouts with several columns, different
+  widths or extra alignment. They need <code>$enable-grid-classes</code>, which is on by default.
+</p>
+<x-example>
+  <div class="row">
+    <div class="col">
+      <label for="layout-grid-first" class="visually-hidden">First name</label>
+      <input type="text" class="form-control" id="layout-grid-first" placeholder="First name" />
+    </div>
+    <div class="col">
+      <label for="layout-grid-last" class="visually-hidden">Last name</label>
+      <input type="text" class="form-control" id="layout-grid-last" placeholder="Last name" />
+    </div>
+  </div>
+</x-example>
+
+<h2 id="gutters">Gutters</h2>
+<p>
+  Gutter modifier classes set the gutter width in the inline and block directions. The scale runs from
+  <code>.g-0</code> to <code>.g-5</code>: <code>.g-1</code> is <code>.25rem</code>, <code>.g-3</code> is
+  <code>1rem</code> and <code>.g-5</code> is <code>3rem</code>. <code>.gx-*</code> and <code>.gy-*</code>
+  set one axis each. They also need <code>$enable-grid-classes</code>.
+</p>
+<x-example>
+  <div class="row g-3">
+    <div class="col">
+      <label for="layout-gutter-first" class="visually-hidden">First name</label>
+      <input type="text" class="form-control" id="layout-gutter-first" placeholder="First name" />
+    </div>
+    <div class="col">
+      <label for="layout-gutter-last" class="visually-hidden">Last name</label>
+      <input type="text" class="form-control" id="layout-gutter-last" placeholder="Last name" />
+    </div>
+  </div>
+</x-example>
+<p>The grid also handles more complex layouts.</p>
+<x-example>
+  <form class="row g-3">
+    <div class="col-md-6">
+      <label for="layout-grid-email" class="form-label">Email</label>
+      <input type="email" class="form-control" id="layout-grid-email" />
+    </div>
+    <div class="col-md-6">
+      <label for="layout-grid-password" class="form-label">Password</label>
+      <input type="password" class="form-control" id="layout-grid-password" />
+    </div>
+    <div class="col-12">
+      <label for="layout-grid-address" class="form-label">Address</label>
+      <input type="text" class="form-control" id="layout-grid-address" placeholder="1234 Main St" />
+    </div>
+    <div class="col-12">
+      <label for="layout-grid-address2" class="form-label">Address 2</label>
+      <input type="text" class="form-control" id="layout-grid-address2" placeholder="Apartment, studio, or floor" />
+    </div>
+    <div class="col-md-6">
+      <label for="layout-grid-city" class="form-label">City</label>
+      <input type="text" class="form-control" id="layout-grid-city" />
+    </div>
+    <div class="col-md-4">
+      <label for="layout-grid-state" class="form-label">State</label>
+      <select id="layout-grid-state" class="form-select">
+        <option selected>Choose...</option>
+        <option>...</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label for="layout-grid-zip" class="form-label">Zip</label>
+      <input type="text" class="form-control" id="layout-grid-zip" />
+    </div>
+    <div class="col-12">
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="layout-grid-check" />
+        <label class="form-check-label" for="layout-grid-check">Check me out</label>
+      </div>
+    </div>
+    <div class="col-12">
+      <button type="submit" class="btn btn-primary">Sign in</button>
+    </div>
+  </form>
+</x-example>
+
+<h2 id="horizontal-form">Horizontal form</h2>
+<p>
+  Create horizontal forms by adding <code>.row</code> to form groups and <code>.col-*-*</code> classes to set
+  the width of labels and controls. Add <code>.col-form-label</code> to each <code>&lt;label&gt;</code> so it
+  centres vertically against its control.
+</p>
+<p>
+  Sometimes margin or padding utilities are needed for exact alignment. The example below removes the
+  <code>padding-top</code> on the legend of the stacked radios so the text baselines line up.
+</p>
+<x-example>
+  <form>
+    <div class="row mb-3">
+      <label for="layout-h-email" class="col-sm-2 col-form-label">Email</label>
+      <div class="col-sm-10">
+        <input type="email" class="form-control" id="layout-h-email" />
+      </div>
+    </div>
+    <div class="row mb-3">
+      <label for="layout-h-password" class="col-sm-2 col-form-label">Password</label>
+      <div class="col-sm-10">
+        <input type="password" class="form-control" id="layout-h-password" />
+      </div>
+    </div>
+    <fieldset class="row mb-3">
+      <legend class="col-form-label col-sm-2 pt-0">Radios</legend>
+      <div class="col-sm-10">
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="layout-h-radios" id="layout-h-radio-1" value="option1" checked />
+          <label class="form-check-label" for="layout-h-radio-1">First radio</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="layout-h-radios" id="layout-h-radio-2" value="option2" />
+          <label class="form-check-label" for="layout-h-radio-2">Second radio</label>
+        </div>
+        <div class="form-check disabled">
+          <input class="form-check-input" type="radio" name="layout-h-radios" id="layout-h-radio-3" value="option3" disabled />
+          <label class="form-check-label" for="layout-h-radio-3">Third disabled radio</label>
+        </div>
+      </div>
+    </fieldset>
+    <div class="row mb-3">
+      <div class="col-sm-10 offset-sm-2">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="layout-h-check" />
+          <label class="form-check-label" for="layout-h-check">Example checkbox</label>
+        </div>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Sign in</button>
+  </form>
+</x-example>
+
+<h2 id="horizontal-form-label-sizing">Horizontal form label sizing</h2>
+<p>
+  Add <code>.col-form-label-sm</code> or <code>.col-form-label-lg</code> to your <code>&lt;label&gt;</code>s
+  or <code>&lt;legend&gt;</code>s to match the size of <code>.form-control-sm</code> and
+  <code>.form-control-lg</code>.
+</p>
+<x-example>
+  <div class="row mb-3">
+    <label for="layout-size-sm" class="col-sm-2 col-form-label col-form-label-sm">Email</label>
+    <div class="col-sm-10">
+      <input type="email" class="form-control form-control-sm" id="layout-size-sm" placeholder="col-form-label-sm" />
+    </div>
+  </div>
+  <div class="row mb-3">
+    <label for="layout-size-default" class="col-sm-2 col-form-label">Email</label>
+    <div class="col-sm-10">
+      <input type="email" class="form-control" id="layout-size-default" placeholder="col-form-label" />
+    </div>
+  </div>
+  <div class="row">
+    <label for="layout-size-lg" class="col-sm-2 col-form-label col-form-label-lg">Email</label>
+    <div class="col-sm-10">
+      <input type="email" class="form-control form-control-lg" id="layout-size-lg" placeholder="col-form-label-lg" />
+    </div>
+  </div>
+</x-example>
+
+<h2 id="column-sizing">Column sizing</h2>
+<p>
+  A <code>.row</code> can hold any number of <code>.col</code>s. They split the available width equally.
+  Give some columns a set width with classes like <code>.col-sm-7</code>, and the remaining
+  <code>.col</code>s split the rest.
+</p>
+<x-example>
+  <div class="row g-3">
+    <div class="col-sm-7">
+      <label for="layout-col-city" class="visually-hidden">City</label>
+      <input type="text" class="form-control" id="layout-col-city" placeholder="City" />
+    </div>
+    <div class="col-sm">
+      <label for="layout-col-state" class="visually-hidden">State</label>
+      <input type="text" class="form-control" id="layout-col-state" placeholder="State" />
+    </div>
+    <div class="col-sm">
+      <label for="layout-col-zip" class="visually-hidden">Zip</label>
+      <input type="text" class="form-control" id="layout-col-zip" placeholder="Zip" />
+    </div>
+  </div>
+</x-example>
+
+<h2 id="auto-sizing">Auto-sizing</h2>
+<p>
+  The example below centres the contents vertically with a flexbox utility. It uses <code>.col-auto</code>
+  instead of <code>.col</code>, so each column is only as wide as its contents.
+</p>
+<x-example>
+  <form class="row gy-2 gx-3 align-items-center">
+    <div class="col-auto">
+      <label class="visually-hidden" for="layout-auto-name">Name</label>
+      <input type="text" class="form-control" id="layout-auto-name" placeholder="Jane Doe" />
+    </div>
+    <div class="col-auto">
+      <label class="visually-hidden" for="layout-auto-username">Username</label>
+      <div class="input-group">
+        <div class="input-group-text">@</div>
+        <input type="text" class="form-control" id="layout-auto-username" placeholder="Username" />
+      </div>
+    </div>
+    <div class="col-auto">
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="layout-auto-check" />
+        <label class="form-check-label" for="layout-auto-check">Remember me</label>
+      </div>
+    </div>
+    <div class="col-auto">
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </div>
+  </form>
+</x-example>
+<p>Mix it again with size-specific column classes.</p>
+<x-example>
+  <form class="row gx-3 gy-2 align-items-center">
+    <div class="col-sm-3">
+      <label class="visually-hidden" for="layout-auto-name-2">Name</label>
+      <input type="text" class="form-control" id="layout-auto-name-2" placeholder="Jane Doe" />
+    </div>
+    <div class="col-sm-3">
+      <label class="visually-hidden" for="layout-auto-username-2">Username</label>
+      <div class="input-group">
+        <div class="input-group-text">@</div>
+        <input type="text" class="form-control" id="layout-auto-username-2" placeholder="Username" />
+      </div>
+    </div>
+    <div class="col-sm-3">
+      <label class="visually-hidden" for="layout-auto-select">Preference</label>
+      <select class="form-select" id="layout-auto-select">
+        <option selected>Choose...</option>
+        <option value="1">One</option>
+        <option value="2">Two</option>
+        <option value="3">Three</option>
+      </select>
+    </div>
+    <div class="col-auto">
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="layout-auto-check-2" />
+        <label class="form-check-label" for="layout-auto-check-2">Remember me</label>
+      </div>
+    </div>
+    <div class="col-auto">
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </div>
+  </form>
+</x-example>
+
+<h2 id="inline-forms">Inline forms</h2>
+<p>
+  Use the <code>.row-cols-*</code> classes for responsive horizontal layouts. Gutter modifier classes add
+  gutters in both directions. On narrow viewports, <code>.col-12</code> stacks the controls.
+  <code>.align-items-center</code> centres the elements vertically so the <code>.form-check</code> lines
+  up.
+</p>
+<x-example>
+  <form class="row row-cols-lg-auto g-3 align-items-center">
+    <div class="col-12">
+      <label class="visually-hidden" for="layout-inline-username">Username</label>
+      <div class="input-group">
+        <div class="input-group-text">@</div>
+        <input type="text" class="form-control" id="layout-inline-username" placeholder="Username" />
+      </div>
+    </div>
+    <div class="col-12">
+      <label class="visually-hidden" for="layout-inline-select">Preference</label>
+      <select class="form-select" id="layout-inline-select">
+        <option selected>Choose...</option>
+        <option value="1">One</option>
+        <option value="2">Two</option>
+        <option value="3">Three</option>
+      </select>
+    </div>
+    <div class="col-12">
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="layout-inline-check" />
+        <label class="form-check-label" for="layout-inline-check">Remember me</label>
+      </div>
+    </div>
+    <div class="col-12">
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </div>
+  </form>
+</x-example>
+<p>
+  For breakpoints, column classes and the <code>.grid</code> and <code>.g-col-*</code> CSS grid option, see
+  <a href="../layout/grid.html">Grid</a> and <a href="../layout/gutters.html">Gutters</a>.
+</p>
