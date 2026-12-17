@@ -271,18 +271,18 @@ function layout(page, content) {
 </head>
 <body class="docs-body">
 <a class="visually-hidden-focusable" href="#docs-main">Skip to main content</a>
-<nav class="navbar navbar-expand-lg docs-navbar" data-bs-theme="dark" aria-label="Site">
+<nav class="navbar navbar-expand-lg docs-navbar bg-body border-bottom" aria-label="Site">
   <div class="container-fluid">
-    <a class="navbar-brand" href="${prefix}index.html"><img src="${prefix}assets/favicon.svg" alt="" width="24" height="24"> <span class="docs-brand-text">Bitlariat</span></a>
+    <a class="navbar-brand" href="${prefix}index.html"><svg class="docs-brand-mark" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><rect width="32" height="32"/><rect x="8" y="8" width="16" height="16"/></svg> <span class="docs-brand-text">Bitlariat</span></a>
     <div class="d-flex align-items-center gap-3 ms-auto order-lg-last">
       <fieldset class="color-mode-toggle btn-group btn-group-sm" aria-label="Color mode">
         <legend class="visually-hidden">Color mode</legend>
         <input type="radio" class="btn-check color-mode-check" name="color-mode" value="auto" id="docs-cm-auto" autocomplete="off" checked>
-        <label class="btn btn-outline-light" for="docs-cm-auto" title="Follow the system setting">Auto</label>
+        <label class="btn btn-outline-primary" for="docs-cm-auto" title="Follow the system setting">Auto</label>
         <input type="radio" class="btn-check color-mode-check" name="color-mode" value="light" id="docs-cm-light" autocomplete="off">
-        <label class="btn btn-outline-light" for="docs-cm-light">Light</label>
+        <label class="btn btn-outline-primary" for="docs-cm-light">Light</label>
         <input type="radio" class="btn-check color-mode-check" name="color-mode" value="dark" id="docs-cm-dark" autocomplete="off">
-        <label class="btn btn-outline-light" for="docs-cm-dark">Dark</label>
+        <label class="btn btn-outline-primary" for="docs-cm-dark">Dark</label>
       </fieldset>
       <button class="navbar-toggler d-lg-none" type="button" popovertarget="docs-sidebar" aria-label="Toggle docs navigation"><span class="navbar-toggler-icon"></span></button>
     </div>

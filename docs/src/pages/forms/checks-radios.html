@@ -14,9 +14,9 @@ order: 4
 <ul>
   <li>Unchecked boxes sit on the page background with a 1px <code>--bs-secondary-color</code> border. That border clears 3:1 against the page.</li>
   <li>Checkboxes have square corners. Radios stay round.</li>
-  <li>Checked inputs fill black with a white check mark or dot. In dark mode they fill white with a black glyph.</li>
-  <li>Focus uses the shared two-ring style: a gap in the page colour, then a solid black ring (white in dark mode).</li>
-  <li>Switches use a gray knob when off. When on, the knob turns white on black, or black on white in dark mode.</li>
+  <li>Checked inputs fill black with a white check mark or dot. In dark mode they fill off-white with a black glyph.</li>
+  <li>Focus uses the shared two-ring style: a gap in the page colour, then a solid black ring (off-white in dark mode).</li>
+  <li>Switches use a gray knob when off. When on, the knob turns white on black, or black on off-white in dark mode.</li>
   <li>Toggle buttons use <code>.btn-check</code> with <code>label.btn</code>. Bitlariat removes the label's bottom margin so toggles line up with other buttons.</li>
 </ul>
 <p>Everything is CSS on native inputs. There is nothing to initialise.</p>
@@ -54,7 +54,7 @@ order: 4
 </p>
 <x-code lang="css">
 .form-check-input[type=checkbox]:indeterminate {
-  background-color: #000;   /* #fff in dark mode */
+  background-color: #000;   /* #e6e6e6 in dark mode */
   border-color: #000;
 }
 </x-code>

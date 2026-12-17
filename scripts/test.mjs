@@ -67,14 +67,17 @@ check(
 console.log("neutral defaults");
 check("primary is black in light", /--bs-primary: #000;/.test(css));
 check(
-  "primary flips to white in dark",
-  /\[data-bs-theme=dark\],[^{]*\{[^}]*--bs-primary: #fff;/.test(css),
+  "primary flips to off-white in dark",
+  /\[data-bs-theme=dark\],[^{]*\{[^}]*--bs-primary: #e6e6e6;/.test(css),
 );
 check(
   "body is white on black text",
   /--bs-body-bg: #fff;/.test(css) && /--bs-body-color: #000;/.test(css),
 );
-check("dark body is black", /--bs-body-bg: #000;/.test(css));
+check(
+  "dark body is near-black with off-white text",
+  /--bs-body-bg: #121212;/.test(css) && /--bs-body-color: #e6e6e6;/.test(css),
+);
 check(
   "square corners",
   /--bs-border-radius: 0;/.test(css) &&
@@ -159,7 +162,7 @@ const darkRoot = css.match(/\[data-bs-theme=dark\],\n:root:has[^{]*\{[\s\S]*?\n\
 const low = [];
 for (const [mode, block, bg] of [
   ["light", lightRoot, "#fff"],
-  ["dark", darkRoot, "#000"],
+  ["dark", darkRoot, "#121212"],
 ]) {
   for (const name of [
     "body-color",

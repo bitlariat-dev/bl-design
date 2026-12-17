@@ -82,7 +82,7 @@ order: 3
 <h2 id="focus-rings">Focus rings</h2>
 <p>
   The focus indicator is two solid rings: a 2 px gap in the page background, then a 3 px ring in
-  <code>--bs-focus-ring-color</code>. That colour is <code>#000</code> in light mode and <code>#fff</code> in dark,
+  <code>--bs-focus-ring-color</code>. That colour is <code>#000</code> in light mode and <code>#e6e6e6</code> in dark,
   so the ring shows on any fill, including a black button. Buttons, inputs, selects, checks and the
   <code>.focus-ring</code> helper all use it. The hidden radios and checkboxes behind tabs and the navbar toggler
   pass the ring to their label.
@@ -91,7 +91,7 @@ order: 3
 :root {
   --bs-focus-ring-width: 0.1875rem;
   --bs-focus-ring-opacity: 1;
-  --bs-focus-ring-color: #000; /* #fff in dark mode */
+  --bs-focus-ring-color: #000; /* #e6e6e6 in dark mode */
 }
 .btn {
   --bs-btn-focus-box-shadow: 0 0 0 0.125rem var(--bs-body-bg), 0 0 0 0.3125rem var(--bs-focus-ring-color);
@@ -150,10 +150,10 @@ order: 3
   success, info and danger reach 4.5:1 as text on white.
 </p>
 <ul>
-  <li>Body text is <code>#000</code> on <code>#fff</code> (21:1), and <code>#fff</code> on <code>#000</code> in dark mode.</li>
+  <li>Body text is <code>#000</code> on <code>#fff</code> (21:1), and <code>#e6e6e6</code> on <code>#121212</code> (15:1) in dark mode.</li>
   <li>Secondary and tertiary text are solid <code>#525252</code> (7.8:1), not translucent. In dark mode they are <code>#a3a3a3</code>.</li>
   <li>Warning (<code>#ffd000</code>) is a fill colour only. Text on it is black. Use <code>.text-warning-emphasis</code> for warning text.</li>
-  <li>In dark mode, <code>.text-success</code>, <code>.text-info</code>, <code>.text-danger</code> and the matching outline buttons and links use lighter shades so they stay readable on black.</li>
+  <li>In dark mode, <code>.text-success</code>, <code>.text-info</code>, <code>.text-danger</code> and the matching outline buttons and links use lighter shades so they stay readable on the dark page.</li>
   <li>Input borders use <code>--bs-secondary-color</code>, above the 3:1 non-text contrast minimum.</li>
 </ul>
 <x-example>

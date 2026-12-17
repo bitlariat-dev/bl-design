@@ -76,12 +76,12 @@
   --z-toast: #{$zindex-toast};
 }
 
-// Dark mode: the accent flips to white, the focus ring with it, and shadows
-// become hairlines (a shadow on black reads as nothing).
+// Dark mode: the accent flips to off-white, the focus ring with it, and shadows
+// become hairlines (a shadow on a near-black page reads as nothing).
 @include color-mode(dark, true) {
   --#{$prefix}primary: #{$bl-primary-dark};
   --#{$prefix}primary-rgb: #{to-rgb($bl-primary-dark)};
-  --#{$prefix}focus-ring-color: #{$bl-white};
+  --#{$prefix}focus-ring-color: #{$bl-primary-dark};
   --#{$prefix}box-shadow: #{$bl-shadow-md-dark};
   --#{$prefix}box-shadow-sm: #{$bl-shadow-sm-dark};
   --#{$prefix}box-shadow-lg: #{$bl-shadow-lg-dark};
@@ -174,7 +174,7 @@ $_bl-switch-dark: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg
     --#{$prefix}btn-active-color: var(--#{$prefix}link-hover-color);
   }
 
-  // Text-facing theme colours lifted for contrast on black. `--bs-*` itself
+  // Text-facing theme colours lifted for contrast on the dark page. `--bs-*` itself
   // stays put so `.bg-*` / `.text-bg-*` keep their fills.
   @each $name, $value in $bl-lifted-dark {
     .btn-outline-#{$name} {
@@ -202,7 +202,7 @@ $_bl-switch-dark: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg
     }
   }
 
-  // The primary fill is white here, so its paired text turns black
+  // The primary fill is off-white here, so its paired text turns black
   .text-bg-primary {
     color: #{$_bl-ink-dark} !important; // stylelint-disable-line declaration-no-important
   }

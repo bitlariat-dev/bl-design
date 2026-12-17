@@ -16,12 +16,12 @@ order: 2
 <x-code lang="css">
 /* explicit, or the toggle set to dark */
 [data-bs-theme="dark"],
-:root:has(.color-mode-check[value="dark"]:checked) { --bs-body-bg: #000; ... }
+:root:has(.color-mode-check[value="dark"]:checked) { --bs-body-bg: #121212; ... }
 
 /* automatic */
 @media (prefers-color-scheme: dark) {
   :root:not([data-bs-theme="light"]):not(:has(.color-mode-check[value="light"]:checked)) {
-    --bs-body-bg: #000; ...
+    --bs-body-bg: #121212; ...
   }
 }
 </x-code>
@@ -40,22 +40,23 @@ order: 2
 <p>Add <code>&lt;meta name="color-scheme" content="light dark"&gt;</code> so native form controls and scrollbars follow too. The dark rules also set <code>color-scheme: dark</code>.</p>
 
 <h2 id="what-swaps">What swaps in dark</h2>
-<p>Dark mode is a black page with white text. Grays step down the same neutral ramp. Status colours used as text step up to lighter shades.</p>
+<p>Dark mode is a near-black page (<code>#121212</code>) with off-white text (<code>#e6e6e6</code>). Pure white on pure black glares, so neither end of the ramp is used. Grays step down the same neutral ramp. Status colours used as text step up to lighter shades.</p>
 <table class="table table-sm">
   <thead>
     <tr><th scope="col">Variable</th><th scope="col">Light</th><th scope="col">Dark</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>--bs-body-bg</code></td><td><code>#fff</code></td><td><code>#000</code></td></tr>
-    <tr><td><code>--bs-body-color</code>, <code>--bs-emphasis-color</code></td><td><code>#000</code></td><td><code>#fff</code></td></tr>
-    <tr><td><code>--bs-primary</code> and <code>--bs-primary-rgb</code></td><td><code>#000</code></td><td><code>#fff</code></td></tr>
+    <tr><td><code>--bs-body-bg</code></td><td><code>#fff</code></td><td><code>#121212</code></td></tr>
+    <tr><td><code>--bs-body-color</code></td><td><code>#000</code></td><td><code>#e6e6e6</code></td></tr>
+    <tr><td><code>--bs-emphasis-color</code></td><td><code>#000</code></td><td><code>#f2f2f2</code></td></tr>
+    <tr><td><code>--bs-primary</code> and <code>--bs-primary-rgb</code></td><td><code>#000</code></td><td><code>#e6e6e6</code></td></tr>
     <tr><td><code>--bs-secondary-color</code>, <code>--bs-tertiary-color</code></td><td><code>#525252</code></td><td><code>#a3a3a3</code></td></tr>
     <tr><td><code>--bs-secondary-bg</code></td><td><code>#e6e6e6</code></td><td><code>#262626</code></td></tr>
     <tr><td><code>--bs-tertiary-bg</code></td><td><code>#f2f2f2</code></td><td><code>#171717</code></td></tr>
-    <tr><td><code>--bs-link-color</code> and hover</td><td><code>#000</code>, <code>#404040</code></td><td><code>#fff</code>, <code>#d4d4d4</code></td></tr>
+    <tr><td><code>--bs-link-color</code> and hover</td><td><code>#000</code>, <code>#404040</code></td><td><code>#e6e6e6</code>, <code>#a3a3a3</code></td></tr>
     <tr><td><code>--bs-border-color</code></td><td><code>#d4d4d4</code></td><td><code>#404040</code></td></tr>
     <tr><td><code>--bs-border-color-translucent</code></td><td>black at 20%</td><td>white at 20%</td></tr>
-    <tr><td><code>--bs-focus-ring-color</code></td><td><code>#000</code></td><td><code>#fff</code></td></tr>
+    <tr><td><code>--bs-focus-ring-color</code></td><td><code>#000</code></td><td><code>#e6e6e6</code></td></tr>
     <tr><td><code>--bs-box-shadow</code>, <code>-sm</code>, <code>-lg</code></td><td>Soft black shadows</td><td>1 px white hairlines at 15%, 20%, 25%</td></tr>
     <tr><td><code>--bs-success-text-emphasis</code>, <code>info</code>, <code>danger</code></td><td>Dark shades</td><td><code>#5fd27a</code>, <code>#7aa7ff</code>, <code>#ff7a7a</code></td></tr>
     <tr><td><code>--bs-form-valid-color</code>, <code>--bs-form-invalid-color</code></td><td><code>#007a1f</code>, <code>#c40000</code></td><td><code>#5fd27a</code>, <code>#ff7a7a</code></td></tr>
@@ -77,7 +78,7 @@ order: 2
     <div class="col-md-6">
       <div data-bs-theme="dark" class="p-4 bg-body text-body border">
         <p class="h4">data-bs-theme="dark"</p>
-        <p>White text on black. <a href="#cm-dark-anchor" id="cm-dark-anchor">A link</a>.</p>
+        <p>Off-white text on near-black. <a href="#cm-dark-anchor" id="cm-dark-anchor">A link</a>.</p>
         <button type="button" class="btn btn-primary">Primary</button>
         <button type="button" class="btn btn-outline-secondary">Secondary</button>
         <div class="mt-3">

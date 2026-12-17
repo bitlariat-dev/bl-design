@@ -8,14 +8,14 @@ order: 3
 
 <h2 id="theme-colors">Theme colors</h2>
 <p>
-  Bitlariat keeps Bootstrap's eight theme colour names and gives them neutral values. Primary is black, and white in
+  Bitlariat keeps Bootstrap's eight theme colour names and gives them neutral values. Primary is black, and off-white in
   dark mode. The status colours are plain hues that each reach at least 5.5:1 against white. Every colour gets the
   full set of classes: <code>.btn-*</code>, <code>.btn-outline-*</code>, <code>.bg-*</code>, <code>.text-*</code>,
   <code>.text-bg-*</code>, <code>.border-*</code>, <code>.link-*</code>, <code>.alert-*</code>,
   <code>.list-group-item-*</code>, <code>.focus-ring-*</code>, and <code>--bs-*</code> and <code>--bs-*-rgb</code>.
 </p>
 <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-2 mb-3">
-  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-primary)"></div><div><strong>primary</strong><br /><code>#000</code>, dark: <code>#fff</code></div></div></div>
+  <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-primary)"></div><div><strong>primary</strong><br /><code>#000</code>, dark: <code>#e6e6e6</code></div></div></div>
   <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-secondary)"></div><div><strong>secondary</strong><br /><code>#525252</code></div></div></div>
   <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-success)"></div><div><strong>success</strong><br /><code>#007a1f</code></div></div></div>
   <div class="col"><div class="docs-swatch"><div class="docs-swatch-chip" style="background: var(--bs-info)"></div><div><strong>info</strong><br /><code>#0050d8</code></div></div></div>
@@ -130,7 +130,7 @@ $color-contrast-light: $bl-white;  // #fff
 </table>
 <ul>
   <li>Warning is a fill. Yellow text on white is unreadable, so use <code>.text-warning-emphasis</code> (<code>#4d3e00</code>, 10.5:1) for warning text.</li>
-  <li>Success, info and danger are 3.1:1 to 3.8:1 on black. In dark mode their <code>.text-*</code>, <code>.link-*</code>, <code>.border-*</code> and outline-button forms switch to <code>#5fd27a</code>, <code>#7aa7ff</code> and <code>#ff7a7a</code> (8.3:1 or more).</li>
+  <li>Success, info and danger are 3.1:1 to 3.8:1 on black. In dark mode their <code>.text-*</code>, <code>.link-*</code>, <code>.border-*</code> and outline-button forms switch to <code>#5fd27a</code>, <code>#7aa7ff</code> and <code>#ff7a7a</code> (7.4:1 or more on <code>#121212</code>).</li>
   <li><code>scripts/test.mjs</code> fails the build if a text token drops below 4.5:1 on the page in either mode.</li>
 </ul>
 <x-example>
@@ -166,7 +166,7 @@ $bl-theme-colors: (
 <h2 id="sass">Sass</h2>
 <p>Theme colours are set in <code>scss/_variables.scss</code> from the <code>$bl-*</code> palette in <code>scss/_palette.scss</code>. All are <code>!default</code>.</p>
 <x-code lang="scss">
-$primary: $bl-black !default;   // white in dark mode, see _tokens.scss
+$primary: $bl-black !default;   // off-white in dark mode, see _tokens.scss
 $secondary: $bl-gray-600 !default;
 $success: $bl-green !default;
 $info: $bl-blue !default;

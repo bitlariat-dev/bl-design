@@ -66,13 +66,13 @@ console.log("color mode toggle");
 await page.goto(`${site}/customize/color-modes.html`);
 const bodyBg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 await page.click('label[for="docs-cm-dark"]');
-check("dark radio forces dark", (await bodyBg()) === "rgb(0, 0, 0)", await bodyBg());
+check("dark radio forces dark", (await bodyBg()) === "rgb(18, 18, 18)", await bodyBg());
 await page.click('label[for="docs-cm-light"]');
 check("light radio forces light", (await bodyBg()) === "rgb(255, 255, 255)", await bodyBg());
 await page.emulateMedia({ colorScheme: "dark" });
 check("light radio overrides OS dark", (await bodyBg()) === "rgb(255, 255, 255)", await bodyBg());
 await page.click('label[for="docs-cm-auto"]');
-check("auto follows OS dark", (await bodyBg()) === "rgb(0, 0, 0)", await bodyBg());
+check("auto follows OS dark", (await bodyBg()) === "rgb(18, 18, 18)", await bodyBg());
 await page.emulateMedia({ colorScheme: "light" });
 check("auto follows OS light", (await bodyBg()) === "rgb(255, 255, 255)", await bodyBg());
 
@@ -246,8 +246,8 @@ const btn = await page
   .first()
   .evaluate((el) => [getComputedStyle(el).backgroundColor, getComputedStyle(el).color]);
 check(
-  "dark .btn-primary is white with black text",
-  btn[0] === "rgb(255, 255, 255)" && btn[1] === "rgb(0, 0, 0)",
+  "dark .btn-primary is off-white with black text",
+  btn[0] === "rgb(230, 230, 230)" && btn[1] === "rgb(0, 0, 0)",
   btn.join(),
 );
 await page.emulateMedia({ colorScheme: "light" });

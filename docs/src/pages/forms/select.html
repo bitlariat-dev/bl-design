@@ -1,6 +1,6 @@
 <!--
 title: Select
-description: Native selects with a custom chevron that turns white in dark mode.
+description: Native selects with a custom chevron that turns off-white in dark mode.
 section: Forms
 order: 3
 -->
@@ -16,7 +16,7 @@ order: 3
     The same field styles as <a href="form-control.html">form controls</a>: page background, a 3:1 border in
     <code>--bs-secondary-color</code>, square corners and the two-ring focus style.
   </li>
-  <li>A dark gray (<code>#262626</code>) chevron in light mode and a white one in dark mode.</li>
+  <li>A dark gray (<code>#262626</code>) chevron in light mode and an off-white (<code>#e6e6e6</code>) one in dark mode.</li>
   <li>A <code>--bs-secondary-bg</code> background when disabled.</li>
 </ul>
 <p>
@@ -127,7 +127,7 @@ order: 3
 // scss/_variables.scss and scss/_variables-dark.scss
 $form-select-focus-box-shadow: $focus-ring-box-shadow;
 $form-select-box-shadow: none;
-$form-select-indicator-color-dark: $bl-white;
+$form-select-indicator-color-dark: $bl-gray-200;
 
 // Bootstrap defaults
 $form-select-bg: $input-bg;                       // var(--bs-body-bg)
