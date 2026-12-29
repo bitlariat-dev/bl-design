@@ -57,6 +57,10 @@ npm run e2e        # clicks every no-JS component in headless Chrome, plus Boots
 npm run check      # format, lint, build, test, e2e
 ```
 
+## Deploy
+
+A push to `master` runs `cloudbuild.yaml` through the Cloud Build trigger `deploy-design` (Google project `midyear-lattice-517806-d9`). It builds, tests and publishes `docs/site/` to the Firebase Hosting site `bitlariat-design` in the project `bitlariat-site`.
+
 ## Layout
 
 - `scss/bitlariat.scss` is the entry. It imports upstream Bootstrap Sass from `node_modules/bootstrap` and layers Bitlariat's files around it.
