@@ -1,5 +1,5 @@
-// Pizzatime: the corner pizza place. Dough, sauce and basil by day; at night,
-// the dark green booth in the back.
+// Pizzatime: the corner pizza place. Dough and tomato red by day; at night,
+// deep sauce with melted cheese on top.
 
 @function pizzatime-drip($crust, $sauce, $cheese) {
   @return escape-svg(
@@ -53,22 +53,22 @@ $bl-theme-defs: map-merge(
         "pattern": pizzatime-pepperoni(rgba(#c4261a, 0.09)),
       ),
       "dark": (
-        "bg": #11241a,
-        "surface": #193325,
-        "sunken": #254634,
-        "fg": #fbeed6,
-        "muted": #b9c9ae,
-        "border": #426650,
-        "primary": #ff6b4a,
-        "secondary": #dcaa6a,
-        "success": #92cc6c,
-        "info": #8cc0dc,
-        "warning": #ffc845,
-        "danger": #ff93ab,
-        "light": #fbeed6,
-        "dark": #07120c,
+        "bg": #2b0d08,
+        "surface": #3b150f,
+        "sunken": #512018,
+        "fg": #fff0d2,
+        "muted": #dfbba2,
+        "border": #7d3d2c,
+        "primary": #ffc233,
+        "secondary": #dda566,
+        "success": #9fce70,
+        "info": #98c6de,
+        "warning": #ff9f45,
+        "danger": #ff9ab5,
+        "light": #fff0d2,
+        "dark": #150503,
         "edge": pizzatime-drip(#c98a45, #d8402a, #ffc845),
-        "pattern": pizzatime-pepperoni(rgba(#ff6b4a, 0.09)),
+        "pattern": pizzatime-pepperoni(rgba(#e8492e, 0.17)),
       ),
     ),
   )
