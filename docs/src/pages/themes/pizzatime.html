@@ -1,0 +1,57 @@
+<!--
+title: Pizzatime
+description: The corner pizza place. Dough, sauce and basil by day, a dark green booth at night.
+section: Themes
+order: 7
+theme: pizzatime
+-->
+<div class="docs-scene theme-pattern">
+  <p class="docs-eyebrow">Open until midnight</p>
+  <h2 class="display-4" id="scene">Large pie, two toppings, $18</h2>
+  <p class="lead">Pick up in 20 minutes, or we bring it to you in 40.</p>
+  <div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="card h-100"><div class="card-body"><h3 class="card-title h5">Pepperoni</h3><p class="card-text">Small cups, crisp edges.</p><p class="h5 mb-0">$20 <span class="badge text-bg-warning">Popular</span></p></div></div></div>
+    <div class="col-md-4"><div class="card h-100"><div class="card-body"><h3 class="card-title h5">Margherita</h3><p class="card-text">Tomato, mozzarella, basil.</p><p class="h5 mb-0">$18 <span class="badge text-bg-success">Veggie</span></p></div></div></div>
+    <div class="col-md-4"><div class="card h-100"><div class="card-body"><h3 class="card-title h5">Hawaiian</h3><p class="card-text">Ham and pineapple. We don't judge.</p><p class="h5 mb-0">$21</p></div></div></div>
+  </div>
+  <button type="button" class="btn btn-primary btn-lg">Start an order</button>
+  <button type="button" class="btn btn-outline-primary btn-lg">See the menu</button>
+</div>
+
+<h2 id="palette">Palette</h2>
+<p>Primary is tomato sauce in both modes. Basil is success, melted cheese is warning, and red onion is danger, so an error never looks like a normal button.</p>
+<x-palette theme="pizzatime"></x-palette>
+
+<h2 id="modes">Light and dark</h2>
+<p>The same markup in both modes, pinned with <code>data-bs-theme</code>.</p>
+<x-modes theme="pizzatime">
+<h3 class="h4">Order 42</h3>
+<p>One large pepperoni, extra cheese. <a href="#modes">Track it</a>.</p>
+<div class="d-flex flex-wrap gap-2 mb-3">
+<button type="button" class="btn btn-primary">Place order</button>
+<button type="button" class="btn btn-outline-secondary">Add a side</button>
+<button type="button" class="btn btn-danger">Cancel order</button>
+</div>
+<label class="form-label" for="pizzatime-{mode}-select">Crust</label>
+<select class="form-select mb-3" id="pizzatime-{mode}-select"><option>Thin</option><option>Deep dish</option></select>
+<div class="form-check form-switch mb-3">
+<input class="form-check-input" type="checkbox" role="switch" id="pizzatime-{mode}-switch" checked>
+<label class="form-check-label" for="pizzatime-{mode}-switch">Leave it at the door</label>
+</div>
+<div class="alert alert-success">Your pizza is in the oven.</div>
+<div class="alert alert-warning">Delivery is running 10 minutes late.</div>
+<div class="alert alert-danger">Your card was declined.</div>
+</x-modes>
+
+<h2 id="details">Type, corners and edge</h2>
+<p>Headings are set in Shrikhand, a heavy italic that looks at home on a pizza box. Body text is Nunito. Corners are 1rem and borders are 2px. The edge is crust, sauce and dripping cheese, and the pattern is pepperoni.</p>
+<div class="theme-edge my-4" aria-hidden="true"></div>
+
+<h2 id="use">Use it</h2>
+<x-code lang="html">
+<html data-bs-theme="pizzatime-auto">
+
+<section data-bs-theme="pizzatime-dark">...</section>
+</x-code>
+<p>See <a href="overview.html">Named themes</a> for setup and nesting. This page is a nested region itself: the content stays in Pizzatime while the docs around it use whichever theme you pick.</p>
+<p>To read everything in Pizzatime, start with <a href="@root/pizzatime/components/buttons.html">buttons</a>, <a href="@root/pizzatime/forms/overview.html">forms</a> or <a href="@root/pizzatime/content/typography.html">typography</a>.</p>

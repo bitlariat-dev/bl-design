@@ -194,7 +194,7 @@ check("theme colours clear 4.5:1 as text on white", fills.length === 0, fills.jo
 
 console.log("named themes");
 const themes = readFileSync(join(root, "dist/bitlariat-themes.css"), "utf8");
-const names = ["kaiju", "desert", "lakehouse", "constructionzone", "spreadsheet", "lunchtime"];
+const names = ["kaiju", "desert", "lakehouse", "constructionzone", "spreadsheet", "pizzatime"];
 // Everything declared on the element that carries data-bs-theme="…"
 const region = (value) => {
   const vars = {};

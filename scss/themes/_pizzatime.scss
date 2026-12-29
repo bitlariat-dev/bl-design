@@ -1,0 +1,75 @@
+// Pizzatime: the corner pizza place. Dough, sauce and basil by day; at night,
+// the dark green booth in the back.
+
+@function pizzatime-drip($crust, $sauce, $cheese) {
+  @return escape-svg(
+      url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='32'><path fill='#{$cheese}' d='M0 8h160v7c-5 0-5 4-9 4s-4-3-8-3-3 13-8 13-4-12-9-12-5 4-9 4-5-5-10-5-3 9-8 9-4-8-9-8-5 14-10 14-4-15-9-15-5 5-10 5-4-4-9-4-4 9-9 9-4-10-9-10-5 6-10 6-4-7-5-7H0z'/><path fill='#{$sauce}' d='M0 6h160v5H0z'/><path fill='#{$crust}' d='M0 0h160v7H0z'/></svg>")
+    )
+    0 0 repeat-x;
+}
+
+@function pizzatime-pepperoni($color) {
+  @return (
+    radial-gradient($color 13px, transparent 13.5px) 0 0 / 110px 110px,
+    radial-gradient($color 9px, transparent 9.5px) 47px 61px / 110px 110px
+  );
+}
+
+$bl-theme-defs: map-merge(
+  $bl-theme-defs,
+  (
+    "pizzatime": (
+      "display": #{'"Shrikhand", "Cooper Black", Georgia, serif'},
+      "sans": #{'"Nunito Variable", "Arial Rounded MT Bold", system-ui, sans-serif'},
+      "faces": (
+        "shrikhand-latin-400-normal": (
+          "Shrikhand",
+          400 900,
+        ),
+        "nunito-latin-wght-normal": (
+          "Nunito Variable",
+          200 1000,
+        ),
+      ),
+      "radius": 1rem,
+      "border-width": 2px,
+      "edge-height": 2rem,
+      "light": (
+        "bg": #fff4dc,
+        "surface": #fbe5bd,
+        "sunken": #f3d49c,
+        "fg": #38180e,
+        "muted": #69402c,
+        "border": #d8ab6c,
+        "primary": #c4261a,
+        "secondary": #80511f,
+        "success": #3a671f,
+        "info": #285b76,
+        "warning": #f5ad1e,
+        "danger": #861238,
+        "light": #fffaf0,
+        "dark": #38180e,
+        "edge": pizzatime-drip(#c98a45, #c4261a, #ffc845),
+        "pattern": pizzatime-pepperoni(rgba(#c4261a, 0.09)),
+      ),
+      "dark": (
+        "bg": #11241a,
+        "surface": #193325,
+        "sunken": #254634,
+        "fg": #fbeed6,
+        "muted": #b9c9ae,
+        "border": #426650,
+        "primary": #ff6b4a,
+        "secondary": #dcaa6a,
+        "success": #92cc6c,
+        "info": #8cc0dc,
+        "warning": #ffc845,
+        "danger": #ff93ab,
+        "light": #fbeed6,
+        "dark": #07120c,
+        "edge": pizzatime-drip(#c98a45, #d8402a, #ffc845),
+        "pattern": pizzatime-pepperoni(rgba(#ff6b4a, 0.09)),
+      ),
+    ),
+  )
+);

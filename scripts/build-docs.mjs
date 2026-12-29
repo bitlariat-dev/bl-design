@@ -59,7 +59,7 @@ const THEMES = [
   { name: "lakehouse", label: "Lakehouse" },
   { name: "constructionzone", label: "Construction zone" },
   { name: "spreadsheet", label: "Spreadsheet" },
-  { name: "lunchtime", label: "Lunchtime" },
+  { name: "pizzatime", label: "Pizzatime" },
 ];
 
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));

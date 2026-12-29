@@ -34,7 +34,7 @@ See `docs/src/pages/customize/theming.html` for the full list of switches.
 
 ## Named themes
 
-`dist/bitlariat-themes.css` adds `kaiju`, `desert`, `lakehouse`, `constructionzone`, `spreadsheet` and `lunchtime`. Load it after the baseline, then set `data-bs-theme="kaiju-light"`, `-dark` or `-auto` on any element. Regions nest in any order. Theme fonts (OFL) are in `dist/fonts/` and load only when used.
+`dist/bitlariat-themes.css` adds `kaiju`, `desert`, `lakehouse`, `constructionzone`, `spreadsheet` and `pizzatime`. Load it after the baseline, then set `data-bs-theme="kaiju-light"`, `-dark` or `-auto` on any element. Regions nest in any order. Theme fonts (OFL) are in `dist/fonts/` and load only when used.
 
 ## Develop
 

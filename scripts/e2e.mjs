@@ -285,7 +285,7 @@ const nesting = () =>
       "color backgroundColor backgroundImage borderTopColor borderTopWidth borderLeftWidth borderTopLeftRadius boxShadow fontFamily fontSize fontWeight textTransform letterSpacing fontVariantNumeric textDecorationColor filter colorScheme".split(
         " ",
       );
-    const names = ["kaiju", "desert", "lakehouse", "constructionzone", "spreadsheet", "lunchtime"];
+    const names = ["kaiju", "desert", "lakehouse", "constructionzone", "spreadsheet", "pizzatime"];
     const all = names.flatMap((n) => [`${n}-light`, `${n}-dark`, `${n}-auto`]);
     // The baseline does not paint its own box, so it carries Bootstrap's classes
     const open = (t) => `<div data-bs-theme="${t}" class="bg-body text-body">`;
@@ -355,7 +355,7 @@ for (const name of [
   "lakehouse",
   "constructionzone",
   "spreadsheet",
-  "lunchtime",
+  "pizzatime",
 ]) {
   await page.setViewportSize({ width: 390, height: 900 });
   await page.goto(`${site}/${name}/themes/${name}.html`);
@@ -371,7 +371,7 @@ await page.emulateMedia({ reducedMotion: "no-preference" });
 console.log("theme pages");
 await page.emulateMedia({ reducedMotion: "reduce" });
 {
-  const names = ["kaiju", "desert", "lakehouse", "constructionzone", "spreadsheet", "lunchtime"];
+  const names = ["kaiju", "desert", "lakehouse", "constructionzone", "spreadsheet", "pizzatime"];
   const paint = (sel) =>
     page
       .locator(sel)
@@ -480,8 +480,8 @@ console.log("theme fade");
     const fp = await fade.newPage();
     await fp.goto(`http://localhost:${port}/kaiju/components/buttons.html`);
     await fp.click('button[popovertarget="docs-theme-menu"]');
-    await fp.click("#docs-theme-menu >> text=Lunchtime");
-    await fp.waitForURL("**/lunchtime/components/buttons.html");
+    await fp.click("#docs-theme-menu >> text=Pizzatime");
+    await fp.waitForURL("**/pizzatime/components/buttons.html");
     await fp.waitForFunction(() => "faded" in window);
     const faded = await fp.evaluate(() => window.faded);
     if (reducedMotion === "reduce") check("no fade with reduced motion", !faded);
