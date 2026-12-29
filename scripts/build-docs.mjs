@@ -286,6 +286,28 @@ const sectionOrder = [...SECTIONS, ...[...bySection.keys()].filter((s) => !SECTI
 const dir = (theme) => (theme ? `${theme}/` : "");
 const toRoot = (page, theme) => "../".repeat(page.depth + (theme ? 1 : 0));
 
+// Fetch a theme's fonts early, so the fade between themes lands on the real type
+const fontsOf = Object.fromEntries(
+  THEMES.map(({ name }) => {
+    if (!name) return [name, []];
+    const start = themesCss.indexOf(`[data-bs-theme^=${name}-]`);
+    const shape = themesCss.slice(start, themesCss.indexOf("}", start));
+    const faces = [
+      ...themesCss.matchAll(/font-family: "([^"]+)";[^}]*?url\("?fonts\/([\w-]+\.woff2)/g),
+    ];
+    return [name, faces.filter(([, family]) => shape.includes(`"${family}"`)).map((m) => m[2])];
+  }),
+);
+
+function preloads(page, theme, assets) {
+  return [...new Set([...fontsOf[theme], ...fontsOf[page.theme]])]
+    .map(
+      (f) =>
+        `<link rel="preload" href="${assets}/fonts/${f}" as="font" type="font/woff2" crossorigin>\n`,
+    )
+    .join("");
+}
+
 function themeMenu(page, theme, cls) {
   return THEMES.map((t) => {
     const href = `${toRoot(page, theme)}${dir(t.name)}${page.url}`;
@@ -333,7 +355,7 @@ function layout(page, content, theme) {
 <title>${escapeHtml(page.title)} · Bitlariat</title>
 <meta name="description" content="${escapeHtml(page.description)}">
 ${theme ? '<meta name="robots" content="noindex">\n' : ""}<link rel="icon" href="${assets}/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="${assets}/bitlariat.css">
+${preloads(page, theme, assets)}<link rel="stylesheet" href="${assets}/bitlariat.css">
 <link rel="stylesheet" href="${assets}/bitlariat-themes.css">
 <link rel="stylesheet" href="${assets}/docs.css">
 </head>

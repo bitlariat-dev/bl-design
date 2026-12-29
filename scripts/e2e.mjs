@@ -3,6 +3,7 @@
 // Every check proves a no-JS component works by clicking it, with the page's
 // own JavaScript disabled, so nothing can cheat.
 import { chromium } from "playwright-core";
+import { spawn } from "node:child_process";
 import { existsSync, mkdirSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -462,6 +463,33 @@ check(
   `${before} -> ${after}`,
 );
 await jsCtx.close();
+
+console.log("theme fade");
+{
+  // Transitions between documents need a real origin, so serve the docs
+  const port = 4197;
+  const server = spawn(process.execPath, [resolve(root, "scripts/serve-docs.mjs")], {
+    env: { ...process.env, PORT: port },
+  });
+  await new Promise((done) => server.stdout.once("data", done));
+  for (const reducedMotion of ["no-preference", "reduce"]) {
+    const fade = await browser.newContext({ reducedMotion });
+    await fade.addInitScript(() =>
+      addEventListener("pagereveal", (e) => (window.faded = Boolean(e.viewTransition))),
+    );
+    const fp = await fade.newPage();
+    await fp.goto(`http://localhost:${port}/kaiju/components/buttons.html`);
+    await fp.click('button[popovertarget="docs-theme-menu"]');
+    await fp.click("#docs-theme-menu >> text=Lunchtime");
+    await fp.waitForURL("**/lunchtime/components/buttons.html");
+    await fp.waitForFunction(() => "faded" in window);
+    const faded = await fp.evaluate(() => window.faded);
+    if (reducedMotion === "reduce") check("no fade with reduced motion", !faded);
+    else check("theme menu cross-fades", faded);
+    await fade.close();
+  }
+  server.kill();
+}
 
 console.log("popover hygiene");
 await page.goto(`${site}/components/popovers.html`);

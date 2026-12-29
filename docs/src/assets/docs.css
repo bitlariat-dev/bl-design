@@ -25,7 +25,20 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* The theme menu is a set of links to the same page in another theme. This
+     cross-fades the two documents; browsers without it just load the page. */
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.4s;
+    animation-timing-function: ease;
+  }
+
   .docs-body,
+  .docs-page,
   .docs-navbar,
   .docs-brand-logo {
     transition:
