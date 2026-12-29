@@ -367,6 +367,43 @@ for (const name of [
 await page.setViewportSize({ width: 1280, height: 900 });
 await page.emulateMedia({ reducedMotion: "no-preference" });
 
+console.log("theme pages");
+await page.emulateMedia({ reducedMotion: "reduce" });
+{
+  const names = ["kaiju", "desert", "lakehouse", "constructionzone", "spreadsheet", "lunchtime"];
+  const paint = (sel) =>
+    page
+      .locator(sel)
+      .first()
+      .evaluate((el) => {
+        const cs = getComputedStyle(el);
+        return [cs.backgroundColor, cs.color, cs.fontFamily].join(" ");
+      });
+  const wrong = [];
+  for (const colorScheme of ["light", "dark"]) {
+    await page.emulateMedia({ colorScheme });
+    const chrome = {};
+    const own = {};
+    for (const t of ["", ...names]) {
+      await page.goto(`${site}/${t && `${t}/`}index.html`);
+      chrome[t] = await paint(".docs-navbar");
+      own[t] = await paint("body");
+    }
+    for (const t of ["", ...names])
+      for (const n of names) {
+        await page.goto(`${site}/${t && `${t}/`}themes/${n}.html`);
+        if ((await paint(".docs-navbar")) !== chrome[t]) wrong.push(`${t} chrome on ${n}`);
+        if ((await paint(".docs-page")) !== own[n]) wrong.push(`${n} content in ${t}`);
+      }
+  }
+  check(
+    "content keeps its theme, chrome keeps the reader's, all pairs",
+    !wrong.length,
+    wrong.slice(0, 6).join("; "),
+  );
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "no-preference" });
+}
+
 console.log("focus");
 await page.goto(`${site}/components/buttons.html`);
 await page.keyboard.press("Tab");

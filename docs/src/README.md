@@ -17,8 +17,8 @@ order: 60
 -->
 ```
 
-Every page is built once per theme (`site/`, `site/kaiju/`, …). Add `theme: kaiju` to front matter for an
-explainer that is built only in its own theme.
+Every page is built once per theme (`site/`, `site/kaiju/`, …). Add `theme: kaiju` to front matter to
+nest a page's own content in that theme; the docs around it keep the theme the reader picked.
 
 Sections (in sidebar order): Getting started, Customize, Themes, Layout, Content, Forms, Components, Helpers,
 Utilities.

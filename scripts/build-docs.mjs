@@ -19,7 +19,9 @@
 // The docs are written once and built once per theme: `site/…` is the baseline
 // and `site/kaiju/…` is the same tree under data-bs-theme="kaiju-auto". A link is
 // all it takes to switch, so a choice survives navigation without a script.
-// Front matter `theme: kaiju` marks an explainer, built only in its own theme.
+// Front matter `theme: kaiju` nests the page's own content in that theme, while the
+// navbar, sidebar and footer around it stay in the theme the reader picked.
+// `href="@root/…"` links from the top of the site, to reach another theme's tree.
 
 import {
   readdirSync,
@@ -256,7 +258,7 @@ const pages = walk(pagesDir).map((file) => {
   return {
     file,
     slug,
-    theme, // set on explainers only
+    theme, // set on theme pages only
     url: `${slug}.html`,
     depth: slug.split("/").length - 1,
     title: meta.title,
@@ -283,26 +285,17 @@ const sectionOrder = [...SECTIONS, ...[...bySection.keys()].filter((s) => !SECTI
 // Path from a page in one theme's tree to a page in another's (or an asset)
 const dir = (theme) => (theme ? `${theme}/` : "");
 const toRoot = (page, theme) => "../".repeat(page.depth + (theme ? 1 : 0));
-const linkTo = (from, theme, to) =>
-  to.theme && to.theme !== theme
-    ? `${toRoot(from, theme)}${dir(to.theme)}${to.url}`
-    : `${"../".repeat(from.depth)}${to.url}`;
-
-// Same page in another theme. An explainer leads to the other theme's explainer.
-function counterpart(page, theme) {
-  if (!page.theme) return page;
-  return pages.find((p) => (theme ? p.theme === theme : p.slug === "themes/overview"));
-}
 
 function themeMenu(page, theme, cls) {
   return THEMES.map((t) => {
-    const href = `${toRoot(page, theme)}${dir(t.name)}${counterpart(page, t.name).url}`;
+    const href = `${toRoot(page, theme)}${dir(t.name)}${page.url}`;
     const on = t.name === theme;
     return `<li><a class="${cls}${on ? " active" : ""}" href="${href}"${on ? ' aria-current="true"' : ""}>${t.label}</a></li>`;
   }).join("");
 }
 
-function sidebar(current, theme) {
+function sidebar(current) {
+  const prefix = "../".repeat(current.depth);
   return sectionOrder
     .filter((s) => bySection.has(s))
     .map((s) => {
@@ -310,7 +303,7 @@ function sidebar(current, theme) {
         .get(s)
         .map(
           (p) =>
-            `<li class="nav-item"><a class="nav-link${p === current ? " active" : ""}" href="${linkTo(current, theme, p)}"${
+            `<li class="nav-item"><a class="nav-link${p === current ? " active" : ""}" href="${prefix}${p.url}"${
               p === current ? ' aria-current="page"' : ""
             }>${p.title}</a></li>`,
         )
@@ -339,7 +332,7 @@ function layout(page, content, theme) {
 <meta name="color-scheme" content="light dark">
 <title>${escapeHtml(page.title)} · Bitlariat</title>
 <meta name="description" content="${escapeHtml(page.description)}">
-${theme && !page.theme ? '<meta name="robots" content="noindex">\n' : ""}<link rel="icon" href="${assets}/favicon.svg" type="image/svg+xml">
+${theme ? '<meta name="robots" content="noindex">\n' : ""}<link rel="icon" href="${assets}/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${assets}/bitlariat.css">
 <link rel="stylesheet" href="${assets}/bitlariat-themes.css">
 <link rel="stylesheet" href="${assets}/docs.css">
@@ -383,13 +376,15 @@ ${theme && !page.theme ? '<meta name="robots" content="noindex">\n' : ""}<link r
     </div>
     <div class="offcanvas-body">
       <details class="docs-sidebar-group d-lg-none"><summary class="docs-sidebar-heading">Theme: ${label}</summary><ul class="nav flex-column">${themeMenu(page, theme, "nav-link")}</ul></details>
-      <nav class="docs-sidebar-nav">${sidebar(page, theme)}</nav>
+      <nav class="docs-sidebar-nav">${sidebar(page)}</nav>
     </div>
   </aside>
   <main class="docs-main" id="docs-main">
+    <div class="docs-page"${page.theme ? ` data-bs-theme="${page.theme}-auto"` : ""}>
     ${header}
     <div class="docs-content">
     ${content}
+    </div>
     </div>
     <footer class="docs-footer">
       <p>Bitlariat v${pkg.version} on Bootstrap ${bsVersion}. No JavaScript on this page. Every interactive demo is native HTML and CSS.</p>
@@ -418,13 +413,8 @@ for (const page of pages) {
   let content = renderBlocks(page.body);
   content = content.replace(/<x-toc><\/x-toc>/g, toc(content));
   for (const { name: theme } of THEMES) {
-    if (page.theme && page.theme !== theme) continue;
-    // Prose links to an explainer always lead to the one built in its own theme
     const body = content
-      .replace(/href="(?:(?:\.\.\/)*themes\/)?(\w+)\.html/g, (all, name) => {
-        const target = pages.find((p) => p.theme === name);
-        return target ? `href="${linkTo(page, theme, target)}` : all;
-      })
+      .replaceAll('href="@root/', `href="${toRoot(page, theme)}`)
       .replace(/(href|src)="(?:\.\.\/)*assets\//g, `$1="${toRoot(page, theme)}assets/`);
     const out = join(outDir, dir(theme), page.url);
     mkdirSync(dirname(out), { recursive: true });
@@ -436,13 +426,7 @@ for (const page of pages) {
 writeFileSync(
   join(outDir, "pages.json"),
   JSON.stringify(
-    pages.map(({ slug, url, title, section, order, theme }) => ({
-      slug,
-      url: `${dir(theme)}${url}`,
-      title,
-      section,
-      order,
-    })),
+    pages.map(({ slug, url, title, section, order }) => ({ slug, url, title, section, order })),
     null,
     2,
   ),

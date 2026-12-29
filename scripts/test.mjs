@@ -363,9 +363,7 @@ const required = [
 ];
 check(
   "every page is built in every theme",
-  pages
-    .filter((p) => !names.some((n) => p.slug === `themes/${n}`))
-    .every((p) => names.every((n) => existsSync(join(site, n, p.url)))),
+  pages.every((p) => names.every((n) => existsSync(join(site, n, p.url)))),
 );
 const slugs = new Set(pages.map((p) => p.slug));
 const missing = required.filter((s) => !slugs.has(s));

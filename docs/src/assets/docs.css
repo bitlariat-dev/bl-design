@@ -112,13 +112,28 @@
 }
 
 .docs-main {
+  --docs-gutter: var(--space-3);
+
   min-width: 0;
-  padding: var(--space-4) var(--space-3) var(--space-5);
+  padding-bottom: var(--space-5);
+}
+
+/* The page's own content. Theme pages set data-bs-theme here, so it fills the column. */
+.docs-page {
+  padding: var(--space-4) var(--docs-gutter) 0;
+}
+
+.docs-page[data-bs-theme] {
+  padding-bottom: var(--space-5);
 }
 
 @media (min-width: 992px) {
   .docs-main {
-    padding: var(--space-5);
+    --docs-gutter: var(--space-5);
+  }
+
+  .docs-page {
+    padding-top: var(--space-5);
   }
 }
 
@@ -370,7 +385,7 @@
 .docs-footer {
   max-width: 62rem;
   padding-top: var(--space-4);
-  margin-top: var(--space-5);
+  margin: var(--space-5) var(--docs-gutter) 0;
   font-size: var(--font-size-sm);
   color: var(--color-fg-muted);
   border-top: 1px solid var(--color-border);
