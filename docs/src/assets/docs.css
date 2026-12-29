@@ -20,21 +20,18 @@
   gap: var(--space-2);
 }
 
-.docs-brand-mark :first-child {
-  fill: var(--color-accent);
+.docs-brand-logo {
+  display: block;
 }
 
-.docs-brand-mark :last-child {
-  fill: none;
-  stroke: var(--color-accent-fg);
-  stroke-width: 3;
-}
-
-.docs-brand-text {
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: 0.02em;
-  color: var(--bs-emphasis-color);
+@media (prefers-reduced-motion: no-preference) {
+  .docs-body,
+  .docs-navbar,
+  .docs-brand-logo {
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
 }
 
 .docs-layout {

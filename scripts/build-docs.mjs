@@ -273,7 +273,7 @@ function layout(page, content) {
 <a class="visually-hidden-focusable" href="#docs-main">Skip to main content</a>
 <nav class="navbar navbar-expand-lg docs-navbar bg-body border-bottom" aria-label="Site">
   <div class="container-fluid">
-    <a class="navbar-brand" href="${prefix}index.html"><svg class="docs-brand-mark" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><rect width="32" height="32"/><rect x="8" y="8" width="16" height="16"/></svg> <span class="docs-brand-text">Bitlariat</span></a>
+    <a class="navbar-brand" href="${prefix}index.html"><svg class="docs-brand-logo" viewBox="0 0 24 5" width="96" height="20" role="img" aria-label="Bitlariat"><path fill="currentColor" fill-rule="evenodd" d="M0 0h2.5l.5.5V2l-.5.5.5.5v1.5l-.5.5H0zM1 1v1h1V1zM1 3v1h1V3zM3.5 2h1v3h-1zM6 1h1v1h1v1h-1v1h1v1H6.5l-.5-.5V3h-1V2h1zM8.5 0h1v5h-1zM10.5 2H13V5H10.5l-.5-.5v-2zM11 3v1h1V3zM13.5 2h2v1h-1v2h-1zM16 2h1v3h-1zM18 2H20.5V5H18l-.5-.5v-2zM18.5 3v1h1V3zM22 1h1v1h1v1h-1v1h1v1H22.5l-.5-.5V3h-1V2h1z"/><path fill="#767676" d="M3.5 0h1v1h-1zM16 0h1v1h-1z"/></svg></a>
     <div class="d-flex align-items-center gap-3 ms-auto order-lg-last">
       <fieldset class="color-mode-toggle btn-group btn-group-sm" aria-label="Color mode">
         <legend class="visually-hidden">Color mode</legend>
