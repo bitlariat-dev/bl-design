@@ -1,0 +1,32 @@
+/*!
+ * Bitlariat named themes. Load after bitlariat.css.
+ * <html data-bs-theme="kaiju-auto">, or -light / -dark on any element.
+ */
+
+// Compile a subset with `$bl-themes: (kaiju, desert);` before the import.
+
+// 1. Configuration only: the same variables as `bitlariat.scss`, no rules
+@import "bootstrap/scss/functions";
+@import "palette";
+@import "variables";
+@import "variables-dark";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "maps";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "mixins";
+@import "schemes";
+
+// 2. Theme definitions
+$bl-theme-defs: () !default;
+
+@import "themes/kaiju";
+@import "themes/desert";
+@import "themes/lakehouse";
+@import "themes/constructionzone";
+@import "themes/spreadsheet";
+@import "themes/lunchtime";
+
+// 3. Output
+@import "themes/engine";

@@ -1,0 +1,65 @@
+<!--
+title: Lakehouse
+description: Fog on the water by day, cedar walls and lamplight once you come inside.
+section: Themes
+order: 4
+theme: lakehouse
+-->
+<div class="docs-scene theme-pattern">
+  <p class="docs-eyebrow">On the fridge</p>
+  <h2 class="display-4" id="scene">Opening weekend</h2>
+  <p class="lead">The dock goes in first. Coffee is above the sink.</p>
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="form-check"><input class="form-check-input" type="checkbox" id="lh-1" checked><label class="form-check-label" for="lh-1">Turn the water back on</label></div>
+      <div class="form-check"><input class="form-check-input" type="checkbox" id="lh-2" checked><label class="form-check-label" for="lh-2">Sweep out the boathouse</label></div>
+      <div class="form-check"><input class="form-check-input" type="checkbox" id="lh-3"><label class="form-check-label" for="lh-3">Patch the green canoe</label></div>
+      <div class="form-check"><input class="form-check-input" type="checkbox" id="lh-4"><label class="form-check-label" for="lh-4">Find out what lives in the shed</label></div>
+    </div>
+    <div class="col-md-6">
+      <ul class="list-group">
+        <li class="list-group-item d-flex justify-content-between align-items-center">Bunk room <span class="badge text-bg-secondary">4 beds</span></li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">Loft <span class="badge text-bg-secondary">2 beds</span></li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">Porch swing <span class="badge text-bg-warning">Taken</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="mt-4"><button type="button" class="btn btn-primary">Claim a bed</button> <button type="button" class="btn btn-outline-primary">Bring something</button></div>
+</div>
+
+<h2 id="palette">Palette</h2>
+<p>Light mode is outdoors: lake blue, pine and canoe red under a pale sky. Dark mode is indoors, so the ground is cedar brown and the primary is a lamp.</p>
+<x-palette theme="lakehouse"></x-palette>
+
+<h2 id="modes">Light and dark</h2>
+<p>The same markup in both modes, pinned with <code>data-bs-theme</code>.</p>
+<x-modes theme="lakehouse">
+<h3 class="h4">Saturday on the water</h3>
+<p>Calm until eleven, then a breeze from the west. <a href="#modes">Forecast</a>.</p>
+<div class="d-flex flex-wrap gap-2 mb-3">
+<button type="button" class="btn btn-primary">Take the canoe</button>
+<button type="button" class="btn btn-outline-secondary">Stay in</button>
+<button type="button" class="btn btn-danger">Call for a tow</button>
+</div>
+<label class="form-label" for="lakehouse-{mode}-select">Life jacket size</label>
+<select class="form-select mb-3" id="lakehouse-{mode}-select"><option>Medium</option><option>Large</option></select>
+<div class="form-check form-switch mb-3">
+<input class="form-check-input" type="checkbox" role="switch" id="lakehouse-{mode}-switch" checked>
+<label class="form-check-label" for="lakehouse-{mode}-switch">Leave the porch light on</label>
+</div>
+<div class="alert alert-success">The dock is in.</div>
+<div class="alert alert-warning">Low on firewood.</div>
+<div class="alert alert-danger">Do not use the old ladder.</div>
+</x-modes>
+
+<h2 id="details">Type, corners and edge</h2>
+<p>Headings are set in Zilla Slab, sturdy enough for a painted sign. Body text stays in the system font. Corners are 0.375rem, like sanded boards. The edge is the stripe on a camp blanket, and the pattern is shiplap.</p>
+<div class="theme-edge my-4" aria-hidden="true"></div>
+
+<h2 id="use">Use it</h2>
+<x-code lang="html">
+<html data-bs-theme="lakehouse-auto">
+
+<section data-bs-theme="lakehouse-dark">...</section>
+</x-code>
+<p>See <a href="overview.html">Named themes</a> for setup and nesting. Every page of the docs is available in this theme: start with <a href="../components/buttons.html">buttons</a>, <a href="../forms/overview.html">forms</a> or <a href="../content/typography.html">typography</a>.</p>

@@ -153,11 +153,13 @@ $bl-enable-icons: false;
 @import "bootstrap/scss/maps";
 @import "bootstrap/scss/mixins";
 @import "@bitlariat/bootstrap/scss/mixins";
+@import "@bitlariat/bootstrap/scss/schemes";
 @import "bootstrap/scss/utilities";
 @import "@bitlariat/bootstrap/scss/utilities";
 
 @import "bootstrap/scss/root";
 @import "@bitlariat/bootstrap/scss/tokens";
+$bl-color-mode-mute: true;   // components/themed replaces these dark rules
 @import "bootstrap/scss/reboot";
 @import "bootstrap/scss/type";
 @import "bootstrap/scss/containers";
@@ -169,7 +171,9 @@ $bl-enable-icons: false;
 @import "bootstrap/scss/close";
 @import "bootstrap/scss/modal";
 @import "bootstrap/scss/helpers";
+$bl-color-mode-mute: false;
 
+@import "@bitlariat/bootstrap/scss/components/themed";
 @import "@bitlariat/bootstrap/scss/components/forms";
 @import "@bitlariat/bootstrap/scss/components/modal";
 
@@ -179,8 +183,8 @@ $bl-enable-icons: false;
 <p>
   Each file under <code>scss/components/</code> needs the matching Bootstrap partial. The popover component
   <code>@extend</code>s Bootstrap's <code>.bs-popover-*</code> classes, so keep <code>bootstrap/scss/popover</code>
-  with <code>components/popover</code>. <code>_tokens.scss</code> always emits dark-mode rules for <code>.btn-primary</code>, form checks, pills,
-  pagination and a few other components, even if you drop their partials. They add a few hundred bytes.
+  with <code>components/popover</code>. <code>components/themed</code> is required: it points buttons, form
+  checks and other components at the current region's colors.
 </p>
 
 <h2 id="build-script">Build script</h2>

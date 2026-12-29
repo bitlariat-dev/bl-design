@@ -1,0 +1,59 @@
+// Kaiju: a monster-movie poster. Harbor haze and poster red by day; by night
+// the lights are out and the red glows.
+
+$_kaiju-spines: "<path d='M0 24v-2q7-2 8-10l3 3q5-5 7-15l5 9 3-3q1 8 8 13l5-9 2 3 4-6 4 9 3-2q2 5 6 6l4-6 3 5q3-6 3-15l5 9 4-4q0 7 6 11 6-1 13 2v2z'/>";
+
+$bl-theme-defs: map-merge(
+  $bl-theme-defs,
+  (
+    "kaiju": (
+      "display": #{'"Dela Gothic One", Impact, "Arial Black", sans-serif'},
+      "faces": (
+        "dela-gothic-one-latin-400-normal": (
+          "Dela Gothic One",
+          400 900,
+        ),
+      ),
+      "radius": 0,
+      "border-width": 2px,
+      "heading-spacing": -0.01em,
+      "edge-height": 1.5rem,
+      "light": (
+        "bg": #dfe9e6,
+        "surface": #d0deda,
+        "sunken": #bccfca,
+        "fg": #10211f,
+        "muted": #3b524f,
+        "border": #8fa9a3,
+        "primary": #b3200e,
+        "secondary": #35605c,
+        "success": #1c6b3a,
+        "info": #0b5f8a,
+        "warning": #f2b90f,
+        "danger": #9c1048,
+        "light": #f3f8f6,
+        "dark": #10211f,
+        "edge": bl-mask-tile($_kaiju-spines, 96, 24, #10211f),
+        "pattern": radial-gradient(rgba(#10211f, 0.13) 1px, transparent 1.5px) 0 0 / 7px 7px,
+      ),
+      "dark": (
+        "bg": #071417,
+        "surface": #0e2226,
+        "sunken": #16343a,
+        "fg": #d8ebe6,
+        "muted": #92b3ae,
+        "border": #2b4f54,
+        "primary": #ff5a36,
+        "secondary": #7fb3ae,
+        "success": #3fae6a,
+        "info": #3db8d9,
+        "warning": #ffcf33,
+        "danger": #ff5c93,
+        "light": #d8ebe6,
+        "dark": #020a0c,
+        "edge": bl-mask-tile($_kaiju-spines, 96, 24, #ff5a36),
+        "pattern": radial-gradient(rgba(#3db8d9, 0.16) 1px, transparent 1.5px) 0 0 / 7px 7px,
+      ),
+    ),
+  )
+);

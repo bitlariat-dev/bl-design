@@ -32,12 +32,16 @@ $bl-theme-colors: ("brand": #e10600);
 
 See `docs/src/pages/customize/theming.html` for the full list of switches.
 
+## Named themes
+
+`dist/bitlariat-themes.css` adds `kaiju`, `desert`, `lakehouse`, `constructionzone`, `spreadsheet` and `lunchtime`. Load it after the baseline, then set `data-bs-theme="kaiju-light"`, `-dark` or `-auto` on any element. Regions nest in any order. Theme fonts (OFL) are in `dist/fonts/` and load only when used.
+
 ## Develop
 
 ```bash
 npm install
 npm run build      # dist/bitlariat.css, .min.css, and docs/site/
-npm run serve      # docs at http://localhost:4173/
+npm run serve      # docs (one copy per theme) at http://localhost:4173/
 npm test           # CSS, contrast, upstream-compat and docs checks
 npm run e2e        # clicks every no-JS component in headless Chrome, plus Bootstrap JS compat
 npm run check      # format, lint, build, test, e2e
@@ -49,6 +53,8 @@ npm run check      # format, lint, build, test, e2e
 - `scss/_palette.scss`, `_variables.scss`, `_variables-dark.scss` hold the defaults.
 - `scss/_maps.scss` is the `$bl-theme-colors` extension point.
 - `scss/_tokens.scss` emits the `--color-*`, `--space-*`, `--radius-*` token layer and the dark-mode primary flip.
+- `scss/_schemes.scss` and `scss/components/_themed.scss` move component colours into variables, so nested `data-bs-theme` regions work.
+- `scss/bitlariat-themes.scss` and `scss/themes/` are the named themes.
 - `scss/components/` replaces each Bootstrap JS plugin with CSS.
 - `scss/_icons.scss` and `scss/_a11y.scss` are the generic icon set and the accessibility layer.
 - `docs/src/` is the docs source. `docs/src/README.md` explains the page format.

@@ -8,13 +8,24 @@
 $bl-color-mode-auto: true !default; // follow `prefers-color-scheme`
 $bl-color-mode-toggle: true !default; // honour `.color-mode-check` radios
 $bl-color-mode-dark: ':root:has(.color-mode-check[value="dark"]:checked)' !default;
+// A root pinned to a named theme (`kaiju-dark`, `tokyonight-light`: anything with
+// a dash) owns its colours, so the baseline's own dark rules leave it alone.
+$bl-color-mode-not-named: ':not([data-bs-theme*="-"])' !default;
 $bl-color-mode-not-light: ':not(:has(.color-mode-check[value="light"]:checked))' !default;
 
+// Bootstrap's components carry a few dark rules as descendant selectors
+// (`[data-bs-theme="dark"] .accordion-button`). Those pick the wrong mode once
+// regions nest, so `bitlariat.scss` mutes them during the upstream imports and
+// `components/_themed.scss` reads a variable instead. Root blocks still emit.
+$bl-color-mode-mute: false;
+
 @mixin color-mode($mode: light, $root: false) {
-  @if $mode == dark {
+  @if $bl-color-mode-mute and not $root {
+    // muted, see above
+  } @else if $mode == dark {
     @if $bl-color-mode-toggle {
       [data-bs-theme="dark"],
-      #{$bl-color-mode-dark} {
+      #{$bl-color-mode-dark}#{$bl-color-mode-not-named} {
         @content;
       }
     } @else {
@@ -27,7 +38,7 @@ $bl-color-mode-not-light: ':not(:has(.color-mode-check[value="light"]:checked))'
       @media (prefers-color-scheme: dark) {
         :root:not(
             [data-bs-theme="light"]
-          )#{if($bl-color-mode-toggle, $bl-color-mode-not-light, "")} {
+          )#{$bl-color-mode-not-named}#{if($bl-color-mode-toggle, $bl-color-mode-not-light, "")} {
           @content;
         }
       }

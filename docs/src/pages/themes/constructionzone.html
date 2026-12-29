@@ -1,0 +1,61 @@
+<!--
+title: Construction zone
+description: Cone orange on concrete, stencilled headings and hazard tape. Wear a hat.
+section: Themes
+order: 5
+theme: constructionzone
+-->
+<div class="docs-scene theme-pattern">
+  <p class="docs-eyebrow">Site board, lot 14</p>
+  <h2 class="display-4" id="scene">Hard hats past this point</h2>
+  <p class="lead">Crane lifts from 07:00. Use the north gate.</p>
+  <div class="table-responsive"><table class="table align-middle">
+    <thead><tr><th scope="col">Job</th><th scope="col">Crew</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+      <tr><td>Pour footing C</td><td>Concrete</td><td><span class="badge text-bg-success">Done</span></td></tr>
+      <tr><td>Frame second floor</td><td>Carpentry</td><td><span class="badge text-bg-primary">Today</span></td></tr>
+      <tr><td>Run conduit</td><td>Electrical</td><td><span class="badge text-bg-warning">Waiting on frame</span></td></tr>
+      <tr><td>Stairwell B</td><td>Everyone</td><td><span class="badge text-bg-danger">Closed</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="progress my-4" role="progressbar" aria-label="Project progress" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" style="height: 1.5rem"><div class="progress-bar progress-bar-striped" style="width: 45%">45%</div></div>
+  <button type="button" class="btn btn-primary btn-lg">Sign in to site</button>
+  <button type="button" class="btn btn-dark btn-lg">Report a hazard</button>
+</div>
+
+<h2 id="palette">Palette</h2>
+<p>Orange is a fill with black text on it, the way it is on a sign. As a link or an outline it darkens until it reads on concrete. Yellow, blue and red keep their safety-sign meanings: caution, instruction, stop.</p>
+<x-palette theme="constructionzone"></x-palette>
+
+<h2 id="modes">Light and dark</h2>
+<p>The same markup in both modes, pinned with <code>data-bs-theme</code>.</p>
+<x-modes theme="constructionzone">
+<h3 class="h4">Lane closed ahead</h3>
+<p>Merge left before the cones. <a href="#modes">Detour map</a>.</p>
+<div class="d-flex flex-wrap gap-2 mb-3">
+<button type="button" class="btn btn-primary">Acknowledge</button>
+<button type="button" class="btn btn-outline-secondary">Snooze</button>
+<button type="button" class="btn btn-danger">Stop work</button>
+</div>
+<label class="form-label" for="constructionzone-{mode}-select">Shift</label>
+<select class="form-select mb-3" id="constructionzone-{mode}-select"><option>Day</option><option>Night</option></select>
+<div class="form-check form-switch mb-3">
+<input class="form-check-input" type="checkbox" role="switch" id="constructionzone-{mode}-switch" checked>
+<label class="form-check-label" for="constructionzone-{mode}-switch">Reversing alarm</label>
+</div>
+<div class="alert alert-success">Inspection passed.</div>
+<div class="alert alert-warning">Wet concrete.</div>
+<div class="alert alert-danger">Overhead load. Keep clear.</div>
+</x-modes>
+
+<h2 id="details">Type, corners and edge</h2>
+<p>Headings are capitals in Saira Stencil One. Body text is Overpass, based on highway sign lettering. Borders are 2px and corners are 0.25rem, like sheet metal. The edge is hazard tape. The pattern is the joint lines in a slab.</p>
+<div class="theme-edge my-4" aria-hidden="true"></div>
+
+<h2 id="use">Use it</h2>
+<x-code lang="html">
+<html data-bs-theme="constructionzone-auto">
+
+<section data-bs-theme="constructionzone-dark">...</section>
+</x-code>
+<p>See <a href="overview.html">Named themes</a> for setup and nesting. Every page of the docs is available in this theme: start with <a href="../components/buttons.html">buttons</a>, <a href="../forms/overview.html">forms</a> or <a href="../content/typography.html">typography</a>.</p>

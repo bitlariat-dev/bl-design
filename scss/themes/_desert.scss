@@ -1,0 +1,88 @@
+// Desert: sandstone and prickly pear at noon, a violet sky after sundown.
+// The edge is a cut through the mesa.
+
+@function desert-strata($bands...) {
+  $stops: ();
+  $y: 0%;
+
+  @each $color, $height in $bands {
+    $stops: append($stops, $color $y ($y + $height), comma);
+    $y: $y + $height;
+  }
+
+  @return linear-gradient(to bottom, $stops);
+}
+
+$bl-theme-defs: map-merge(
+  $bl-theme-defs,
+  (
+    "desert": (
+      "display": #{'"National Park Variable", "Trebuchet MS", sans-serif'},
+      "faces": (
+        "national-park-latin-wght-normal": (
+          "National Park Variable",
+          200 800,
+        ),
+      ),
+      "radius": 0.75rem,
+      "edge-height": 1.25rem,
+      "light": (
+        "bg": #f4e2d0,
+        "surface": #edd4bc,
+        "sunken": #e2c3a4,
+        "fg": #3a1d1c,
+        "muted": #68412f,
+        "border": #cda584,
+        "primary": #a31f5b,
+        "secondary": #5a6839,
+        "success": #3b6727,
+        "info": #1b6170,
+        "warning": #e79a1c,
+        "danger": #a82c14,
+        "light": #fbf1e6,
+        "dark": #3a1d1c,
+        "edge": desert-strata(
+            #e8a55c 22%,
+            #cf6f3c 18%,
+            #f0c79a 8%,
+            #b04a30 24%,
+            #7f2f33 16%,
+            #5a6839 12%
+          ),
+        "pattern": repeating-linear-gradient(
+            176deg,
+            rgba(#b04a30, 0.09) 0 1px,
+            transparent 1px 14px
+          ),
+      ),
+      "dark": (
+        "bg": #161333,
+        "surface": #211c45,
+        "sunken": #312a5e,
+        "fg": #f4e4dc,
+        "muted": #b9accb,
+        "border": #4a4178,
+        "primary": #ff86a8,
+        "secondary": #a3b07c,
+        "success": #86bf6b,
+        "info": #5cc0c7,
+        "warning": #ffb84d,
+        "danger": #ff7a5c,
+        "light": #f4e4dc,
+        "dark": #0a081c,
+        "edge": desert-strata(
+            #4a3a8c 20%,
+            #8a4a92 18%,
+            #d95f7f 18%,
+            #ff9457 18%,
+            #3a1d3c 12%,
+            #0a081c 14%
+          ),
+        "pattern": (
+          radial-gradient(rgba(#f4e4dc, 0.5) 0.75px, transparent 1.25px) 0 0 / 71px 71px,
+          radial-gradient(rgba(#f4e4dc, 0.3) 0.75px, transparent 1.25px) 23px 41px / 47px 47px,
+        ),
+      ),
+    ),
+  )
+);

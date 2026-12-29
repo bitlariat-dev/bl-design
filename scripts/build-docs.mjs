@@ -13,6 +13,13 @@
 //   <x-code [lang="html|scss|css|bash"]>…</x-code>       source only
 //   <x-callout [type="info|warning|danger"]>…</x-callout>
 //   <x-toc></x-toc>                                      "On this page" list from <h2 id>
+//   <x-palette theme="kaiju"></x-palette>                swatches read from the compiled CSS
+//   <x-modes theme="kaiju">…</x-modes>                   one sample, light and dark side by side
+//
+// The docs are written once and built once per theme: `site/…` is the baseline
+// and `site/kaiju/…` is the same tree under data-bs-theme="kaiju-auto". A link is
+// all it takes to switch, so a choice survives navigation without a script.
+// Front matter `theme: kaiju` marks an explainer, built only in its own theme.
 
 import {
   readdirSync,
@@ -34,12 +41,23 @@ const outDir = join(root, "docs/site");
 const SECTIONS = [
   "Getting started",
   "Customize",
+  "Themes",
   "Layout",
   "Content",
   "Forms",
   "Components",
   "Helpers",
   "Utilities",
+];
+
+const THEMES = [
+  { name: "", label: "Baseline" },
+  { name: "kaiju", label: "Kaiju" },
+  { name: "desert", label: "Desert" },
+  { name: "lakehouse", label: "Lakehouse" },
+  { name: "constructionzone", label: "Construction zone" },
+  { name: "spreadsheet", label: "Spreadsheet" },
+  { name: "lunchtime", label: "Lunchtime" },
 ];
 
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
@@ -153,7 +171,38 @@ function renderBlocks(html) {
     return `<div class="docs-callout docs-callout-${type}">${dedent(body)}</div>`;
   });
 
+  html = html.replace(/<x-palette([^>]*)><\/x-palette>/g, (_, a) => palette(parseAttrs(a).theme));
+
+  html = html.replace(/<x-modes([^>]*)>([\s\S]*?)<\/x-modes>/g, (_, attrStr, body) => {
+    const { theme } = parseAttrs(attrStr);
+    const pane = (mode) =>
+      `<div class="docs-mode theme-pattern" data-bs-theme="${theme}-${mode}"><p class="docs-eyebrow">${theme}-${mode}</p>${dedent(body).replaceAll("{mode}", mode)}</div>`;
+    return `<div class="docs-modes">${pane("light")}${pane("dark")}</div>`;
+  });
+
   return html;
+}
+
+const themesCss = readFileSync(join(root, "dist/bitlariat-themes.css"), "utf8");
+
+function palette(theme) {
+  const swatches = ["body-bg", "tertiary-bg", "body-color", "primary", "secondary"];
+  swatches.push("success", "info", "warning", "danger");
+  const block = (mode) => {
+    const start = themesCss.indexOf(`[data-bs-theme=${theme}-${mode}]`);
+    return themesCss.slice(start, themesCss.indexOf("}", start));
+  };
+  const column = (mode) => {
+    const css = block(mode);
+    const items = swatches
+      .map((name) => {
+        const value = css.match(new RegExp(`--bs-${name}: ([^;]+);`))[1];
+        return `<li class="docs-swatch"><span class="docs-swatch-chip" style="background-color: var(--bs-${name})"></span><span><code>--bs-${name}</code><br><small>${value}</small></span></li>`;
+      })
+      .join("");
+    return `<div class="docs-mode" data-bs-theme="${theme}-${mode}"><p class="docs-eyebrow">${theme}-${mode}</p><ul class="list-unstyled mb-0">${items}</ul></div>`;
+  };
+  return `<div class="docs-modes">${column("light")}${column("dark")}</div>`;
 }
 
 function parseFrontMatter(src) {
@@ -203,10 +252,12 @@ const pages = walk(pagesDir).map((file) => {
   const { meta, body } = parseFrontMatter(raw);
   const slug = slugFromPath(file);
   if (!meta.title) throw new Error(`Missing title in ${file}`);
+  const theme = meta.theme || "";
   return {
     file,
     slug,
-    url: slug === "index" ? "index.html" : `${slug}.html`,
+    theme, // set on explainers only
+    url: `${slug}.html`,
     depth: slug.split("/").length - 1,
     title: meta.title,
     description: meta.description || "",
@@ -229,8 +280,29 @@ const sectionOrder = [...SECTIONS, ...[...bySection.keys()].filter((s) => !SECTI
 
 // ---------- layout -----------------------------------------------------------
 
-function sidebar(current) {
-  const prefix = "../".repeat(current.depth);
+// Path from a page in one theme's tree to a page in another's (or an asset)
+const dir = (theme) => (theme ? `${theme}/` : "");
+const toRoot = (page, theme) => "../".repeat(page.depth + (theme ? 1 : 0));
+const linkTo = (from, theme, to) =>
+  to.theme && to.theme !== theme
+    ? `${toRoot(from, theme)}${dir(to.theme)}${to.url}`
+    : `${"../".repeat(from.depth)}${to.url}`;
+
+// Same page in another theme. An explainer leads to the other theme's explainer.
+function counterpart(page, theme) {
+  if (!page.theme) return page;
+  return pages.find((p) => (theme ? p.theme === theme : p.slug === "themes/overview"));
+}
+
+function themeMenu(page, theme, cls) {
+  return THEMES.map((t) => {
+    const href = `${toRoot(page, theme)}${dir(t.name)}${counterpart(page, t.name).url}`;
+    const on = t.name === theme;
+    return `<li><a class="${cls}${on ? " active" : ""}" href="${href}"${on ? ' aria-current="true"' : ""}>${t.label}</a></li>`;
+  }).join("");
+}
+
+function sidebar(current, theme) {
   return sectionOrder
     .filter((s) => bySection.has(s))
     .map((s) => {
@@ -238,7 +310,7 @@ function sidebar(current) {
         .get(s)
         .map(
           (p) =>
-            `<li class="nav-item"><a class="nav-link${p === current ? " active" : ""}" href="${prefix}${p.url}"${
+            `<li class="nav-item"><a class="nav-link${p === current ? " active" : ""}" href="${linkTo(current, theme, p)}"${
               p === current ? ' aria-current="page"' : ""
             }>${p.title}</a></li>`,
         )
@@ -249,25 +321,28 @@ function sidebar(current) {
     .join("");
 }
 
-function layout(page, content) {
-  const prefix = "../".repeat(page.depth);
+function layout(page, content, theme) {
+  const prefix = "../".repeat(page.depth); // this theme's tree
+  const assets = `${toRoot(page, theme)}assets`;
+  const label = THEMES.find((t) => t.name === theme).label;
   const isHome = page.slug === "index";
   const header = isHome
     ? ""
     : `<header class="docs-page-header"><p class="docs-eyebrow">${page.section}</p><h1 class="docs-title">${page.title}</h1>${
         page.description ? `<p class="lead">${escapeHtml(page.description)}</p>` : ""
-      }</header>`;
+      }</header><div class="theme-edge docs-edge" aria-hidden="true"></div>`;
   return `<!doctype html>
-<html lang="en">
+<html lang="en"${theme ? ` data-bs-theme="${theme}-auto"` : ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>${escapeHtml(page.title)} · Bitlariat</title>
 <meta name="description" content="${escapeHtml(page.description)}">
-<link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="${prefix}assets/bitlariat.css">
-<link rel="stylesheet" href="${prefix}assets/docs.css">
+${theme && !page.theme ? '<meta name="robots" content="noindex">\n' : ""}<link rel="icon" href="${assets}/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="${assets}/bitlariat.css">
+<link rel="stylesheet" href="${assets}/bitlariat-themes.css">
+<link rel="stylesheet" href="${assets}/docs.css">
 </head>
 <body class="docs-body">
 <a class="visually-hidden-focusable" href="#docs-main">Skip to main content</a>
@@ -275,6 +350,10 @@ function layout(page, content) {
   <div class="container-fluid">
     <a class="navbar-brand" href="${prefix}index.html"><svg class="docs-brand-logo" viewBox="0 0 24 5" width="96" height="20" role="img" aria-label="Bitlariat"><path fill="currentColor" fill-rule="evenodd" d="M0 0h2.5l.5.5V2l-.5.5.5.5v1.5l-.5.5H0zM1 1v1h1V1zM1 3v1h1V3zM3.5 2h1v3h-1zM6 1h1v1h1v1h-1v1h1v1H6.5l-.5-.5V3h-1V2h1zM8.5 0h1v5h-1zM10.5 2H13V5H10.5l-.5-.5v-2zM11 3v1h1V3zM13.5 2h2v1h-1v2h-1zM16 2h1v3h-1zM18 2H20.5V5H18l-.5-.5v-2zM18.5 3v1h1V3zM22 1h1v1h1v1h-1v1h1v1H22.5l-.5-.5V3h-1V2h1z"/><path fill="#767676" d="M3.5 0h1v1h-1zM16 0h1v1h-1z"/></svg></a>
     <div class="d-flex align-items-center gap-3 ms-auto order-lg-last">
+      <div class="dropdown d-none d-lg-block">
+        <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" popovertarget="docs-theme-menu">Theme: ${label}</button>
+        <ul class="dropdown-menu dropdown-menu-end" popover id="docs-theme-menu">${themeMenu(page, theme, "dropdown-item")}</ul>
+      </div>
       <fieldset class="color-mode-toggle btn-group btn-group-sm" aria-label="Color mode">
         <legend class="visually-hidden">Color mode</legend>
         <input type="radio" class="btn-check color-mode-check" name="color-mode" value="auto" id="docs-cm-auto" autocomplete="off" checked>
@@ -303,7 +382,8 @@ function layout(page, content) {
       <button type="button" class="btn-close" popovertarget="docs-sidebar" popovertargetaction="hide" aria-label="Close"></button>
     </div>
     <div class="offcanvas-body">
-      <nav class="docs-sidebar-nav">${sidebar(page)}</nav>
+      <details class="docs-sidebar-group d-lg-none"><summary class="docs-sidebar-heading">Theme: ${label}</summary><ul class="nav flex-column">${themeMenu(page, theme, "nav-link")}</ul></details>
+      <nav class="docs-sidebar-nav">${sidebar(page, theme)}</nav>
     </div>
   </aside>
   <main class="docs-main" id="docs-main">
@@ -327,25 +407,47 @@ mkdirSync(join(outDir, "assets"), { recursive: true });
 cpSync(join(srcDir, "assets"), join(outDir, "assets"), { recursive: true });
 const cssSrc = join(root, "dist/bitlariat.css");
 if (!existsSync(cssSrc)) throw new Error("dist/bitlariat.css missing — run build:css first");
-cpSync(cssSrc, join(outDir, "assets/bitlariat.css"));
-cpSync(join(root, "dist/bitlariat.min.css"), join(outDir, "assets/bitlariat.min.css"));
+for (const name of ["bitlariat", "bitlariat-themes"])
+  for (const ext of ["css", "min.css"])
+    cpSync(join(root, `dist/${name}.${ext}`), join(outDir, `assets/${name}.${ext}`));
+cpSync(join(root, "dist/fonts"), join(outDir, "assets/fonts"), { recursive: true });
 
+let written = 0;
 for (const page of pages) {
   exampleCounter = 0;
   let content = renderBlocks(page.body);
   content = content.replace(/<x-toc><\/x-toc>/g, toc(content));
-  const out = join(outDir, page.url);
-  mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, layout(page, content));
+  for (const { name: theme } of THEMES) {
+    if (page.theme && page.theme !== theme) continue;
+    // Prose links to an explainer always lead to the one built in its own theme
+    const body = content
+      .replace(/href="(?:(?:\.\.\/)*themes\/)?(\w+)\.html/g, (all, name) => {
+        const target = pages.find((p) => p.theme === name);
+        return target ? `href="${linkTo(page, theme, target)}` : all;
+      })
+      .replace(/(href|src)="(?:\.\.\/)*assets\//g, `$1="${toRoot(page, theme)}assets/`);
+    const out = join(outDir, dir(theme), page.url);
+    mkdirSync(dirname(out), { recursive: true });
+    writeFileSync(out, layout(page, body, theme));
+    written++;
+  }
 }
 
 writeFileSync(
   join(outDir, "pages.json"),
   JSON.stringify(
-    pages.map(({ slug, url, title, section, order }) => ({ slug, url, title, section, order })),
+    pages.map(({ slug, url, title, section, order, theme }) => ({
+      slug,
+      url: `${dir(theme)}${url}`,
+      title,
+      section,
+      order,
+    })),
     null,
     2,
   ),
 );
 
-console.log(`docs: ${pages.length} pages → docs/site/`);
+console.log(
+  `docs: ${pages.length} pages, ${written} files in ${THEMES.length} themes → docs/site/`,
+);

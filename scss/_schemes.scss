@@ -1,0 +1,117 @@
+// Scheme helpers. A "scheme" is every colour a `[data-bs-theme]` region needs.
+//
+// Bootstrap compiles many component colours to literals (`.btn-success`,
+// checked checkboxes, the select arrow). A literal cannot follow a nested
+// region, so those colours live in custom properties set on the region, and
+// `components/_themed.scss` points the components at them. No rule here or
+// there uses `[data-bs-theme="…"] .component`: with nesting, the outer region
+// would match too, and source order rather than proximity would decide.
+
+// A fill and the text and states that go with it: `--bs-success-fg`, …
+@mixin bl-fill-vars($name, $fill, $hover: null, $active: null) {
+  $fg: color-contrast($fill);
+  $shade: $fg == $color-contrast-light;
+  $hover-bg: $hover or if($shade, shade-color($fill, 15%), tint-color($fill, 15%));
+  $active-bg: $active or if($shade, shade-color($fill, 20%), tint-color($fill, 20%));
+
+  --#{$prefix}#{$name}-fg: #{$fg};
+  --#{$prefix}#{$name}-hover-bg: #{$hover-bg};
+  --#{$prefix}#{$name}-hover-fg: #{color-contrast($hover-bg)};
+  --#{$prefix}#{$name}-hover-border: #{$hover or
+    if($shade, shade-color($fill, 20%), tint-color($fill, 10%))};
+  --#{$prefix}#{$name}-active-bg: #{$active-bg};
+  --#{$prefix}#{$name}-active-fg: #{color-contrast($active-bg)};
+  --#{$prefix}#{$name}-active-border: #{$active or
+    if($shade, shade-color($fill, 25%), tint-color($fill, 10%))};
+}
+
+// The shade a colour uses as text, border or outline: `--bs-success-text`, …
+// With `$follow` it stays unset and readers fall back to `--bs-success`, so
+// overriding that one variable on any element is enough.
+@mixin bl-text-vars($name, $text, $follow: false) {
+  $fg: color-contrast($text);
+  $hover: if($fg == $color-contrast-light, shade-color($text, 20%), tint-color($text, 20%));
+
+  @if $follow {
+    --#{$prefix}#{$name}-text: initial;
+    --#{$prefix}#{$name}-text-rgb: initial;
+  } @else {
+    --#{$prefix}#{$name}-text: #{$text};
+    --#{$prefix}#{$name}-text-rgb: #{to-rgb($text)};
+  }
+
+  --#{$prefix}#{$name}-text-fg: #{$fg};
+  --#{$prefix}#{$name}-link-hover-rgb: #{to-rgb($hover)};
+}
+
+@function bl-svg($viewbox, $body) {
+  @return url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='#{$viewbox}'>#{$body}</svg>");
+}
+
+// Glyphs drawn as background images, which cannot read `currentColor`:
+// `--bs-check-icon`, `--bs-select-icon`, …
+@mixin bl-icon-vars($icons) {
+  @each $name, $url in $icons {
+    --#{$prefix}#{$name}-icon: #{escape-svg($url)};
+  }
+}
+
+// The images Bootstrap builds from the colours of checked inputs
+@function bl-check-icons($on) {
+  $line: "fill='none' stroke='#{$on}' stroke-linecap='round' stroke-linejoin='round' stroke-width='3'";
+
+  @return (
+    "check": bl-svg("0 0 20 20", "<path #{$line} d='m6 10 3 3 6-6'/>"),
+    "indeterminate": bl-svg("0 0 20 20", "<path #{$line} d='M6 10h8'/>"),
+    "radio": bl-svg("-4 -4 8 8", "<circle r='2' fill='#{$on}'/>"),
+    "switch-checked": bl-svg("-4 -4 8 8", "<circle r='3' fill='#{$on}'/>")
+  );
+}
+
+// `.text-*`, `.border-*` and `.link-underline-*` use the text shade, `.bg-*` the fill
+@function bl-text-rgb($name) {
+  @return var(--#{$prefix}#{$name}-text-rgb, var(--#{$prefix}#{$name}-rgb));
+}
+
+@each $name in map-keys($theme-colors) {
+  $_rgb: bl-text-rgb($name);
+  $utilities-text-colors: map-merge(
+    $utilities-text-colors,
+    (
+      $name: rgba($_rgb, var(--#{$prefix}text-opacity)),
+    )
+  );
+  $utilities-border-colors: map-merge(
+    $utilities-border-colors,
+    (
+      $name: rgba($_rgb, var(--#{$prefix}border-opacity)),
+    )
+  );
+  $utilities-links-underline: map-merge(
+    $utilities-links-underline,
+    (
+      $name: rgba($_rgb, var(--#{$prefix}link-underline-opacity)),
+    )
+  );
+}
+
+// Mix `$color` toward `$toward` until it clears `$min` against `$bg`
+@function bl-readable($color, $bg, $toward, $min: $min-contrast-ratio) {
+  @for $i from 0 through 20 {
+    $try: mix($toward, $color, $i * 5%);
+
+    @if contrast-ratio($bg, $try) >= $min + 0.1 {
+      @return $try;
+    }
+  }
+
+  @return $toward;
+}
+
+// A tiled SVG shape as a `background` layer
+@function bl-mask-tile($body, $w, $h, $color) {
+  @return escape-svg(
+      url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 #{$w} #{$h}' width='#{$w}' height='#{$h}' fill='#{$color}'>#{$body}</svg>")
+    )
+    0 100% repeat-x;
+}

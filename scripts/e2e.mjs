@@ -255,6 +255,118 @@ check(
 );
 await page.emulateMedia({ colorScheme: "light" });
 
+console.log("named themes");
+// Put one sample of the components in every region, in every other region, and
+// compare each computed colour, font and corner with the same region on its own.
+await page.emulateMedia({ reducedMotion: "reduce" });
+await page.goto(`${site}/themes/overview.html`);
+const nesting = () =>
+  page.evaluate(() => {
+    const hues = ["primary", "secondary", "success", "danger", "warning", "info", "light", "dark"];
+    const each = (f) => hues.map(f).join("");
+    const sample = `<h3>H</h3><p>Text <a href="#">link</a> <code>c</code> <kbd>k</kbd> <mark>m</mark> <small class="text-body-secondary">s</small></p>
+      ${each((h) => `<button class="btn btn-${h}">b</button><button class="btn btn-outline-${h}">b</button><span class="badge text-bg-${h}">b</span><a href="#" class="link-${h}">l</a><p class="text-${h} border border-${h} bg-${h}-subtle">t</p><p class="text-${h}-emphasis bg-${h}">t</p><div class="alert alert-${h}">a <a class="alert-link" href="#">l</a><button class="btn-close"></button></div><table class="table table-striped"><tr class="table-${h}"><td>1</td></tr><tr><td>1</td></tr></table><a href="#" class="list-group-item list-group-item-${h}">i</a>`)}
+      <button class="btn btn-link">b</button><input class="btn-check" type="checkbox" checked><label class="btn btn-outline-primary">b</label>
+      <input class="form-control" placeholder="p"><input class="form-control is-valid"><input class="form-control is-invalid"><div class="invalid-tooltip">t</div><div class="valid-feedback">f</div>
+      <select class="form-select"><option>o</option></select><select class="form-select is-invalid"><option>o</option></select>
+      <input class="form-check-input" type="checkbox" checked><input class="form-check-input" type="checkbox"><input class="form-check-input" type="radio" checked>
+      <div class="form-switch"><input class="form-check-input" type="checkbox" checked><input class="form-check-input" type="checkbox"></div><input type="range" class="form-range"><span class="input-group-text">x</span>
+      <ul class="nav nav-pills"><li><a class="nav-link active">a</a></li><li><a class="nav-link">a</a></li></ul><ul class="nav nav-tabs"><li><a class="nav-link active">a</a></li></ul>
+      <nav class="navbar"><a class="navbar-brand">b</a><button class="navbar-toggler"><span class="navbar-toggler-icon"></span></button></nav>
+      <ul class="pagination"><li class="page-item active"><a class="page-link">1</a></li><li class="page-item disabled"><a class="page-link">1</a></li></ul>
+      <div class="accordion"><details class="accordion-item" open><summary class="accordion-button">s</summary></details><details class="accordion-item"><summary class="accordion-button">s</summary></details></div>
+      <ul class="list-group"><li class="list-group-item active">a</li><li class="list-group-item">a</li></ul><div class="progress"><div class="progress-bar">1</div></div>
+      <div class="card shadow"><div class="card-header">h</div><div class="card-body"><h5 class="card-title">t</h5></div></div>
+      <ul class="dropdown-menu show position-static"><li><h6 class="dropdown-header">h</h6></li><li><a class="dropdown-item active">a</a></li></ul>
+      <div class="toast show"><div class="toast-header">t</div></div><div class="popover position-static"><h3 class="popover-header">h</h3></div><button data-bs-toggle="tooltip" data-bs-title="t">t</button>
+      <div class="theme-edge"></div><div class="theme-pattern">p</div><i style="color:var(--color-accent-fg);background:var(--color-accent);border-radius:var(--radius-lg)">t</i>`;
+    const props =
+      "color backgroundColor backgroundImage borderTopColor borderTopWidth borderLeftWidth borderTopLeftRadius boxShadow fontFamily fontSize fontWeight textTransform letterSpacing fontVariantNumeric textDecorationColor filter colorScheme".split(
+        " ",
+      );
+    const names = ["kaiju", "desert", "lakehouse", "constructionzone", "spreadsheet", "lunchtime"];
+    const all = names.flatMap((n) => [`${n}-light`, `${n}-dark`, `${n}-auto`]);
+    // The baseline does not paint its own box, so it carries Bootstrap's classes
+    const open = (t) => `<div data-bs-theme="${t}" class="bg-body text-body">`;
+    const host = document.querySelector("#docs-main");
+    const read = (chain) => {
+      host.innerHTML = `${chain.map(open).join("")}<div id="probe">${sample}</div>`;
+      return [...document.querySelectorAll("#probe, #probe *")].flatMap((el) =>
+        [null, "::before", "::after"].flatMap((pseudo) => {
+          const cs = getComputedStyle(el, pseudo);
+          if (pseudo && cs.content === "none") return [];
+          return props.map((p) => `${el.tagName}.${el.className}${pseudo || ""} ${p}: ${cs[p]}`);
+        }),
+      );
+    };
+    const wrong = new Map();
+    let regions = 0;
+    const distinct = new Set();
+    for (const inner of [...all, "light", "dark"]) {
+      const alone = read([inner]);
+      distinct.add(alone.join());
+      const outers = [...all.map((o) => [o]), ["light"], ["dark"]];
+      outers.push(["dark", "desert-dark", "light", "spreadsheet-light", "kaiju-dark"]);
+      for (const outer of outers) {
+        regions++;
+        const nested = read([...outer, inner]);
+        nested.forEach((v, i) => {
+          if (v !== alone[i])
+            wrong.set(`${outer.join(" > ")} > ${inner}: ${v} (alone: ${alone[i]})`, 1);
+        });
+      }
+    }
+    return {
+      regions,
+      distinct: distinct.size,
+      probes: read(["light"]).length,
+      wrong: [...wrong.keys()],
+    };
+  });
+for (const colorScheme of ["light", "dark"]) {
+  await page.emulateMedia({ colorScheme });
+  const { regions, distinct, probes, wrong } = await nesting();
+  check(
+    `${regions} nestings match the region on its own, ${probes} values each (OS ${colorScheme})`,
+    wrong.length === 0,
+    `${wrong.length} differ, e.g. ${wrong.slice(0, 6).join(" | ")}`,
+  );
+  // 12 pinned modes and 2 baseline ones; each -auto equals one of its pair
+  check(`every mode looks different (OS ${colorScheme})`, distinct === 14, `${distinct}`);
+}
+await page.emulateMedia({ colorScheme: "light" });
+await page.goto(`${site}/kaiju/components/buttons.html`);
+check("themed docs page uses the theme", (await bodyBg()) === "rgb(223, 233, 230)", await bodyBg());
+await page.click('label[for="docs-cm-dark"]');
+check("toggle darkens an -auto root", (await bodyBg()) === "rgb(7, 20, 23)", await bodyBg());
+await page.emulateMedia({ colorScheme: "dark" });
+await page.click('label[for="docs-cm-light"]');
+check("toggle lightens it on a dark OS", (await bodyBg()) === "rgb(223, 233, 230)", await bodyBg());
+await page.emulateMedia({ colorScheme: "light" });
+await page.click('button[popovertarget="docs-theme-menu"]');
+await page.click("#docs-theme-menu >> text=Desert");
+check("theme menu keeps the page", page.url().endsWith("/desert/components/buttons.html"));
+await page.click(".docs-content a[href$='.html'] >> nth=0");
+check("theme survives navigation", page.url().includes("/desert/"), page.url());
+for (const name of [
+  "kaiju",
+  "desert",
+  "lakehouse",
+  "constructionzone",
+  "spreadsheet",
+  "lunchtime",
+]) {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto(`${site}/${name}/themes/${name}.html`);
+  check(
+    `no horizontal overflow at 390px: ${name}`,
+    (await overflow()) <= 0,
+    `${await overflow()}px`,
+  );
+}
+await page.setViewportSize({ width: 1280, height: 900 });
+await page.emulateMedia({ reducedMotion: "no-preference" });
+
 console.log("focus");
 await page.goto(`${site}/components/buttons.html`);
 await page.keyboard.press("Tab");

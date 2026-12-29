@@ -17,12 +17,14 @@
 @import "bootstrap/scss/maps";
 @import "bootstrap/scss/mixins";
 @import "mixins";
+@import "schemes";
 @import "bootstrap/scss/utilities";
 @import "utilities";
 
 // 2. Layout & components — Bootstrap's CSS, with `_transitions.scss` replaced
 @import "bootstrap/scss/root";
 @import "tokens";
+$bl-color-mode-mute: true;
 @import "bootstrap/scss/reboot";
 @import "bootstrap/scss/type";
 @import "bootstrap/scss/images";
@@ -54,9 +56,10 @@
 @import "bootstrap/scss/offcanvas";
 @import "bootstrap/scss/placeholders";
 @import "bootstrap/scss/helpers";
+$bl-color-mode-mute: false;
 
 // 3. JavaScript plugins, re-implemented on native HTML + CSS
-@import "components/buttons";
+@import "components/themed";
 @import "components/forms";
 @import "components/accordion";
 @import "components/dropdown";

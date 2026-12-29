@@ -17,7 +17,10 @@ order: 60
 -->
 ```
 
-Sections (in sidebar order): Getting started, Customize, Layout, Content, Forms, Components, Helpers,
+Every page is built once per theme (`site/`, `site/kaiju/`, …). Add `theme: kaiju` to front matter for an
+explainer that is built only in its own theme.
+
+Sections (in sidebar order): Getting started, Customize, Themes, Layout, Content, Forms, Components, Helpers,
 Utilities.
 
 ## Blocks
@@ -27,6 +30,9 @@ Utilities.
   source. `class` is added to the preview box (e.g. `class="d-flex gap-2"`).
 - `<x-code lang="html|scss|css|bash">…</x-code>` — source only, escaped for you.
 - `<x-callout type="info|warning|danger|success">…</x-callout>` — side note.
+
+- `<x-palette theme="kaiju"></x-palette>`: swatches from the compiled theme.
+- `<x-modes theme="kaiju">…</x-modes>`: one sample in light and dark. `{mode}` becomes `light` or `dark`, for ids.
 
 ## Rules
 

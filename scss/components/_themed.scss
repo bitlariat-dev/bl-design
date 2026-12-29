@@ -1,0 +1,100 @@
+// Points Bootstrap's compiled component colours at the variables a
+// `[data-bs-theme]` region sets (see `_schemes.scss`). Every selector here is
+// the component on its own, so the nearest region always wins.
+
+@each $name in map-keys($theme-colors) {
+  $text: var(--#{$prefix}#{$name}-text, var(--#{$prefix}#{$name}));
+
+  .btn-#{$name} {
+    --#{$prefix}btn-color: var(--#{$prefix}#{$name}-fg);
+    --#{$prefix}btn-bg: var(--#{$prefix}#{$name});
+    --#{$prefix}btn-border-color: var(--#{$prefix}#{$name});
+    --#{$prefix}btn-hover-color: var(--#{$prefix}#{$name}-hover-fg);
+    --#{$prefix}btn-hover-bg: var(--#{$prefix}#{$name}-hover-bg);
+    --#{$prefix}btn-hover-border-color: var(--#{$prefix}#{$name}-hover-border);
+    --#{$prefix}btn-active-color: var(--#{$prefix}#{$name}-active-fg);
+    --#{$prefix}btn-active-bg: var(--#{$prefix}#{$name}-active-bg);
+    --#{$prefix}btn-active-border-color: var(--#{$prefix}#{$name}-active-border);
+    --#{$prefix}btn-disabled-color: var(--#{$prefix}#{$name}-fg);
+    --#{$prefix}btn-disabled-bg: var(--#{$prefix}#{$name});
+    --#{$prefix}btn-disabled-border-color: var(--#{$prefix}#{$name});
+  }
+
+  .btn-outline-#{$name} {
+    --#{$prefix}btn-color: #{$text};
+    --#{$prefix}btn-border-color: #{$text};
+    --#{$prefix}btn-hover-color: var(--#{$prefix}#{$name}-text-fg);
+    --#{$prefix}btn-hover-bg: #{$text};
+    --#{$prefix}btn-hover-border-color: #{$text};
+    --#{$prefix}btn-active-color: var(--#{$prefix}#{$name}-text-fg);
+    --#{$prefix}btn-active-bg: #{$text};
+    --#{$prefix}btn-active-border-color: #{$text};
+    --#{$prefix}btn-disabled-color: #{$text};
+    --#{$prefix}btn-disabled-border-color: #{$text};
+  }
+
+  // stylelint-disable declaration-no-important
+  .link-#{$name} {
+    color: RGBA(#{bl-text-rgb($name)}, var(--#{$prefix}link-opacity, 1)) !important;
+    text-decoration-color: RGBA(
+      #{bl-text-rgb($name)},
+      var(--#{$prefix}link-underline-opacity, 1)
+    ) !important;
+
+    &:hover,
+    &:focus {
+      color: RGBA(
+        var(--#{$prefix}#{$name}-link-hover-rgb),
+        var(--#{$prefix}link-opacity, 1)
+      ) !important;
+      text-decoration-color: RGBA(
+        var(--#{$prefix}#{$name}-link-hover-rgb),
+        var(--#{$prefix}link-underline-opacity, 1)
+      ) !important;
+    }
+  }
+
+  .text-bg-#{$name} {
+    color: var(--#{$prefix}#{$name}-fg) !important;
+  }
+  // stylelint-enable declaration-no-important
+}
+
+.form-check-input {
+  &:checked[type="checkbox"] {
+    --#{$prefix}form-check-bg-image: var(--#{$prefix}check-icon);
+  }
+
+  &:checked[type="radio"] {
+    --#{$prefix}form-check-bg-image: var(--#{$prefix}radio-icon);
+  }
+
+  &[type="checkbox"]:indeterminate {
+    --#{$prefix}form-check-bg-image: var(--#{$prefix}indeterminate-icon);
+  }
+}
+
+.form-switch .form-check-input {
+  --#{$prefix}form-switch-bg: var(--#{$prefix}switch-icon);
+
+  &:focus {
+    --#{$prefix}form-switch-bg: var(--#{$prefix}switch-focus-icon);
+  }
+
+  &:checked {
+    --#{$prefix}form-switch-bg: var(--#{$prefix}switch-checked-icon);
+  }
+}
+
+.form-select {
+  --#{$prefix}form-select-bg-img: var(--#{$prefix}select-icon);
+}
+
+.accordion {
+  --#{$prefix}accordion-btn-icon: var(--#{$prefix}accordion-icon);
+  --#{$prefix}accordion-btn-active-icon: var(--#{$prefix}accordion-active-icon);
+}
+
+.navbar:not(.navbar-dark) {
+  --#{$prefix}navbar-toggler-icon-bg: var(--#{$prefix}toggler-icon);
+}

@@ -1,22 +1,24 @@
-// Compile scss/bitlariat.scss → dist/bitlariat.css (+ .min.css, maps)
+// Compile scss/bitlariat.scss → dist/bitlariat.css and scss/bitlariat-themes.scss →
+// dist/bitlariat-themes.css (+ .min.css, maps), and copy the theme fonts to dist/fonts/
 import * as sass from "sass";
-import { mkdirSync, writeFileSync, watch } from "node:fs";
+import { cpSync, mkdirSync, readFileSync, writeFileSync, watch } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const entry = resolve(root, "scss/bitlariat.scss");
 const outDir = resolve(root, "dist");
 
 const silence = ["import", "global-builtin", "color-functions", "if-function"];
 
 function build() {
   mkdirSync(outDir, { recursive: true });
-  for (const [name, style] of [
-    ["bitlariat.css", "expanded"],
-    ["bitlariat.min.css", "compressed"],
+  for (const [entry, name, style] of [
+    ["bitlariat", "bitlariat.css", "expanded"],
+    ["bitlariat", "bitlariat.min.css", "compressed"],
+    ["bitlariat-themes", "bitlariat-themes.css", "expanded"],
+    ["bitlariat-themes", "bitlariat-themes.min.css", "compressed"],
   ]) {
-    const result = sass.compile(entry, {
+    const result = sass.compile(resolve(root, `scss/${entry}.scss`), {
       style,
       sourceMap: true,
       sourceMapIncludeSources: false,
@@ -30,6 +32,21 @@ function build() {
     writeFileSync(resolve(outDir, `${name}.map`), JSON.stringify(map));
     const kb = (Buffer.byteLength(result.css) / 1024).toFixed(1);
     console.log(`dist/${name}  ${kb} kB`);
+  }
+  copyFonts();
+}
+
+// The stylesheet names each file; @fontsource supplies it with its OFL licence.
+function copyFonts() {
+  const fonts = resolve(outDir, "fonts");
+  mkdirSync(fonts, { recursive: true });
+  const css = readFileSync(resolve(outDir, "bitlariat-themes.css"), "utf8");
+  for (const [, file] of css.matchAll(/url\("?fonts\/([\w-]+)\.woff2/g)) {
+    const family = file.replace(/-latin-.*$/, "");
+    const scope = file.includes("-wght-") ? "@fontsource-variable" : "@fontsource";
+    const pkg = resolve(root, "node_modules", scope, family);
+    cpSync(resolve(pkg, `files/${file}.woff2`), resolve(fonts, `${file}.woff2`));
+    cpSync(resolve(pkg, "LICENSE"), resolve(fonts, `${family}.LICENSE.txt`));
   }
 }
 

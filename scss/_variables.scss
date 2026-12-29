@@ -109,7 +109,7 @@ $focus-ring-box-shadow:
   0 0 0 0.3125rem var(--#{$prefix}focus-ring-color) !default;
 $input-btn-focus-box-shadow: $focus-ring-box-shadow !default;
 $form-select-focus-box-shadow: $focus-ring-box-shadow !default;
-$input-focus-border-color: $bl-black !default;
+$input-focus-border-color: var(--#{$prefix}primary) !default;
 
 // Motion
 $transition-base: all $bl-duration-base $bl-ease-standard !default;
@@ -141,7 +141,8 @@ $blockquote-footer-color: var(--#{$prefix}secondary-color) !default;
 
 // Buttons & forms
 $btn-font-weight: 500 !default;
-$btn-link-color: $bl-black !default;
+$btn-link-color: var(--#{$prefix}link-color) !default;
+$btn-link-hover-color: var(--#{$prefix}link-hover-color) !default;
 $btn-link-disabled-color: $bl-gray-500 !default;
 $btn-box-shadow: none !default;
 $btn-active-box-shadow: none !default;
@@ -150,10 +151,13 @@ $input-border-color: var(--#{$prefix}secondary-color) !default; // 3:1 boundary 
 $input-placeholder-color: var(--#{$prefix}secondary-color) !default;
 $input-box-shadow: none !default;
 $form-check-input-border: 1px solid var(--#{$prefix}secondary-color) !default;
-$form-check-input-checked-bg-color: $bl-black !default;
-$form-check-input-checked-border-color: $bl-black !default;
+$form-check-input-checked-bg-color: var(--#{$prefix}primary) !default;
+$form-check-input-checked-border-color: var(--#{$prefix}primary) !default;
+$form-check-input-indeterminate-bg-color: var(--#{$prefix}primary) !default;
 $form-check-input-checked-color: $bl-white !default;
 $form-switch-color: $bl-gray-600 !default;
+$form-switch-focus-color: $bl-black !default;
+$form-floating-label-disabled-color: var(--#{$prefix}secondary-color) !default;
 $form-range-thumb-bg: var(--#{$prefix}primary) !default;
 $form-range-thumb-active-bg: var(--#{$prefix}secondary-color) !default;
 $form-range-track-bg: var(--#{$prefix}secondary-bg) !default;
@@ -167,6 +171,8 @@ $component-active-bg: $bl-black !default;
 $nav-tabs-link-active-color: var(--#{$prefix}emphasis-color) !default;
 $nav-link-color: var(--#{$prefix}emphasis-color) !default;
 $nav-link-hover-color: var(--#{$prefix}secondary-color) !default;
+$nav-pills-link-active-color: var(--#{$prefix}primary-fg) !default;
+$nav-pills-link-active-bg: var(--#{$prefix}primary) !default;
 $navbar-light-color: rgba(var(--#{$prefix}emphasis-color-rgb), 0.8) !default;
 $navbar-light-hover-color: var(--#{$prefix}emphasis-color) !default;
 $navbar-light-active-color: var(--#{$prefix}emphasis-color) !default;
@@ -174,12 +180,13 @@ $navbar-dark-color: rgba($bl-white, 0.8) !default;
 $navbar-dark-hover-color: $bl-white !default;
 $navbar-dark-active-color: $bl-white !default;
 
-// Components
+// Components. Active states read the region's primary, so they follow nesting.
 $card-cap-bg: var(--#{$prefix}tertiary-bg) !default;
 $card-box-shadow: none !default;
 $dropdown-box-shadow: none !default;
-$dropdown-link-active-color: $bl-white !default;
-$dropdown-link-active-bg: $bl-black !default;
+$dropdown-link-active-color: var(--#{$prefix}primary-fg) !default;
+$dropdown-link-active-bg: var(--#{$prefix}primary) !default;
+$dropdown-header-color: var(--#{$prefix}secondary-color) !default;
 $dropdown-dark-header-color: $bl-gray-400 !default;
 $dropdown-dark-link-disabled-color: $bl-gray-400 !default;
 $dropdown-dark-link-active-color: $bl-black !default;
@@ -189,12 +196,16 @@ $accordion-button-active-bg: var(--#{$prefix}tertiary-bg) !default;
 $accordion-icon-active-color: $bl-black !default;
 $pagination-color: var(--#{$prefix}emphasis-color) !default;
 $pagination-hover-color: var(--#{$prefix}emphasis-color) !default;
+$pagination-active-color: var(--#{$prefix}primary-fg) !default;
+$pagination-active-bg: var(--#{$prefix}primary) !default;
+$pagination-active-border-color: var(--#{$prefix}primary) !default;
 $pagination-focus-color: var(--#{$prefix}emphasis-color) !default;
-$progress-bar-bg: $bl-black !default;
+$progress-bar-color: var(--#{$prefix}primary-fg) !default;
+$progress-bar-bg: var(--#{$prefix}primary) !default;
 $progress-box-shadow: none !default;
-$list-group-active-color: $bl-white !default;
-$list-group-active-bg: $bl-black !default;
-$list-group-active-border-color: $bl-black !default;
+$list-group-active-color: var(--#{$prefix}primary-fg) !default;
+$list-group-active-bg: var(--#{$prefix}primary) !default;
+$list-group-active-border-color: var(--#{$prefix}primary) !default;
 $badge-font-weight: 700 !default;
 $modal-content-box-shadow-xs: none !default;
 $modal-content-box-shadow-sm-up: none !default;
@@ -203,8 +214,8 @@ $offcanvas-box-shadow: none !default;
 $popover-box-shadow: none !default;
 $toast-box-shadow: none !default;
 $tooltip-opacity: 1 !default;
-$tooltip-bg: $bl-black !default;
-$tooltip-color: $bl-white !default;
+$tooltip-bg: var(--#{$prefix}primary) !default;
+$tooltip-color: var(--#{$prefix}primary-fg) !default;
 $breadcrumb-divider: "/" !default;
 $table-striped-bg-factor: 0.04 !default;
 $table-active-bg-factor: 0.08 !default;

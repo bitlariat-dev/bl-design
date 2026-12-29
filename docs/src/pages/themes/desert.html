@@ -1,0 +1,54 @@
+<!--
+title: Desert
+description: Sandstone and prickly pear at noon, a violet sky once the sun is down.
+section: Themes
+order: 3
+theme: desert
+-->
+<div class="docs-scene theme-pattern">
+  <p class="docs-eyebrow">Trail report</p>
+  <h2 class="display-4" id="scene">Start before sunrise</h2>
+  <p class="lead">Nine miles, one spring, and no shade after the second wash.</p>
+  <div class="row g-3">
+    <div class="col-md-6"><div class="card h-100"><div class="card-body"><h3 class="card-title h5">Water</h3><p class="card-text">Coyote Spring is running. The tank at mile 6 is dry.</p><span class="badge text-bg-info">Carry a gallon</span></div></div></div>
+    <div class="col-md-6"><div class="card h-100"><div class="card-body"><h3 class="card-title h5">Heat</h3><p class="card-text">106 degrees on the mesa by noon, 54 by midnight.</p><span class="badge text-bg-warning">Rest 11 to 4</span></div></div></div>
+  </div>
+  <div class="mt-4"><button type="button" class="btn btn-primary">Get a permit</button> <button type="button" class="btn btn-outline-secondary">Print the map</button></div>
+</div>
+
+<h2 id="palette">Palette</h2>
+<p>The primary is prickly pear fruit, the one loud color out there. Agave, turquoise and rust fill the other roles. At night the ground turns indigo and the pear lightens to pink.</p>
+<x-palette theme="desert"></x-palette>
+
+<h2 id="modes">Light and dark</h2>
+<p>The same markup in both modes, pinned with <code>data-bs-theme</code>.</p>
+<x-modes theme="desert">
+<h3 class="h4">Camp 3, below the rim</h3>
+<p>Two tent pads and a fire ring. <a href="#modes">Site photos</a>.</p>
+<div class="d-flex flex-wrap gap-2 mb-3">
+<button type="button" class="btn btn-primary">Reserve</button>
+<button type="button" class="btn btn-outline-secondary">Directions</button>
+<button type="button" class="btn btn-danger">Cancel trip</button>
+</div>
+<label class="form-label" for="desert-{mode}-select">Nights</label>
+<select class="form-select mb-3" id="desert-{mode}-select"><option>One</option><option>Two</option></select>
+<div class="form-check form-switch mb-3">
+<input class="form-check-input" type="checkbox" role="switch" id="desert-{mode}-switch" checked>
+<label class="form-check-label" for="desert-{mode}-switch">Quiet hours after 9</label>
+</div>
+<div class="alert alert-success">Permit approved for Friday.</div>
+<div class="alert alert-warning">Wind picks up after 2 pm.</div>
+<div class="alert alert-danger">Flash flood watch in the canyon.</div>
+</x-modes>
+
+<h2 id="details">Type, corners and edge</h2>
+<p>Headings are set in National Park, drawn from the routed letters on trail signs. Body text stays in the system font. Corners are worn to 0.75rem. The edge is a cut through the mesa, and the pattern is wind-blown sand by day and stars by night.</p>
+<div class="theme-edge my-4" aria-hidden="true"></div>
+
+<h2 id="use">Use it</h2>
+<x-code lang="html">
+<html data-bs-theme="desert-auto">
+
+<section data-bs-theme="desert-dark">...</section>
+</x-code>
+<p>See <a href="overview.html">Named themes</a> for setup and nesting. Every page of the docs is available in this theme: start with <a href="../components/buttons.html">buttons</a>, <a href="../forms/overview.html">forms</a> or <a href="../content/typography.html">typography</a>.</p>

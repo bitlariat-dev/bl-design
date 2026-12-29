@@ -1,0 +1,414 @@
+// Turns `$bl-theme-defs` into `[data-bs-theme="<name>-light|dark|auto"]`.
+//
+// Each region sets every variable that any theme sets, so nothing leaks in
+// from the region around it. `npm test` compares the lists. The baseline's
+// `light` and `dark` regions get the same treatment at the end of this file.
+
+$bl-themes: map-keys($bl-theme-defs) !default;
+$bl-font-path: "fonts" !default;
+
+$_fills: ("primary", "secondary", "success", "info", "warning", "danger", "light", "dark");
+
+// --- One region --------------------------------------------------------------
+
+@mixin bl-region-shape($def) {
+  $radius: map-get($def, "radius");
+
+  @if $radius == null {
+    $radius: $bl-radius;
+  }
+
+  // Not `inherit`: on a custom property that takes the outer region's value
+  --#{$prefix}heading-color: currentcolor;
+  --#{$prefix}font-sans-serif: #{map-get($def, "sans") or inspect($font-family-sans-serif)};
+  --#{$prefix}font-display: #{map-get($def, "display") or inspect($bl-font-display)};
+  --#{$prefix}heading-font-family: #{map-get($def, "display") or initial};
+  --#{$prefix}heading-letter-spacing: #{map-get($def, "heading-spacing") or normal};
+  --#{$prefix}heading-text-transform: #{map-get($def, "heading-transform") or none};
+  --#{$prefix}font-variant-numeric: #{map-get($def, "numeric") or normal};
+  --#{$prefix}border-width: #{map-get($def, "border-width") or $border-width};
+  --#{$prefix}border-radius: #{$radius};
+  --#{$prefix}border-radius-sm: #{$radius * 0.75};
+  --#{$prefix}border-radius-lg: #{$radius * 1.25};
+  --#{$prefix}border-radius-xl: #{$radius * 1.5};
+  --#{$prefix}border-radius-xxl: #{$radius * 2};
+  --#{$prefix}table-grid: #{map-get($def, "table-grid") or 0};
+  --#{$prefix}theme-edge-height: #{map-get($def, "edge-height") or 2px};
+}
+
+@mixin bl-region-colors($s, $dark) {
+  $bg: map-get($s, "bg");
+  $surface: map-get($s, "surface");
+  $sunken: map-get($s, "sunken");
+  $fg: map-get($s, "fg");
+  $muted: map-get($s, "muted");
+  $border: map-get($s, "border");
+  $primary: map-get($s, "primary");
+  $strong: if($dark, mix(#fff, $fg, 50%), mix(#000, $fg, 40%));
+  // `$sunken` sits closest to the text, so text that clears it clears all three
+  $link: bl-readable($primary, $sunken, $strong);
+  $valid: bl-readable(map-get($s, "success"), $sunken, $strong);
+  $invalid: bl-readable(map-get($s, "danger"), $sunken, $strong);
+
+  color-scheme: if($dark, dark, light);
+
+  @each $key,
+    $value
+      in (
+        "body-color": $fg,
+        "body-bg": $bg,
+        "emphasis-color": $strong,
+        "secondary-color": $muted,
+        "secondary-bg": $sunken,
+        "tertiary-color": $muted,
+        "tertiary-bg": $surface,
+        "link-color": $link,
+        "link-hover-color": mix($strong, $link, 45%)
+      )
+  {
+    --#{$prefix}#{$key}: #{$value};
+    --#{$prefix}#{$key}-rgb: #{to-rgb($value)};
+  }
+
+  --#{$prefix}code-color: #{bl-readable(map-get($s, "info"), $sunken, $strong)};
+  --#{$prefix}highlight-color: #{color-contrast(map-get($s, "warning"))};
+  --#{$prefix}highlight-bg: #{map-get($s, "warning")};
+  --#{$prefix}border-color: #{$border};
+  --#{$prefix}border-color-translucent: #{rgba($fg, 0.25)};
+  --#{$prefix}focus-ring-color: #{$link};
+  --#{$prefix}form-valid-color: #{$valid};
+  --#{$prefix}form-valid-border-color: #{$valid};
+  --#{$prefix}form-invalid-color: #{$invalid};
+  --#{$prefix}form-invalid-border-color: #{$invalid};
+  --#{$prefix}kbd-color: #{$bg};
+  --#{$prefix}kbd-bg: #{$fg};
+
+  @if $dark {
+    --#{$prefix}box-shadow-sm: 0 0 0 1px #{rgba($fg, 0.15)};
+    --#{$prefix}box-shadow: 0 0 0 1px #{rgba($fg, 0.2)};
+    --#{$prefix}box-shadow-lg: 0 0 0 1px #{rgba($fg, 0.25)};
+  } @else {
+    --#{$prefix}box-shadow-sm: 0 1px 2px #{rgba($fg, 0.16)};
+    --#{$prefix}box-shadow: 0 2px 8px #{rgba($fg, 0.2)};
+    --#{$prefix}box-shadow-lg: 0 8px 24px #{rgba($fg, 0.24)};
+  }
+
+  @each $name in $_fills {
+    $fill: map-get($s, $name);
+    $subtle: mix($fill, $bg, 14%);
+    // light and dark are surfaces, not hues; as text they fall back to the ink
+    $text: bl-readable($fill, $sunken, $strong);
+
+    --#{$prefix}#{$name}: #{$fill};
+    --#{$prefix}#{$name}-rgb: #{to-rgb($fill)};
+    --#{$prefix}#{$name}-bg-subtle: #{$subtle};
+    --#{$prefix}#{$name}-border-subtle: #{mix($fill, $bg, 45%)};
+    --#{$prefix}#{$name}-text-emphasis: #{bl-readable($text, $subtle, $strong, 5.5)};
+    --#{$prefix}table-#{$name}-bg: #{mix($fill, $bg, 18%)};
+    --#{$prefix}table-#{$name}-color: #{$strong};
+    @include bl-fill-vars($name, $fill);
+    // `.text-light` and `.text-dark` name an exact colour, as upstream
+    @include bl-text-vars($name, if($name == "light" or $name == "dark", $fill, $text));
+  }
+
+  $on: color-contrast($primary);
+  $chevron: "stroke-linecap='round' stroke-linejoin='round' d='m2 5 6 6 6-6'";
+  $chevron: "<path fill='none' stroke='#{$fg}' stroke-width='1.5' #{$chevron}/>";
+
+  @include bl-icon-vars(bl-check-icons($on));
+  @include bl-icon-vars(
+    (
+      "switch": bl-svg("-4 -4 8 8", "<circle r='3' fill='#{$muted}'/>"),
+      "switch-focus": bl-svg("-4 -4 8 8", "<circle r='3' fill='#{$link}'/>"),
+      "select": bl-svg("0 0 16 16", $chevron),
+      "accordion": bl-svg("0 0 16 16", $chevron),
+      "accordion-active": bl-svg("0 0 16 16", $chevron),
+      "toggler": bl-svg(
+          "0 0 30 30",
+          "<path stroke='#{$fg}' stroke-linecap='round' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/>"
+        ),
+      "valid": bl-valid-icon($valid),
+      "invalid": bl-invalid-icon($invalid),
+    )
+  );
+
+  --#{$prefix}btn-close-filter: #{if($dark, $btn-close-filter-dark, "")};
+  --#{$prefix}carousel-indicator-active-bg: #{if(
+      $dark,
+      $carousel-indicator-active-bg-dark,
+      $carousel-indicator-active-bg
+    )};
+  --#{$prefix}carousel-caption-color: #{if(
+      $dark,
+      $carousel-caption-color-dark,
+      $carousel-caption-color
+    )};
+  --#{$prefix}carousel-control-icon-filter: #{if($dark, $carousel-control-icon-filter-dark, "")};
+  --#{$prefix}theme-edge: #{map-get($s, "edge")};
+  --#{$prefix}theme-pattern: #{map-get($s, "pattern")};
+}
+
+@function bl-valid-icon($color) {
+  @return url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path fill='#{$color}' d='M2.3 6.73.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/></svg>");
+}
+
+@function bl-invalid-icon($color) {
+  @return url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='#{$color}'><circle cx='6' cy='6' r='4.5'/><path stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/><circle cx='6' cy='8.2' r='.6' fill='#{$color}' stroke='none'/></svg>");
+}
+
+// The baseline's values for everything a theme sets
+@mixin bl-region-baseline($dark) {
+  @include bl-region-shape(());
+
+  color-scheme: if($dark, dark, light);
+
+  @each $name, $value in $theme-colors {
+    @if index($_fills, $name) and not ($dark and $name == "primary") {
+      --#{$prefix}#{$name}: #{$value};
+      --#{$prefix}#{$name}-rgb: #{to-rgb($value)};
+
+      @if $dark {
+        @include bl-fill-vars(
+          $name,
+          $value,
+          if($name == "dark", $bl-gray-800, null),
+          if($name == "dark", $bl-gray-700, null)
+        );
+
+        @if not map-has-key($bl-lifted-dark, $name) {
+          @include bl-text-vars($name, $value, $follow: true);
+        }
+      }
+    }
+  }
+}
+
+// --- Fonts -------------------------------------------------------------------
+// A face is requested only when something on the page uses it. Display faces
+// have one weight; the declared range stops the browser faking a bold.
+
+@each $name in $bl-themes {
+  @each $file, $face in map-get(map-get($bl-theme-defs, $name), "faces") {
+    @font-face {
+      font-family: "#{nth($face, 1)}";
+      font-style: normal;
+      font-weight: nth($face, 2);
+      src: url("#{$bl-font-path}/#{$file}.woff2") format("woff2");
+      font-display: swap;
+
+      @if length($face) > 2 {
+        size-adjust: nth($face, 3);
+      }
+    }
+  }
+}
+
+// --- Regions -----------------------------------------------------------------
+
+// Constants that only the named themes change
+:root,
+[data-bs-theme="light"],
+[data-bs-theme="dark"] {
+  --#{$prefix}heading-font-family: initial;
+  --#{$prefix}heading-letter-spacing: normal;
+  --#{$prefix}heading-text-transform: none;
+  --#{$prefix}font-variant-numeric: normal;
+  --#{$prefix}table-grid: 0;
+  --#{$prefix}theme-edge: var(--#{$prefix}primary);
+  --#{$prefix}theme-edge-height: 2px;
+  --#{$prefix}theme-pattern: none;
+  --#{$prefix}kbd-color: #{$kbd-color};
+  --#{$prefix}kbd-bg: #{$kbd-bg};
+  --#{$prefix}valid-icon: #{escape-svg($form-feedback-icon-valid)};
+  --#{$prefix}invalid-icon: #{escape-svg($form-feedback-icon-invalid)};
+
+  @each $name, $value in $table-variants {
+    @if index($_fills, $name) {
+      --#{$prefix}table-#{$name}-bg: #{$value};
+      --#{$prefix}table-#{$name}-color: #{color-contrast(opaque($body-bg, $value))};
+    }
+  }
+}
+
+[data-bs-theme="light"] {
+  @include bl-region-baseline(false);
+}
+
+[data-bs-theme="dark"] {
+  @include bl-region-baseline(true);
+}
+
+$_all: ();
+
+@each $name in $bl-themes {
+  $def: map-get($bl-theme-defs, $name);
+  $_auto: '[data-bs-theme="#{$name}-auto"]';
+  $_all: append($_all, '[data-bs-theme^="#{$name}-"]', comma);
+
+  [data-bs-theme^="#{$name}-"] {
+    @include bl-region-shape($def);
+  }
+
+  [data-bs-theme="#{$name}-light"],
+  #{$_auto} {
+    @include bl-region-colors(map-get($def, "light"), false);
+  }
+
+  [data-bs-theme="#{$name}-dark"],
+  :root:has(.color-mode-check[value="dark"]:checked) #{$_auto},
+  :root#{$_auto}:has(.color-mode-check[value="dark"]:checked) {
+    @include bl-region-colors(map-get($def, "dark"), true);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(.color-mode-check[value="light"]:checked)) #{$_auto},
+    :root#{$_auto}:not(:has(.color-mode-check[value="light"]:checked)) {
+      @include bl-region-colors(map-get($def, "dark"), true);
+    }
+  }
+}
+
+// Aliases resolve on the element that declares them, so each region repeats them
+#{$_all},
+[data-bs-theme="light"],
+[data-bs-theme="dark"] {
+  --#{$prefix}body-font-family: var(--#{$prefix}font-sans-serif);
+  --#{$prefix}border-radius-2xl: var(--#{$prefix}border-radius-xxl);
+  --color-bg: var(--#{$prefix}body-bg);
+  --color-bg-elevated: var(--#{$prefix}tertiary-bg);
+  --color-fg: var(--#{$prefix}body-color);
+  --color-fg-muted: var(--#{$prefix}secondary-color);
+  --color-accent: var(--#{$prefix}primary);
+  --color-accent-fg: var(--#{$prefix}primary-fg);
+  --color-link: var(--#{$prefix}link-color);
+  --color-link-hover: var(--#{$prefix}link-hover-color);
+  --color-border: var(--#{$prefix}border-color);
+  --color-focus: var(--#{$prefix}focus-ring-color);
+  --color-danger: var(--#{$prefix}danger);
+  --color-success: var(--#{$prefix}success);
+  --color-warning: var(--#{$prefix}warning);
+  --color-info: var(--#{$prefix}info);
+  --font-sans: var(--#{$prefix}font-sans-serif);
+  --font-display: var(--#{$prefix}font-display);
+  --radius-sm: var(--#{$prefix}border-radius-sm);
+  --radius-md: var(--#{$prefix}border-radius);
+  --radius-lg: var(--#{$prefix}border-radius-lg);
+  --shadow-sm: var(--#{$prefix}box-shadow-sm);
+  --shadow-md: var(--#{$prefix}box-shadow);
+  --shadow-lg: var(--#{$prefix}box-shadow-lg);
+}
+
+// A named region paints itself, and so does a baseline region inside one:
+// `color` and `font-family` inherit as computed values, so changing variables
+// alone would leave the outer theme's ink and typeface behind. `:where()` keeps
+// this below every class, so `.bg-*`, `.card` and friends still win.
+:where(#{$_all}),
+:where(#{$_all}) :where([data-bs-theme]) {
+  font-family: var(--#{$prefix}body-font-family);
+  font-variant-numeric: var(--#{$prefix}font-variant-numeric);
+  color: var(--#{$prefix}body-color);
+}
+
+:where(#{$_all}):where(:not(.modal, .toast-container, .btn, .nav-link)),
+:where(#{$_all}) :where([data-bs-theme]:not(.modal, .toast-container, .btn, .nav-link)) {
+  background-color: var(--#{$prefix}body-bg);
+}
+
+// --- What the extra variables do ---------------------------------------------
+
+:is(h1, h2, h3, h4, h5, h6),
+:is(.h1, .h2, .h3, .h4, .h5, .h6),
+[class*="display-"],
+.navbar-brand {
+  font-family: var(--#{$prefix}heading-font-family, inherit);
+  text-transform: var(--#{$prefix}heading-text-transform);
+  letter-spacing: var(--#{$prefix}heading-letter-spacing);
+}
+
+kbd {
+  color: var(--#{$prefix}kbd-color);
+  background-color: var(--#{$prefix}kbd-bg);
+}
+
+.table:not(.table-bordered, .table-borderless) > :not(caption) > * > * {
+  border-inline-width: var(--#{$prefix}table-grid);
+}
+
+@each $name in $_fills {
+  .table-#{$name} {
+    --#{$prefix}table-color: var(--#{$prefix}table-#{$name}-color);
+    --#{$prefix}table-bg: var(--#{$prefix}table-#{$name}-bg);
+    --#{$prefix}table-striped-color: var(--#{$prefix}table-#{$name}-color);
+    --#{$prefix}table-active-color: var(--#{$prefix}table-#{$name}-color);
+    --#{$prefix}table-hover-color: var(--#{$prefix}table-#{$name}-color);
+
+    @each $state,
+      $factor
+        in (
+          "border-color": $table-border-factor,
+          "striped-bg": $table-striped-bg-factor,
+          "active-bg": $table-active-bg-factor,
+          "hover-bg": $table-hover-bg-factor
+        )
+    {
+      --#{$prefix}table-#{$state}: color-mix(
+        in srgb,
+        var(--#{$prefix}table-#{$name}-color) #{percentage($factor)},
+        var(--#{$prefix}table-#{$name}-bg)
+      );
+    }
+  }
+}
+
+// Validation glyphs, in the order Bootstrap declares them
+@each $state in ("valid", "invalid") {
+  @each $match
+    in (
+      ".was-validated .form-control:#{$state}, .form-control.is-#{$state}",
+      ".form-control:user-#{$state}"
+    )
+  {
+    #{$match} {
+      background-image: var(--#{$prefix}#{$state}-icon);
+    }
+  }
+
+  @each $match
+    in (
+      ".was-validated .form-select:#{$state}, .form-select.is-#{$state}",
+      ".form-select:user-#{$state}"
+    )
+  {
+    #{$match} {
+      --#{$prefix}form-select-bg-icon: var(--#{$prefix}#{$state}-icon);
+    }
+  }
+}
+
+.valid-tooltip {
+  color: var(--#{$prefix}success-fg);
+}
+
+.invalid-tooltip {
+  color: var(--#{$prefix}danger-fg);
+}
+
+// --- Signature pieces --------------------------------------------------------
+
+// A decorative strip: spines, strata, blanket, hazard tape, columns, gingham
+.theme-edge {
+  height: var(--#{$prefix}theme-edge-height);
+  background: var(--#{$prefix}theme-edge);
+}
+
+// The theme's surface texture, over the page colour
+.theme-pattern {
+  background: var(--#{$prefix}theme-pattern);
+  background-color: var(--#{$prefix}body-bg);
+}
+
+@media (forced-colors: active) {
+  .theme-edge {
+    border-top: 1px solid CanvasText;
+  }
+}

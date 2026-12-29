@@ -192,7 +192,88 @@ for (const name of ["primary", "secondary", "success", "info", "danger"]) {
 }
 check("theme colours clear 4.5:1 as text on white", fills.length === 0, fills.join(", "));
 
+console.log("named themes");
+const themes = readFileSync(join(root, "dist/bitlariat-themes.css"), "utf8");
+const names = ["kaiju", "desert", "lakehouse", "constructionzone", "spreadsheet", "lunchtime"];
+// Everything declared on the element that carries data-bs-theme="…"
+const region = (value) => {
+  const vars = {};
+  for (const [, sel, body] of (css + themes).matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const hit = sel
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .split(",")
+      .map((x) => x.trim().match(/^\[data-bs-theme(\^?)="?([\w-]+)"?\]$/))
+      .some((m) => m && (m[1] ? value.startsWith(m[2]) : value === m[2]));
+    if (!hit) continue;
+    for (const [, k, v] of body.matchAll(/(?:^|\n)\s*(--[\w-]+|color-scheme):([^\n]*);/g))
+      vars[k] = v.trim();
+  }
+  return vars;
+};
+const regions = Object.fromEntries(
+  ["light", "dark", ...names.flatMap((n) => [`${n}-light`, `${n}-dark`])].map((v) => [
+    v,
+    region(v),
+  ]),
+);
+const themed = new Set(names.flatMap((n) => Object.keys(regions[`${n}-dark`])));
+const leaks = Object.entries(regions).flatMap(([name, vars]) =>
+  [...themed].filter((k) => !(k in vars)).map((k) => `${name} lacks ${k}`),
+);
+check(
+  `every region sets all ${themed.size} themed variables`,
+  themed.size > 150 && !leaks.length,
+  leaks.slice(0, 8).join("; "),
+);
+const unswapped = [...new Set(Object.keys(regions.dark))].filter((k) => !themed.has(k));
+check("themes cover everything dark mode changes", !unswapped.length, unswapped.join(", "));
+const dim = [];
+for (const n of names)
+  for (const mode of ["light", "dark"]) {
+    const v = regions[`${n}-${mode}`];
+    // Sass writes mixed colours as rgb(12.3%, …) or rgb(31.4, …)
+    const toHex = (c) => {
+      if (c.startsWith("#")) return c;
+      const parts = c.match(/[\d.]+%?/g).slice(0, 3);
+      return `#${parts
+        .map((x) => Math.round(x.endsWith("%") ? parseFloat(x) * 2.55 : +x))
+        .map((x) => x.toString(16).padStart(2, "0"))
+        .join("")}`;
+    };
+    const pair = (fg, bg) => {
+      const r = ratio(toHex(v[`--bs-${fg}`]), toHex(v[`--bs-${bg}`]));
+      if (r < 4.5) dim.push(`${n}-${mode} ${fg} on ${bg} ${r.toFixed(2)}`);
+    };
+    const hues = ["primary", "secondary", "success", "info", "warning", "danger"];
+    for (const bg of ["body-bg", "tertiary-bg", "secondary-bg"])
+      for (const fg of [
+        ...["body-color", "emphasis-color", "secondary-color", "link-color", "link-hover-color"],
+        ...["code-color", "form-valid-color", "form-invalid-color"],
+        ...hues.map((h) => `${h}-text`),
+      ])
+        pair(fg, bg);
+    for (const h of [...hues, "light", "dark"]) {
+      pair(`${h}-fg`, h);
+      pair(`${h}-hover-fg`, `${h}-hover-bg`);
+      pair(`${h}-active-fg`, `${h}-active-bg`);
+      pair(`${h}-text-emphasis`, `${h}-bg-subtle`);
+      pair(`table-${h}-color`, `table-${h}-bg`);
+    }
+  }
+check("text clears 4.5:1 in all twelve modes", !dim.length, dim.slice(0, 12).join("; "));
+const fontFiles = [...themes.matchAll(/url\("?(fonts\/[\w-]+\.woff2)/g)].map((m) => m[1]);
+check(
+  "theme fonts are local and present",
+  fontFiles.length > 0 && fontFiles.every((f) => existsSync(join(root, "dist", f))),
+);
+check(
+  "no component rule names a mode",
+  !/\[data-bs-theme=[^\]]+\] \.|:checked\)[^,{]* \.(?!tab|navbar)/.test(css + themes),
+);
+
 console.log("performance");
+const gzThemes = gzipSync(readFileSync(join(root, "dist/bitlariat-themes.min.css"), "utf8")).length;
+check("themes gzipped under 30 kB", gzThemes < 30 * 1024, `${(gzThemes / 1024).toFixed(1)} kB`);
 const gz = gzipSync(min).length;
 check("minified + gzipped under 45 kB", gz < 45 * 1024, `${(gz / 1024).toFixed(1)} kB`);
 check("no backdrop-filter", !/backdrop-filter/.test(css));
@@ -244,6 +325,8 @@ const required = [
   "customize/theming",
   "customize/tokens",
   "customize/color-modes",
+  "themes/overview",
+  ...names.map((n) => `themes/${n}`),
   "layout/grid",
   "content/typography",
   "content/icons",
@@ -278,6 +361,12 @@ const required = [
   "utilities/spacing",
   "utilities/colors",
 ];
+check(
+  "every page is built in every theme",
+  pages
+    .filter((p) => !names.some((n) => p.slug === `themes/${n}`))
+    .every((p) => names.every((n) => existsSync(join(site, n, p.url)))),
+);
 const slugs = new Set(pages.map((p) => p.slug));
 const missing = required.filter((s) => !slugs.has(s));
 check("required pages present", missing.length === 0, missing.join(", "));

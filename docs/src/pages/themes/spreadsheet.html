@@ -1,0 +1,60 @@
+<!--
+title: Spreadsheet
+description: Gridlines, column letters and figures that line up. The theme for people who have a tab for that.
+section: Themes
+order: 6
+theme: spreadsheet
+-->
+<div class="docs-scene p-0 overflow-hidden">
+  <div class="p-4">
+  <h2 id="scene">Q3 budget, final, final 2</h2>
+  <div class="table-responsive"><table class="table table-sm table-hover mb-4">
+    <thead class="table-light"><tr><th scope="col">Item</th><th scope="col" class="text-end">Plan</th><th scope="col" class="text-end">Actual</th><th scope="col" class="text-end">Difference</th></tr></thead>
+    <tbody>
+      <tr><td>Hosting</td><td class="text-end">1,200.00</td><td class="text-end">1,184.20</td><td class="text-end text-success">15.80</td></tr>
+      <tr><td>Coffee</td><td class="text-end">90.00</td><td class="text-end">411.75</td><td class="text-end text-danger">(321.75)</td></tr>
+      <tr><td>Domain names</td><td class="text-end">36.00</td><td class="text-end">36.00</td><td class="text-end">0.00</td></tr>
+      <tr class="table-primary"><th scope="row">Total</th><td class="text-end">1,326.00</td><td class="text-end">1,631.95</td><td class="text-end">(305.95)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="input-group mb-4"><span class="input-group-text"><em>fx</em></span><input type="text" class="form-control font-monospace" aria-label="Formula" value="=SUM(B2:B4)"></div>
+  <ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" aria-current="page" href="#scene">Budget</a></li><li class="nav-item"><a class="nav-link" href="#palette">Budget (old)</a></li><li class="nav-item"><a class="nav-link" href="#modes">Sheet3</a></li></ul>
+  </div>
+</div>
+
+<h2 id="palette">Palette</h2>
+<p>Mostly white and gray, so the numbers are the content. Green belongs to the ribbon and to active cells. Red appears only when something is negative or broken.</p>
+<x-palette theme="spreadsheet"></x-palette>
+
+<h2 id="modes">Light and dark</h2>
+<p>The same markup in both modes, pinned with <code>data-bs-theme</code>.</p>
+<x-modes theme="spreadsheet">
+<h3 class="h4">Import 48 rows</h3>
+<p>Row 1 looks like a header. <a href="#modes">Preview</a>.</p>
+<div class="d-flex flex-wrap gap-2 mb-3">
+<button type="button" class="btn btn-primary">Import</button>
+<button type="button" class="btn btn-outline-secondary">Choose file</button>
+<button type="button" class="btn btn-danger">Delete column</button>
+</div>
+<label class="form-label" for="spreadsheet-{mode}-select">Separator</label>
+<select class="form-select mb-3" id="spreadsheet-{mode}-select"><option>Comma</option><option>Tab</option></select>
+<div class="form-check form-switch mb-3">
+<input class="form-check-input" type="checkbox" role="switch" id="spreadsheet-{mode}-switch" checked>
+<label class="form-check-label" for="spreadsheet-{mode}-switch">Freeze the top row</label>
+</div>
+<div class="alert alert-success">All 48 rows imported.</div>
+<div class="alert alert-warning">3 numbers are stored as text.</div>
+<div class="alert alert-danger">#REF! in D14.</div>
+</x-modes>
+
+<h2 id="details">Type, corners and edge</h2>
+<p>Everything is set in Carlito, the open stand-in for Calibri, with tabular figures so columns line up. Corners are square. Tables draw every cell border without <code>.table-bordered</code>. The edge is a row of column letters, and the pattern is empty cells.</p>
+<div class="theme-edge my-4" aria-hidden="true"></div>
+
+<h2 id="use">Use it</h2>
+<x-code lang="html">
+<html data-bs-theme="spreadsheet-auto">
+
+<section data-bs-theme="spreadsheet-dark">...</section>
+</x-code>
+<p>See <a href="overview.html">Named themes</a> for setup and nesting. Every page of the docs is available in this theme: start with <a href="../components/buttons.html">buttons</a>, <a href="../forms/overview.html">forms</a> or <a href="../content/typography.html">typography</a>.</p>

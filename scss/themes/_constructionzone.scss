@@ -1,0 +1,68 @@
+// Construction zone: cone orange on concrete, then on wet asphalt. Orange is a
+// fill with black text on it; as text it darkens until it reads.
+
+$bl-theme-defs: map-merge(
+  $bl-theme-defs,
+  (
+    "constructionzone": (
+      "display": #{'"Saira Stencil One", Impact, sans-serif'},
+      "sans": #{'"Overpass Variable", "Highway Gothic", "Arial Narrow", Arial, sans-serif'},
+      "faces": (
+        "saira-stencil-one-latin-400-normal": (
+          "Saira Stencil One",
+          400 900,
+        ),
+        "overpass-latin-wght-normal": (
+          "Overpass Variable",
+          100 900,
+        ),
+      ),
+      "radius": 0.25rem,
+      "border-width": 2px,
+      "heading-transform": uppercase,
+      "edge-height": 1rem,
+      "light": (
+        "bg": #ecebe7,
+        "surface": #dfded9,
+        "sunken": #cfcdc7,
+        "fg": #1a1a1a,
+        "muted": #4f4d48,
+        "border": #a09d96,
+        "primary": #ff6b00,
+        "secondary": #4b4f54,
+        "success": #1c7036,
+        "info": #0a5cad,
+        "warning": #ffd000,
+        "danger": #c4161c,
+        "light": #f8f7f4,
+        "dark": #1a1a1a,
+        "edge": repeating-linear-gradient(-45deg, #1a1a1a 0 1rem, #ffd000 1rem 2rem),
+        "pattern": (
+          linear-gradient(rgba(#1a1a1a, 0.1) 1px, transparent 1px) 0 0 / 100% 96px,
+          linear-gradient(to right, rgba(#1a1a1a, 0.1) 1px, transparent 1px) 0 0 / 96px 100%,
+        ),
+      ),
+      "dark": (
+        "bg": #1b1c1e,
+        "surface": #27292c,
+        "sunken": #363a3e,
+        "fg": #f0efe9,
+        "muted": #b6b4ac,
+        "border": #5a5e63,
+        "primary": #ff7a1a,
+        "secondary": #9aa1a8,
+        "success": #4cc274,
+        "info": #5aa9f0,
+        "warning": #ffd000,
+        "danger": #ff6a62,
+        "light": #f0efe9,
+        "dark": #0c0d0e,
+        "edge": repeating-linear-gradient(-45deg, #0c0d0e 0 1rem, #ff7a1a 1rem 2rem),
+        "pattern": (
+          linear-gradient(rgba(#f0efe9, 0.07) 1px, transparent 1px) 0 0 / 100% 96px,
+          linear-gradient(to right, rgba(#f0efe9, 0.07) 1px, transparent 1px) 0 0 / 96px 100%,
+        ),
+      ),
+    ),
+  )
+);

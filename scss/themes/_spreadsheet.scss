@@ -1,0 +1,89 @@
+// Spreadsheet: gridlines, a green ribbon and tabular figures. Tables
+// draw every cell.
+
+$_spreadsheet-letters: "";
+@each $letter in ("A", "B", "C", "D", "E", "F", "G", "H") {
+  $_i: index(("A", "B", "C", "D", "E", "F", "G", "H"), $letter) - 1;
+  $_spreadsheet-letters: "#{$_spreadsheet-letters}<text x='#{$_i * 96 + 48}' y='16'>#{$letter}</text>";
+}
+
+@function spreadsheet-columns($ink, $fill, $line) {
+  $rules: "";
+  @for $i from 1 through 8 {
+    $rules: "#{$rules}M#{$i * 96 - 0.5} 0v24";
+  }
+
+  @return escape-svg(
+      url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='768' height='24'><path fill='#{$fill}' d='M0 0h768v24H0z'/><path stroke='#{$line}' d='#{$rules}M0 23.5h768'/><g fill='#{$ink}' font-family='Carlito,Calibri,Arial,sans-serif' font-size='13' text-anchor='middle'>#{$_spreadsheet-letters}</g></svg>")
+    )
+    0 0 repeat-x;
+}
+
+@function spreadsheet-grid($line) {
+  @return (
+    linear-gradient(to right, transparent 95px, $line 95px) 0 0 / 96px 24px,
+    linear-gradient(transparent 23px, $line 23px) 0 0 / 96px 24px
+  );
+}
+
+$bl-theme-defs: map-merge(
+  $bl-theme-defs,
+  (
+    "spreadsheet": (
+      "display": #{'"Carlito", Calibri, Arial, sans-serif'},
+      "sans": #{'"Carlito", Calibri, Arial, sans-serif'},
+      "faces": (
+        "carlito-latin-400-normal": (
+          "Carlito",
+          400 500,
+          107%,
+        ),
+        "carlito-latin-700-normal": (
+          "Carlito",
+          600 900,
+          107%,
+        ),
+      ),
+      "radius": 0,
+      "numeric": tabular-nums,
+      "table-grid": 1px,
+      "edge-height": 1.5rem,
+      "light": (
+        "bg": #fff,
+        "surface": #f3f5f4,
+        "sunken": #e4e8e6,
+        "fg": #1f2421,
+        "muted": #565e5a,
+        "border": #cfd5d2,
+        "primary": #107a41,
+        "secondary": #5a635f,
+        "success": #2a7a1c,
+        "info": #1a5fb4,
+        "warning": #ffc83d,
+        "danger": #c0281c,
+        "light": #f3f5f4,
+        "dark": #1f2421,
+        "edge": spreadsheet-columns(#565e5a, #f3f5f4, #cfd5d2),
+        "pattern": spreadsheet-grid(#e4e8e6),
+      ),
+      "dark": (
+        "bg": #171b19,
+        "surface": #1f2522,
+        "sunken": #2b332f,
+        "fg": #e3e9e6,
+        "muted": #a3b0aa,
+        "border": #3f4a45,
+        "primary": #4fc483,
+        "secondary": #a3b0aa,
+        "success": #8bc95f,
+        "info": #78aef5,
+        "warning": #ffc83d,
+        "danger": #ff8276,
+        "light": #e3e9e6,
+        "dark": #0b0e0c,
+        "edge": spreadsheet-columns(#a3b0aa, #1f2522, #3f4a45),
+        "pattern": spreadsheet-grid(#262d2a),
+      ),
+    ),
+  )
+);

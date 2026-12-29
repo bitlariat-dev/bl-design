@@ -1,0 +1,56 @@
+<!--
+title: Lunchtime
+description: A cheese slice with grape jelly on it. In the dark, the other way round.
+section: Themes
+order: 7
+theme: lunchtime
+-->
+<div class="docs-scene theme-pattern">
+  <p class="docs-eyebrow">Today, 11:30 to 2</p>
+  <h2 class="display-4" id="scene">What are you having?</h2>
+  <p class="lead">Sandwiches come with a pickle. The pickle is not optional.</p>
+  <div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="card h-100"><div class="card-body"><h3 class="card-title h5">Grilled cheese</h3><p class="card-text">Two cheeses, one of them orange.</p><p class="h5 mb-0">$7</p></div></div></div>
+    <div class="col-md-4"><div class="card h-100"><div class="card-body"><h3 class="card-title h5">PB and J</h3><p class="card-text">Grape. Crusts off if you ask.</p><p class="h5 mb-0">$5</p></div></div></div>
+    <div class="col-md-4"><div class="card h-100"><div class="card-body"><h3 class="card-title h5">Tomato soup</h3><p class="card-text">For dipping.</p><p class="h5 mb-0">$4 <span class="badge text-bg-danger">2 left</span></p></div></div></div>
+  </div>
+  <button type="button" class="btn btn-primary btn-lg">Order lunch</button>
+  <button type="button" class="btn btn-warning btn-lg">Add mustard</button>
+</div>
+
+<h2 id="palette">Palette</h2>
+<p>The page is cheese and the ink is jelly, and dark mode trades them. Pickle, mustard, tomato and peanut butter fill the other roles.</p>
+<x-palette theme="lunchtime"></x-palette>
+
+<h2 id="modes">Light and dark</h2>
+<p>The same markup in both modes, pinned with <code>data-bs-theme</code>.</p>
+<x-modes theme="lunchtime">
+<h3 class="h4">Table 6</h3>
+<p>Two grilled cheese, one soup, three spoons. <a href="#modes">Split the bill</a>.</p>
+<div class="d-flex flex-wrap gap-2 mb-3">
+<button type="button" class="btn btn-primary">Send to kitchen</button>
+<button type="button" class="btn btn-outline-secondary">Add a note</button>
+<button type="button" class="btn btn-danger">Send it back</button>
+</div>
+<label class="form-label" for="lunchtime-{mode}-select">Side</label>
+<select class="form-select mb-3" id="lunchtime-{mode}-select"><option>Chips</option><option>Apple</option></select>
+<div class="form-check form-switch mb-3">
+<input class="form-check-input" type="checkbox" role="switch" id="lunchtime-{mode}-switch" checked>
+<label class="form-check-label" for="lunchtime-{mode}-switch">Extra napkins</label>
+</div>
+<div class="alert alert-success">Order up.</div>
+<div class="alert alert-warning">Soup is hot.</div>
+<div class="alert alert-danger">We are out of rye.</div>
+</x-modes>
+
+<h2 id="details">Type, corners and edge</h2>
+<p>Headings are set in Lilita One and body text in Nunito, both round and soft. Corners are 1rem and borders are 2px, like a lunch tray. The edge is a checked cloth, and the pattern is holes in the cheese.</p>
+<div class="theme-edge my-4" aria-hidden="true"></div>
+
+<h2 id="use">Use it</h2>
+<x-code lang="html">
+<html data-bs-theme="lunchtime-auto">
+
+<section data-bs-theme="lunchtime-dark">...</section>
+</x-code>
+<p>See <a href="overview.html">Named themes</a> for setup and nesting. Every page of the docs is available in this theme: start with <a href="../components/buttons.html">buttons</a>, <a href="../forms/overview.html">forms</a> or <a href="../content/typography.html">typography</a>.</p>

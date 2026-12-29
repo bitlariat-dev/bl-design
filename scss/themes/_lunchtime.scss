@@ -1,0 +1,69 @@
+// Lunchtime: a cheese slice with grape jelly on it, and the other way round in
+// the dark. The edge is the checked cloth.
+
+@function lunchtime-gingham($check, $ground) {
+  @return (
+    linear-gradient(to right, rgba($check, 0.6) 50%, transparent 50%) 0 0 / 1rem 1rem,
+    linear-gradient(rgba($check, 0.6) 50%, transparent 50%) 0 0 / 1rem 1rem,
+    linear-gradient($ground, $ground)
+  );
+}
+
+$bl-theme-defs: map-merge(
+  $bl-theme-defs,
+  (
+    "lunchtime": (
+      "display": #{'"Lilita One", "Arial Rounded MT Bold", sans-serif'},
+      "sans": #{'"Nunito Variable", "Arial Rounded MT Bold", system-ui, sans-serif'},
+      "faces": (
+        "lilita-one-latin-400-normal": (
+          "Lilita One",
+          400 900,
+        ),
+        "nunito-latin-wght-normal": (
+          "Nunito Variable",
+          200 1000,
+        ),
+      ),
+      "radius": 1rem,
+      "border-width": 2px,
+      "edge-height": 1.5rem,
+      "light": (
+        "bg": #fff1b8,
+        "surface": #ffe68f,
+        "sunken": #f8d76a,
+        "fg": #35183d,
+        "muted": #654260,
+        "border": #d9b650,
+        "primary": #6d2480,
+        "secondary": #7d4f23,
+        "success": #3f6a1f,
+        "info": #1f5fa8,
+        "warning": #f0a000,
+        "danger": #b92a19,
+        "light": #fffbea,
+        "dark": #35183d,
+        "edge": lunchtime-gingham(#d13a27, #fffbea),
+        "pattern": radial-gradient(rgba(#e0a800, 0.28) 5px, transparent 5.5px) 0 0 / 44px 44px,
+      ),
+      "dark": (
+        "bg": #2a1232,
+        "surface": #381b42,
+        "sunken": #4c2958,
+        "fg": #fdf0cf,
+        "muted": #d2b7cf,
+        "border": #694474,
+        "primary": #ffd75e,
+        "secondary": #d3a26b,
+        "success": #a5c95a,
+        "info": #8fbdf2,
+        "warning": #ffb02e,
+        "danger": #ff8670,
+        "light": #fdf0cf,
+        "dark": #14061a,
+        "edge": lunchtime-gingham(#d13a27, #fdf0cf),
+        "pattern": radial-gradient(rgba(#ffd75e, 0.07) 5px, transparent 5.5px) 0 0 / 44px 44px,
+      ),
+    ),
+  )
+);

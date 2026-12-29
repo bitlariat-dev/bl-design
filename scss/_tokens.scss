@@ -65,6 +65,32 @@
   --#{$prefix}transition-fade: #{$transition-fade};
   --#{$prefix}transition-collapse: #{$transition-collapse};
 
+  // Component colours, read by `components/_themed.scss`
+  @include bl-icon-vars(
+    (
+      "check": $form-check-input-checked-bg-image,
+      "indeterminate": $form-check-input-indeterminate-bg-image,
+      "radio": $form-check-radio-checked-bg-image,
+      "switch": $form-switch-bg-image,
+      "switch-focus": $form-switch-focus-bg-image,
+      "switch-checked": $form-switch-checked-bg-image,
+      "select": $form-select-indicator,
+      "accordion": $accordion-button-icon,
+      "accordion-active": $accordion-button-active-icon,
+      "toggler": $navbar-light-toggler-icon-bg,
+    )
+  );
+
+  @each $name, $value in $theme-colors {
+    @if $name == "primary" or $name == "dark" {
+      @include bl-fill-vars($name, $value, $bl-gray-800, $bl-gray-700);
+    } @else {
+      @include bl-fill-vars($name, $value);
+    }
+
+    @include bl-text-vars($name, $value, $follow: true);
+  }
+
   // Z-index
   --z-dropdown: #{$zindex-dropdown};
   --z-sticky: #{$zindex-sticky};
@@ -86,124 +112,23 @@
   --#{$prefix}box-shadow-sm: #{$bl-shadow-sm-dark};
   --#{$prefix}box-shadow-lg: #{$bl-shadow-lg-dark};
   --color-accent-fg: #{color-contrast($bl-primary-dark)};
-}
 
-// Components whose accent Bootstrap compiles from `$primary` at build time
-$_bl-ink-dark: color-contrast($bl-primary-dark);
-$_bl-check-dark: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='none' stroke='#{$_bl-ink-dark}' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/></svg>");
-$_bl-radio-dark: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'><circle r='2' fill='#{$_bl-ink-dark}'/></svg>");
-$_bl-indeterminate-dark: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='none' stroke='#{$_bl-ink-dark}' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10h8'/></svg>");
-$_bl-switch-dark: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'><circle r='3' fill='#{$_bl-ink-dark}'/></svg>");
-
-@include color-mode(dark) {
-  .btn-primary {
-    @include button-variant($bl-primary-dark, $bl-primary-dark);
-  }
-
-  .form-check-input:checked,
-  .form-check-input[type="checkbox"]:indeterminate {
-    background-color: $bl-primary-dark;
-    border-color: $bl-primary-dark;
-  }
-
-  .form-check-input:checked[type="checkbox"] {
-    --#{$prefix}form-check-bg-image: #{escape-svg($_bl-check-dark)};
-  }
-
-  .form-check-input:checked[type="radio"] {
-    --#{$prefix}form-check-bg-image: #{escape-svg($_bl-radio-dark)};
-  }
-
-  .form-check-input[type="checkbox"]:indeterminate {
-    --#{$prefix}form-check-bg-image: #{escape-svg($_bl-indeterminate-dark)};
-  }
-
-  .form-switch .form-check-input:checked {
-    --#{$prefix}form-switch-bg: #{escape-svg($_bl-switch-dark)};
-  }
-
-  .btn-check:checked + .btn-outline-primary,
-  .btn-check:active + .btn-outline-primary {
-    color: $_bl-ink-dark;
-    background-color: $bl-primary-dark;
-    border-color: $bl-primary-dark;
-  }
-
-  .form-control:focus,
-  .form-select:focus {
-    border-color: $bl-primary-dark;
-  }
-
-  .nav-pills {
-    --#{$prefix}nav-pills-link-active-color: #{$_bl-ink-dark};
-    --#{$prefix}nav-pills-link-active-bg: #{$bl-primary-dark};
-  }
-
-  .pagination {
-    --#{$prefix}pagination-active-color: #{$_bl-ink-dark};
-    --#{$prefix}pagination-active-bg: #{$bl-primary-dark};
-    --#{$prefix}pagination-active-border-color: #{$bl-primary-dark};
-  }
-
-  .list-group {
-    --#{$prefix}list-group-active-color: #{$_bl-ink-dark};
-    --#{$prefix}list-group-active-bg: #{$bl-primary-dark};
-    --#{$prefix}list-group-active-border-color: #{$bl-primary-dark};
-  }
-
-  .progress,
-  .progress-stacked {
-    --#{$prefix}progress-bar-color: #{$_bl-ink-dark};
-    --#{$prefix}progress-bar-bg: #{$bl-primary-dark};
-  }
-
-  .dropdown-menu {
-    --#{$prefix}dropdown-link-active-color: #{$_bl-ink-dark};
-    --#{$prefix}dropdown-link-active-bg: #{$bl-primary-dark};
-  }
-
-  .tooltip,
-  [data-bs-toggle="tooltip"] {
-    --#{$prefix}tooltip-color: #{$_bl-ink-dark};
-    --#{$prefix}tooltip-bg: #{$bl-primary-dark};
-  }
-
-  .btn-link {
-    --#{$prefix}btn-color: var(--#{$prefix}link-color);
-    --#{$prefix}btn-hover-color: var(--#{$prefix}link-hover-color);
-    --#{$prefix}btn-active-color: var(--#{$prefix}link-hover-color);
-  }
+  @include bl-icon-vars(bl-check-icons(color-contrast($bl-primary-dark)));
+  @include bl-icon-vars(
+    (
+      "switch": $form-switch-bg-image-dark,
+      "switch-focus": bl-svg("-4 -4 8 8", "<circle r='3' fill='#{$bl-primary-dark}'/>"),
+      "select": $form-select-indicator-dark,
+      "accordion": $accordion-button-icon-dark,
+      "accordion-active": $accordion-button-active-icon-dark,
+      "toggler": $navbar-dark-toggler-icon-bg,
+    )
+  );
+  @include bl-fill-vars("primary", $bl-primary-dark, $bl-gray-300, $bl-gray-400);
 
   // Text-facing theme colours lifted for contrast on the dark page. `--bs-*` itself
   // stays put so `.bg-*` / `.text-bg-*` keep their fills.
   @each $name, $value in $bl-lifted-dark {
-    .btn-outline-#{$name} {
-      @include button-outline-variant($value);
-    }
-
-    .text-#{$name},
-    .link-#{$name},
-    .border-#{$name} {
-      --#{$prefix}#{$name}-rgb: #{to-rgb($value)};
-    }
-
-    // Upstream compiles the hover shade from the light-mode colour
-    .link-#{$name}:hover,
-    .link-#{$name}:focus {
-      $_hover: tint-color($value, 20%);
-      color: RGBA(
-        #{to-rgb($_hover)},
-        var(--#{$prefix}link-opacity, 1)
-      ) !important; // stylelint-disable-line declaration-no-important
-      text-decoration-color: RGBA(
-        #{to-rgb($_hover)},
-        var(--#{$prefix}link-underline-opacity, 1)
-      ) !important; // stylelint-disable-line declaration-no-important
-    }
-  }
-
-  // The primary fill is off-white here, so its paired text turns black
-  .text-bg-primary {
-    color: #{$_bl-ink-dark} !important; // stylelint-disable-line declaration-no-important
+    @include bl-text-vars($name, $value);
   }
 }

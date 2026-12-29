@@ -1,0 +1,57 @@
+<!--
+title: Kaiju
+description: A monster-movie poster. Harbor haze and poster red by day, a red glow over dark water at night.
+section: Themes
+order: 2
+theme: kaiju
+-->
+<div class="docs-scene theme-pattern">
+  <p class="docs-eyebrow">Harbor watch, sector 7</p>
+  <h2 class="display-4" id="scene">It is bigger than the last one</h2>
+  <p class="lead">Contact at 04:12, a mile off the breakwater, walking.</p>
+  <div class="row g-3 align-items-end mb-4">
+    <div class="col-sm-4"><p class="display-6 mb-0">390 ft</p><small>Height at the shoulder</small></div>
+    <div class="col-sm-4"><p class="display-6 mb-0">9 min</p><small>Until landfall</small></div>
+    <div class="col-sm-4"><p class="display-6 mb-0">3</p><small>Bridges still standing</small></div>
+  </div>
+  <div class="progress mb-4" role="progressbar" aria-label="Evacuation" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" style="height: 1.5rem"><div class="progress-bar" style="width: 64%">64% evacuated</div></div>
+  <button type="button" class="btn btn-primary btn-lg">Sound the siren</button>
+  <button type="button" class="btn btn-outline-primary btn-lg">Close the bridges</button>
+</div>
+
+<h2 id="palette">Palette</h2>
+<p>Red does one job: it marks the thing to look at. Everything else is sea, steel and haze. Danger leans toward magenta so it is never mistaken for primary.</p>
+<x-palette theme="kaiju"></x-palette>
+
+<h2 id="modes">Light and dark</h2>
+<p>The same markup in both modes, pinned with <code>data-bs-theme</code>.</p>
+<x-modes theme="kaiju">
+<h3 class="h4">Shelter 12</h3>
+<p>Open, with room for 340 more. <a href="#modes">Walking route</a>.</p>
+<div class="d-flex flex-wrap gap-2 mb-3">
+<button type="button" class="btn btn-primary">Check in</button>
+<button type="button" class="btn btn-outline-secondary">Map</button>
+<button type="button" class="btn btn-danger">Report sighting</button>
+</div>
+<label class="form-label" for="kaiju-{mode}-select">District</label>
+<select class="form-select mb-3" id="kaiju-{mode}-select"><option>Docklands</option><option>Old town</option></select>
+<div class="form-check form-switch mb-3">
+<input class="form-check-input" type="checkbox" role="switch" id="kaiju-{mode}-switch" checked>
+<label class="form-check-label" for="kaiju-{mode}-switch">Text me when it moves</label>
+</div>
+<div class="alert alert-success">Your household is accounted for.</div>
+<div class="alert alert-warning">Trains stop at 05:00.</div>
+<div class="alert alert-danger">Stay away from the waterfront.</div>
+</x-modes>
+
+<h2 id="details">Type, corners and edge</h2>
+<p>Headings are set in Dela Gothic One, a wide poster face. Body text stays in the system font. Corners are square and borders are 2px, like a screen print. The edge is a row of dorsal spines, and the pattern is halftone.</p>
+<div class="theme-edge my-4" aria-hidden="true"></div>
+
+<h2 id="use">Use it</h2>
+<x-code lang="html">
+<html data-bs-theme="kaiju-auto">
+
+<section data-bs-theme="kaiju-dark">...</section>
+</x-code>
+<p>See <a href="overview.html">Named themes</a> for setup and nesting. Every page of the docs is available in this theme: start with <a href="../components/buttons.html">buttons</a>, <a href="../forms/overview.html">forms</a> or <a href="../content/typography.html">typography</a>.</p>

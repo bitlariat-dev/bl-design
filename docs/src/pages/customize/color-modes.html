@@ -64,7 +64,7 @@ order: 2
 </table>
 <p>
   Bootstrap does not normally change <code>--bs-primary</code> between modes. Bitlariat flips it in
-  <code>scss/_tokens.scss</code>, and re-emits the components that compile <code>$primary</code> into their rules:
+  <code>scss/_tokens.scss</code>, along with the variables that these components read:
   <code>.btn-primary</code>, checked checks and radios, switches, the range thumb, active pills, pagination,
   list-group and dropdown items, the progress bar and tooltips. Outline buttons, <code>.text-*</code>,
   <code>.link-*</code> and <code>.border-*</code> for primary, secondary, success, info and danger use the lighter
@@ -208,24 +208,17 @@ order: 2
   <code>:root:not([data-bs-theme="light"])</code>, so only the root attribute switches them off.
 </p>
 
-<h2 id="limitations">Limitations</h2>
+<h2 id="nesting">Nesting</h2>
 <p>
-  Variables cascade, so a nested region is almost always right. A few dark rules are descendant selectors rather
-  than variables. In automatic or toggled dark mode they compile to
-  <code>:root:not([data-bs-theme="light"]) .thing</code> or <code>:root:has(...) .thing</code>. Those selectors still
-  match a <code>.thing</code> inside a nested <code>data-bs-theme="light"</code> region, so these parts stay dark:
+  Regions nest to any depth, and the nearest <code>data-bs-theme</code> wins. That holds in automatic and toggled dark
+  mode too: a <code>light</code> region stays light. Component rules never name a mode. They read variables such as
+  <code>--bs-primary-fg</code> and <code>--bs-check-icon</code>, and only the region sets those.
 </p>
-<ul>
-  <li>The accordion chevron and its active colour.</li>
-  <li>The navbar toggler icon, the select arrow, the unchecked switch dot, the carousel control filter.</li>
-  <li>The re-emitted primaries: <code>.btn-primary</code>, checked checks, the range thumb, active pills, pagination, list-group and dropdown items, the progress bar, tooltips.</li>
-  <li>The lighter <code>.text-*</code>, <code>.link-*</code>, <code>.border-*</code> and outline-button shades.</li>
-</ul>
 <p>
-  The reverse works. A <code>data-bs-theme="dark"</code> region inside a light page is correct, because the
-  explicit <code>[data-bs-theme="dark"] .thing</code> selector exists. For a light region inside a dark page, pin
-  the root dark with the attribute instead of relying on the OS.
+  If you write your own dark rule as a descendant selector, as in the example below, it matches inside a nested light
+  region as well. Set a variable in the <code>color-mode()</code> block and read it in the component to avoid that.
 </p>
+<p><a href="../themes/overview.html">Named themes</a> use the same mechanism, so they nest with these modes and each other.</p>
 
 <h2 id="sass">Sass</h2>
 <p>
