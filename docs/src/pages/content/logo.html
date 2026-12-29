@@ -1,0 +1,169 @@
+<!--
+title: Logo
+description: The Bitlariat wordmark and icon are drawn on a pixel grid. The letters follow the color mode and the grey never changes.
+section: Content
+order: 7
+-->
+<svg class="d-none" aria-hidden="true">
+  <symbol id="logo-word" viewBox="0 0 24 5">
+    <path fill="currentColor" fill-rule="evenodd" d="M0 0h2.5l.5.5V2l-.5.5.5.5v1.5l-.5.5H0zM1 1v1h1V1zM1 3v1h1V3zM3.5 2h1v3h-1zM6 1h1v1h1v1h-1v1h1v1H6.5l-.5-.5V3h-1V2h1zM8.5 0h1v5h-1zM10.5 2H13V5H10.5l-.5-.5v-2zM11 3v1h1V3zM13.5 2h2v1h-1v2h-1zM16 2h1v3h-1zM18 2H20.5V5H18l-.5-.5v-2zM18.5 3v1h1V3zM22 1h1v1h1v1h-1v1h1v1H22.5l-.5-.5V3h-1V2h1z" />
+    <path fill="#767676" d="M3.5 0h1v1h-1zM16 0h1v1h-1z" />
+  </symbol>
+  <symbol id="logo-icon" viewBox="0 0 3 3">
+    <path fill="currentColor" fill-rule="evenodd" d="M0 0h3v3H0zM1 1v1h1V1z" />
+    <path fill="#767676" d="M1 1h1v1H1z" />
+  </symbol>
+</svg>
+
+<div class="border p-4 p-md-5 mb-4">
+  <svg class="d-block w-100 h-auto" viewBox="0 0 24 5" role="img" aria-label="Bitlariat"><use href="#logo-word" /></svg>
+</div>
+
+<x-toc></x-toc>
+
+<h2 id="parts">The parts</h2>
+<p>There are two marks. Both are built from square pixels, and both use one fixed grey.</p>
+<ul>
+  <li><strong>Wordmark.</strong> The name in pixel letters, with a grey dot on each i. Use it in headers and anywhere the name should be read.</li>
+  <li><strong>Icon.</strong> One grey pixel surrounded by eight black or white ones. Use it where the wordmark will not fit, such as a browser tab.</li>
+</ul>
+
+<h2 id="grid">The pixel grid</h2>
+<p>The wordmark is 24 pixels wide and 5 tall. Here a pixel means one square of the logo, not one on the screen. The lines below are half a pixel apart.</p>
+<div class="border p-3 mb-3 overflow-x-auto" tabindex="0" role="region" aria-label="Wordmark on the pixel grid">
+  <svg class="d-block w-100 h-auto" style="min-width: 36rem" viewBox="-0.05 -0.05 24.1 5.1" role="img" aria-label="The wordmark with grid lines every half pixel">
+    <use href="#logo-word" width="24" height="5" />
+    <path fill="none" stroke="#1f9a8f" stroke-width="1" vector-effect="non-scaling-stroke" d="M0 0v5M0.5 0v5M1 0v5M1.5 0v5M2 0v5M2.5 0v5M3 0v5M3.5 0v5M4 0v5M4.5 0v5M5 0v5M5.5 0v5M6 0v5M6.5 0v5M7 0v5M7.5 0v5M8 0v5M8.5 0v5M9 0v5M9.5 0v5M10 0v5M10.5 0v5M11 0v5M11.5 0v5M12 0v5M12.5 0v5M13 0v5M13.5 0v5M14 0v5M14.5 0v5M15 0v5M15.5 0v5M16 0v5M16.5 0v5M17 0v5M17.5 0v5M18 0v5M18.5 0v5M19 0v5M19.5 0v5M20 0v5M20.5 0v5M21 0v5M21.5 0v5M22 0v5M22.5 0v5M23 0v5M23.5 0v5M24 0v5M0 0h24M0 0.5h24M0 1h24M0 1.5h24M0 2h24M0 2.5h24M0 3h24M0 3.5h24M0 4h24M0 4.5h24M0 5h24" />
+  </svg>
+</div>
+<ul>
+  <li>Every stroke, i dot and hollow is one pixel wide.</li>
+  <li>The gap between letters is half a pixel.</li>
+  <li>Clipped corners are cut at 45 degrees, corner to corner across one half-pixel square. The B, a and t have them.</li>
+  <li>Every edge sits on a grid line, so the cuts stay even.</li>
+</ul>
+
+<h2 id="color">Color</h2>
+<p>
+  The letters use <code>currentColor</code>, so they match the text around them. The grey is
+  <code>#767676</code> in both modes. It is written into the SVG and does not come from a theme variable.
+</p>
+<div class="row g-0 border mb-3">
+  <div class="col-md-6 p-4 bg-body" data-bs-theme="light" style="color: var(--bs-emphasis-color)">
+    <svg viewBox="0 0 24 5" width="192" height="40" aria-hidden="true"><use href="#logo-word" /></svg>
+  </div>
+  <div class="col-md-6 p-4 bg-body" data-bs-theme="dark" style="color: var(--bs-emphasis-color)">
+    <svg viewBox="0 0 24 5" width="192" height="40" aria-hidden="true"><use href="#logo-word" /></svg>
+  </div>
+</div>
+<p>WCAG asks for at least 3:1 for graphics. The grey clears that against the page and against the letters beside it.</p>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Grey <code>#767676</code> against</th><th scope="col">Light</th><th scope="col">Dark</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Page background</td><td>4.5:1 (<code>#fff</code>)</td><td>4.1:1 (<code>#121212</code>)</td></tr>
+    <tr><td>Letters in the navbar</td><td>4.6:1 (<code>#000</code>)</td><td>4.1:1 (<code>#f2f2f2</code>)</td></tr>
+  </tbody>
+</table>
+<x-callout type="warning">
+  Check the contrast again before you place the logo on any other background. Mid greys and strong colours can hide the dots.
+</x-callout>
+
+<h2 id="wordmark">Use the wordmark</h2>
+<p>
+  Put the SVG inline so the letters can pick up the text color. An <code>&lt;img&gt;</code> cannot do that.
+  Keep the <code>role</code> and <code>aria-label</code> so screen readers announce the name.
+</p>
+<x-example>
+  <svg viewBox="0 0 24 5" width="192" height="40" role="img" aria-label="Bitlariat">
+    <path fill="currentColor" fill-rule="evenodd" d="M0 0h2.5l.5.5V2l-.5.5.5.5v1.5l-.5.5H0zM1 1v1h1V1zM1 3v1h1V3zM3.5 2h1v3h-1zM6 1h1v1h1v1h-1v1h1v1H6.5l-.5-.5V3h-1V2h1zM8.5 0h1v5h-1zM10.5 2H13V5H10.5l-.5-.5v-2zM11 3v1h1V3zM13.5 2h2v1h-1v2h-1zM16 2h1v3h-1zM18 2H20.5V5H18l-.5-.5v-2zM18.5 3v1h1V3zM22 1h1v1h1v1h-1v1h1v1H22.5l-.5-.5V3h-1V2h1z" />
+    <path fill="#767676" d="M3.5 0h1v1h-1zM16 0h1v1h-1z" />
+  </svg>
+</x-example>
+
+<h2 id="icon">Use the icon</h2>
+<p>Inline, the icon follows the text color in the same way. If the name is already written next to it, hide the icon from screen readers as shown here.</p>
+<x-example class="d-flex align-items-center gap-2">
+  <svg viewBox="0 0 3 3" width="24" height="24" aria-hidden="true">
+    <path fill="currentColor" fill-rule="evenodd" d="M0 0h3v3H0zM1 1v1h1V1z" />
+    <path fill="#767676" d="M1 1h1v1H1z" />
+  </svg>
+  <span>Bitlariat</span>
+</x-example>
+<p>
+  For browser tabs, use <a href="../assets/favicon.svg">favicon.svg</a>. It follows the device setting, because a
+  tab icon cannot see the toggle on the page.
+</p>
+<x-code lang="html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</x-code>
+
+<h2 id="sizes">Sizes</h2>
+<p>Set the wordmark height to a multiple of 10 px so that every edge lands on a whole screen pixel. The navbar uses 20 px.</p>
+<div class="border p-4 mb-3">
+  <div class="d-flex flex-wrap align-items-end gap-4">
+    <figure class="figure mb-0">
+      <svg viewBox="0 0 24 5" width="96" height="20" aria-hidden="true"><use href="#logo-word" /></svg>
+      <figcaption class="figure-caption">20 px</figcaption>
+    </figure>
+    <figure class="figure mb-0">
+      <svg viewBox="0 0 24 5" width="144" height="30" aria-hidden="true"><use href="#logo-word" /></svg>
+      <figcaption class="figure-caption">30 px</figcaption>
+    </figure>
+    <figure class="figure mb-0">
+      <svg viewBox="0 0 24 5" width="192" height="40" aria-hidden="true"><use href="#logo-word" /></svg>
+      <figcaption class="figure-caption">40 px</figcaption>
+    </figure>
+  </div>
+</div>
+<p>The icon is three pixels across, so multiples of 3 px are sharpest. Browser tabs choose their own size, usually 16 px.</p>
+<div class="border p-4 mb-3">
+  <div class="d-flex flex-wrap align-items-end gap-4">
+    <figure class="figure mb-0">
+      <svg viewBox="0 0 3 3" width="16" height="16" aria-hidden="true"><use href="#logo-icon" /></svg>
+      <figcaption class="figure-caption">16 px</figcaption>
+    </figure>
+    <figure class="figure mb-0">
+      <svg viewBox="0 0 3 3" width="24" height="24" aria-hidden="true"><use href="#logo-icon" /></svg>
+      <figcaption class="figure-caption">24 px</figcaption>
+    </figure>
+    <figure class="figure mb-0">
+      <svg viewBox="0 0 3 3" width="48" height="48" aria-hidden="true"><use href="#logo-icon" /></svg>
+      <figcaption class="figure-caption">48 px</figcaption>
+    </figure>
+    <figure class="figure mb-0">
+      <svg viewBox="0 0 3 3" width="96" height="96" aria-hidden="true"><use href="#logo-icon" /></svg>
+      <figcaption class="figure-caption">96 px</figcaption>
+    </figure>
+  </div>
+</div>
+
+<h2 id="fade">The fade between modes</h2>
+<p>
+  When the color mode changes, the letters and the page background fade together over 0.2 seconds. The grey stays
+  still. Try it with the Light and Dark buttons in the navbar. People who ask for reduced motion get an instant switch.
+</p>
+<x-code lang="css">
+@media (prefers-reduced-motion: no-preference) {
+  .site-body,
+  .site-header,
+  .site-logo {
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+}
+</x-code>
+<p>
+  Put <code>.site-logo</code> on the SVG and use your own names for the page and header. The fade is part of the
+  docs styles, not <code>bitlariat.css</code>, so each site adds its own. See <a href="../customize/color-modes.html">Color modes</a>.
+</p>
+
+<h2 id="rules">Rules</h2>
+<ul>
+  <li>Keep the grey at <code>#767676</code> in both modes.</li>
+  <li>Color all the letters the same. Only the dots and the icon center are grey.</li>
+  <li>Scale width and height together. The wordmark is 24:5 and the icon is 1:1.</li>
+  <li>Do not redraw the letters in a font or round the corners.</li>
+</ul>

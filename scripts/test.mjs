@@ -247,6 +247,7 @@ const required = [
   "layout/grid",
   "content/typography",
   "content/icons",
+  "content/logo",
   "forms/overview",
   "forms/validation",
   "components/accordion",
