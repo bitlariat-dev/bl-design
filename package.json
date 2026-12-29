@@ -12,9 +12,11 @@
     "./css": "./dist/bitlariat.css",
     "./css/min": "./dist/bitlariat.min.css",
     "./scss": "./scss/bitlariat.scss",
-    "./scss/*": "./scss/*"
+    "./scss/*": "./scss/*",
+    "./build": "./build/index.mjs"
   },
   "files": [
+    "build",
     "dist",
     "scss",
     "README.md"
@@ -29,8 +31,8 @@
     "watch": "node scripts/build-css.mjs --watch",
     "serve": "node scripts/serve-docs.mjs",
     "lint": "stylelint \"scss/**/*.scss\"",
-    "format": "prettier --write \"scss/**/*.scss\" \"scripts/**/*.mjs\" \"docs/src/assets/*.css\"",
-    "format:check": "prettier --check \"scss/**/*.scss\" \"scripts/**/*.mjs\" \"docs/src/assets/*.css\"",
+    "format": "prettier --write \"scss/**/*.scss\" \"{scripts,build}/**/*.mjs\" \"docs/src/assets/*.css\"",
+    "format:check": "prettier --check \"scss/**/*.scss\" \"{scripts,build}/**/*.mjs\" \"docs/src/assets/*.css\"",
     "test": "node scripts/test.mjs",
     "e2e": "node scripts/e2e.mjs",
     "check": "npm run format:check && npm run lint && npm run build && npm test && npm run e2e"
@@ -38,7 +40,7 @@
   "peerDependencies": {
     "bootstrap": "5.3.9"
   },
-  "devDependencies": {
+  "dependencies": {
     "@fontsource-variable/national-park": "6.0.1",
     "@fontsource-variable/nunito": "6.0.1",
     "@fontsource-variable/overpass": "6.0.1",
@@ -47,11 +49,18 @@
     "@fontsource/saira-stencil-one": "6.0.1",
     "@fontsource/shrikhand": "6.0.0",
     "@fontsource/zilla-slab": "6.0.0",
+    "postcss": "8.5.35",
+    "postcss-selector-parser": "7.2.1",
+    "sass": "1.105.1"
+  },
+  "devDependencies": {
     "bootstrap": "5.3.9",
     "playwright-core": "^1.64.0",
     "prettier": "3.9.10",
-    "sass": "1.105.1",
     "stylelint": "17.16.0",
     "stylelint-config-standard-scss": "17.0.0"
+  },
+  "bin": {
+    "bl-build": "build/cli.mjs"
   }
 }

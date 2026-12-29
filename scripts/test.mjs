@@ -4,6 +4,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, resolve, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
+import { compileTheme, scan, trim } from "../build/index.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 let failures = 0;
@@ -279,6 +280,44 @@ check("minified + gzipped under 45 kB", gz < 45 * 1024, `${(gz / 1024).toFixed(1
 check("no backdrop-filter", !/backdrop-filter/.test(css));
 check("no web fonts", !/\.woff2?/.test(css));
 
+console.log("trimmed builds");
+const page = scan([
+  [
+    "index.html",
+    `<!-- <p class="commented"> --><main class="card" data-bs-theme="kaiju-light"><h1>Hi</h1>
+     <a class="btn btn-primary" title="a > b" href="#">Go</a><details></details></main>`,
+  ],
+  ["main.js", `el.className = "alert"; el.dataset.bsTheme = "dark";`],
+]);
+const trimmed = trim(
+  { base: css + themes, kaiju: compileTheme("kaiju"), desert: compileTheme("desert") },
+  page,
+);
+const has = (re, name = "base") => re.test(trimmed[name].replace(/\/\*[\s\S]*?\*\//g, ""));
+check("keeps rules the content uses", has(/\.card \{/) && has(/\.btn-primary \{/));
+check("keeps classes named in scripts", has(/\.alert \{/));
+check("keeps states", has(/\.btn:hover \{/) && has(/\[data-bs-theme=dark\]/));
+check(
+  "drops everything else",
+  !has(/(^|\n)\.(modal|carousel|col-|btn-danger|commented)/) && !has(/(^|\n)table \{/),
+);
+check(
+  "keeps only the theme modes in use",
+  has(/\[data-bs-theme=kaiju-light\]/, "kaiju") && !has(/kaiju-(dark|auto)/, "kaiju"),
+);
+check("drops a theme nobody uses", !has(/data-bs-theme|@font-face/, "desert"));
+check("keeps only fonts in use", has(/Dela Gothic One/, "kaiju") && has(/@font-face/, "kaiju"));
+const declared = new Set(Object.values(trimmed).flatMap((t) => t.match(/--[\w-]+(?=:)/g) ?? []));
+const dangling = [
+  ...new Set(Object.values(trimmed).flatMap((t) => t.match(/(?<=var\()--[\w-]+(?=\))/g) ?? [])),
+].filter((v) => !declared.has(v) && new RegExp(`${v}:`).test(css + themes));
+check("no variable is read but dropped", !dangling.length, dangling.slice(0, 8).join(", "));
+const lone = compileTheme("kaiju");
+check(
+  "a single theme file sets every themed variable",
+  [...themed].every((k) => lone.includes(`${k}:`)),
+);
+
 console.log("docs");
 const site = join(root, "docs/site");
 check("docs built", existsSync(join(site, "index.html")));
@@ -325,6 +364,7 @@ const required = [
   "customize/theming",
   "customize/tokens",
   "customize/color-modes",
+  "customize/trimmed-builds",
   "themes/overview",
   ...names.map((n) => `themes/${n}`),
   "layout/grid",

@@ -7,6 +7,16 @@
 $bl-themes: map-keys($bl-theme-defs) !default;
 $bl-font-path: "fonts" !default;
 
+// "all", or half of the output for pages that load themes on demand: "shared"
+// goes in the page's stylesheet, "regions" in one file per theme.
+$bl-theme-part: "all" !default;
+$_shared: $bl-theme-part != "regions";
+$_regions: $bl-theme-part != "shared";
+
+@if not $_regions {
+  $bl-themes: ();
+}
+
 $_fills: ("primary", "secondary", "success", "info", "warning", "danger", "light", "dark");
 
 // --- One region --------------------------------------------------------------
@@ -206,9 +216,7 @@ $_fills: ("primary", "secondary", "success", "info", "warning", "danger", "light
 // --- Regions -----------------------------------------------------------------
 
 // Constants that only the named themes change
-:root,
-[data-bs-theme="light"],
-[data-bs-theme="dark"] {
+@mixin bl-region-constants {
   --#{$prefix}heading-font-family: initial;
   --#{$prefix}heading-letter-spacing: normal;
   --#{$prefix}heading-text-transform: none;
@@ -230,12 +238,20 @@ $_fills: ("primary", "secondary", "success", "info", "warning", "danger", "light
   }
 }
 
-[data-bs-theme="light"] {
-  @include bl-region-baseline(false);
-}
+@if $_shared {
+  :root,
+  [data-bs-theme="light"],
+  [data-bs-theme="dark"] {
+    @include bl-region-constants;
+  }
 
-[data-bs-theme="dark"] {
-  @include bl-region-baseline(true);
+  [data-bs-theme="light"] {
+    @include bl-region-baseline(false);
+  }
+
+  [data-bs-theme="dark"] {
+    @include bl-region-baseline(true);
+  }
 }
 
 $_all: ();
@@ -269,9 +285,14 @@ $_all: ();
 }
 
 // Aliases resolve on the element that declares them, so each region repeats them
-#{$_all},
-[data-bs-theme="light"],
-[data-bs-theme="dark"] {
+$_aliased: $_all;
+
+@if $_shared {
+  $_aliased: append($_aliased, '[data-bs-theme="light"]', comma);
+  $_aliased: append($_aliased, '[data-bs-theme="dark"]', comma);
+}
+
+#{$_aliased} {
   --#{$prefix}body-font-family: var(--#{$prefix}font-sans-serif);
   --#{$prefix}border-radius-2xl: var(--#{$prefix}border-radius-xxl);
   --color-bg: var(--#{$prefix}body-bg);
@@ -302,113 +323,117 @@ $_all: ();
 // `color` and `font-family` inherit as computed values, so changing variables
 // alone would leave the outer theme's ink and typeface behind. `:where()` keeps
 // this below every class, so `.bg-*`, `.card` and friends still win.
-:where(#{$_all}),
-:where(#{$_all}) :where([data-bs-theme]) {
-  font-family: var(--#{$prefix}body-font-family);
-  font-variant-numeric: var(--#{$prefix}font-variant-numeric);
-  color: var(--#{$prefix}body-color);
-}
+@if $_regions {
+  :where(#{$_all}),
+  :where(#{$_all}) :where([data-bs-theme]) {
+    font-family: var(--#{$prefix}body-font-family);
+    font-variant-numeric: var(--#{$prefix}font-variant-numeric);
+    color: var(--#{$prefix}body-color);
+  }
 
-:where(#{$_all}):where(:not(.modal, .toast-container, .btn, .nav-link)),
-:where(#{$_all}) :where([data-bs-theme]:not(.modal, .toast-container, .btn, .nav-link)) {
-  background-color: var(--#{$prefix}body-bg);
+  :where(#{$_all}):where(:not(.modal, .toast-container, .btn, .nav-link)),
+  :where(#{$_all}) :where([data-bs-theme]:not(.modal, .toast-container, .btn, .nav-link)) {
+    background-color: var(--#{$prefix}body-bg);
+  }
 }
 
 // --- What the extra variables do ---------------------------------------------
 
-:is(h1, h2, h3, h4, h5, h6),
-:is(.h1, .h2, .h3, .h4, .h5, .h6),
-[class*="display-"],
-.navbar-brand {
-  font-family: var(--#{$prefix}heading-font-family, inherit);
-  text-transform: var(--#{$prefix}heading-text-transform);
-  letter-spacing: var(--#{$prefix}heading-letter-spacing);
-}
+@if $_shared {
+  :is(h1, h2, h3, h4, h5, h6),
+  :is(.h1, .h2, .h3, .h4, .h5, .h6),
+  [class*="display-"],
+  .navbar-brand {
+    font-family: var(--#{$prefix}heading-font-family, inherit);
+    text-transform: var(--#{$prefix}heading-text-transform);
+    letter-spacing: var(--#{$prefix}heading-letter-spacing);
+  }
 
-kbd {
-  color: var(--#{$prefix}kbd-color);
-  background-color: var(--#{$prefix}kbd-bg);
-}
+  kbd {
+    color: var(--#{$prefix}kbd-color);
+    background-color: var(--#{$prefix}kbd-bg);
+  }
 
-.table:not(.table-bordered, .table-borderless) > :not(caption) > * > * {
-  border-inline-width: var(--#{$prefix}table-grid);
-}
+  .table:not(.table-bordered, .table-borderless) > :not(caption) > * > * {
+    border-inline-width: var(--#{$prefix}table-grid);
+  }
 
-@each $name in $_fills {
-  .table-#{$name} {
-    --#{$prefix}table-color: var(--#{$prefix}table-#{$name}-color);
-    --#{$prefix}table-bg: var(--#{$prefix}table-#{$name}-bg);
-    --#{$prefix}table-striped-color: var(--#{$prefix}table-#{$name}-color);
-    --#{$prefix}table-active-color: var(--#{$prefix}table-#{$name}-color);
-    --#{$prefix}table-hover-color: var(--#{$prefix}table-#{$name}-color);
+  @each $name in $_fills {
+    .table-#{$name} {
+      --#{$prefix}table-color: var(--#{$prefix}table-#{$name}-color);
+      --#{$prefix}table-bg: var(--#{$prefix}table-#{$name}-bg);
+      --#{$prefix}table-striped-color: var(--#{$prefix}table-#{$name}-color);
+      --#{$prefix}table-active-color: var(--#{$prefix}table-#{$name}-color);
+      --#{$prefix}table-hover-color: var(--#{$prefix}table-#{$name}-color);
 
-    @each $state,
-      $factor
-        in (
-          "border-color": $table-border-factor,
-          "striped-bg": $table-striped-bg-factor,
-          "active-bg": $table-active-bg-factor,
-          "hover-bg": $table-hover-bg-factor
-        )
+      @each $state,
+        $factor
+          in (
+            "border-color": $table-border-factor,
+            "striped-bg": $table-striped-bg-factor,
+            "active-bg": $table-active-bg-factor,
+            "hover-bg": $table-hover-bg-factor
+          )
+      {
+        --#{$prefix}table-#{$state}: color-mix(
+          in srgb,
+          var(--#{$prefix}table-#{$name}-color) #{percentage($factor)},
+          var(--#{$prefix}table-#{$name}-bg)
+        );
+      }
+    }
+  }
+
+  // Validation glyphs, in the order Bootstrap declares them
+  @each $state in ("valid", "invalid") {
+    @each $match
+      in (
+        ".was-validated .form-control:#{$state}, .form-control.is-#{$state}",
+        ".form-control:user-#{$state}"
+      )
     {
-      --#{$prefix}table-#{$state}: color-mix(
-        in srgb,
-        var(--#{$prefix}table-#{$name}-color) #{percentage($factor)},
-        var(--#{$prefix}table-#{$name}-bg)
-      );
+      #{$match} {
+        background-image: var(--#{$prefix}#{$state}-icon);
+      }
     }
-  }
-}
 
-// Validation glyphs, in the order Bootstrap declares them
-@each $state in ("valid", "invalid") {
-  @each $match
-    in (
-      ".was-validated .form-control:#{$state}, .form-control.is-#{$state}",
-      ".form-control:user-#{$state}"
-    )
-  {
-    #{$match} {
-      background-image: var(--#{$prefix}#{$state}-icon);
+    @each $match
+      in (
+        ".was-validated .form-select:#{$state}, .form-select.is-#{$state}",
+        ".form-select:user-#{$state}"
+      )
+    {
+      #{$match} {
+        --#{$prefix}form-select-bg-icon: var(--#{$prefix}#{$state}-icon);
+      }
     }
   }
 
-  @each $match
-    in (
-      ".was-validated .form-select:#{$state}, .form-select.is-#{$state}",
-      ".form-select:user-#{$state}"
-    )
-  {
-    #{$match} {
-      --#{$prefix}form-select-bg-icon: var(--#{$prefix}#{$state}-icon);
-    }
+  .valid-tooltip {
+    color: var(--#{$prefix}success-fg);
   }
-}
 
-.valid-tooltip {
-  color: var(--#{$prefix}success-fg);
-}
+  .invalid-tooltip {
+    color: var(--#{$prefix}danger-fg);
+  }
 
-.invalid-tooltip {
-  color: var(--#{$prefix}danger-fg);
-}
+  // --- Signature pieces --------------------------------------------------------
 
-// --- Signature pieces --------------------------------------------------------
-
-// A decorative strip: spines, strata, blanket, hazard tape, columns, gingham
-.theme-edge {
-  height: var(--#{$prefix}theme-edge-height);
-  background: var(--#{$prefix}theme-edge);
-}
-
-// The theme's surface texture, over the page colour
-.theme-pattern {
-  background: var(--#{$prefix}theme-pattern);
-  background-color: var(--#{$prefix}body-bg);
-}
-
-@media (forced-colors: active) {
+  // A decorative strip: spines, strata, blanket, hazard tape, columns, gingham
   .theme-edge {
-    border-top: 1px solid CanvasText;
+    height: var(--#{$prefix}theme-edge-height);
+    background: var(--#{$prefix}theme-edge);
+  }
+
+  // The theme's surface texture, over the page colour
+  .theme-pattern {
+    background: var(--#{$prefix}theme-pattern);
+    background-color: var(--#{$prefix}body-bg);
+  }
+
+  @media (forced-colors: active) {
+    .theme-edge {
+      border-top: 1px solid CanvasText;
+    }
   }
 }

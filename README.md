@@ -36,6 +36,16 @@ See `docs/src/pages/customize/theming.html` for the full list of switches.
 
 `dist/bitlariat-themes.css` adds `kaiju`, `desert`, `lakehouse`, `constructionzone`, `spreadsheet` and `pizzatime`. Load it after the baseline, then set `data-bs-theme="kaiju-light"`, `-dark` or `-auto` on any element. Regions nest in any order. Theme fonts (OFL) are in `dist/fonts/` and load only when used.
 
+## Trimmed builds
+
+`bl-build` ships only the CSS your pages use, and each named theme as its own small file to load on demand.
+
+```bash
+npx bl-build --entry=scss/site.scss --out=public/site.min.css --content=public --themes=kaiju,desert
+```
+
+See `docs/src/pages/customize/trimmed-builds.html`.
+
 ## Develop
 
 ```bash
@@ -55,6 +65,7 @@ npm run check      # format, lint, build, test, e2e
 - `scss/_tokens.scss` emits the `--color-*`, `--space-*`, `--radius-*` token layer and the dark-mode primary flip.
 - `scss/_schemes.scss` and `scss/components/_themed.scss` move component colours into variables, so nested `data-bs-theme` regions work.
 - `scss/bitlariat-themes.scss` and `scss/themes/` are the named themes.
+- `build/` is the trimming build, used by `bl-build`.
 - `scss/components/` replaces each Bootstrap JS plugin with CSS.
 - `scss/_icons.scss` and `scss/_a11y.scss` are the generic icon set and the accessibility layer.
 - `docs/src/` is the docs source. `docs/src/README.md` explains the page format.

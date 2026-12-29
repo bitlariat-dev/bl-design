@@ -1,0 +1,51 @@
+<!--
+title: Trimmed builds
+description: Ship only the CSS your pages use, and load named themes one small file at a time.
+section: Customize
+order: 8
+-->
+<x-toc></x-toc>
+
+<h2 id="how-it-works">How it works</h2>
+<p>The full stylesheet is about 42 kB gzipped, and most pages use a small part of it. <code>bl-build</code> compiles your Sass, reads your HTML and scripts, and drops the rest. The Bitlariat homepage went from 43 kB to 8 kB.</p>
+<ul>
+  <li>A rule stays when its selector could match your content.</li>
+  <li>A custom property, font or animation stays when a rule that stayed uses it.</li>
+  <li>State selectors such as <code>:hover</code>, <code>[open]</code> and <code>aria-*</code> always count as possible.</li>
+</ul>
+
+<h2 id="command">From the command line</h2>
+<x-code lang="bash">
+npx bl-build --entry=scss/site.scss --out=public/site.min.css --content=public
+</x-code>
+<p><code>--content</code> takes a file or a folder of HTML and scripts, and can be repeated. Run it again after you change the markup, because a class you add may have been dropped.</p>
+
+<h2 id="script">From a script</h2>
+<x-code lang="html">
+import { build } from "@bitlariat/bootstrap/build";
+
+build({
+  entry: "scss/site.scss",
+  out: "public/site.min.css",
+  content: ["public/index.html", "public/main.js"],
+  themes: ["kaiju", "desert"],
+  themesDir: "public/themes",
+  safelist: ["is-open", /^chart-/],
+});
+</x-code>
+
+<h2 id="themes">Themes on demand</h2>
+<p>Each name in <code>themes</code> becomes its own file of about 2 kB gzipped, with the fonts it uses next to it. Import the shared rules once in your entry:</p>
+<x-code lang="scss">
+@import "@bitlariat/bootstrap/scss/bitlariat";
+@import "@bitlariat/bootstrap/scss/theme-support";
+</x-code>
+<p>Then set <code>data-bs-theme</code> in your markup and load the file when you need it. Until it arrives, the region keeps the colors around it.</p>
+<x-code lang="html">
+<section data-bs-theme="kaiju-auto">...</section>
+<link rel="stylesheet" href="themes/kaiju.css">
+</x-code>
+<p>Only the modes you name are kept. A page that uses <code>kaiju-auto</code> gets both light and dark, and a page that uses only <code>kaiju-light</code> does not pay for dark.</p>
+
+<h2 id="class-names">Class names built in scripts</h2>
+<p>Every word in a script counts as a possible class, so <code>"btn-primary"</code> is found. A name put together from pieces, such as <code>"btn-" + color</code>, is not. Write the whole name, or add it to <code>safelist</code>.</p>
