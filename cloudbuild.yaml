@@ -1,0 +1,10 @@
+# Cloud Build runs this on a push to master: build, test, publish the docs to Firebase Hosting.
+# A failed test stops the deploy. The browser suite (npm run e2e) runs locally only.
+steps:
+  - name: node:22-slim
+    entrypoint: bash
+    args: ["-c", "npm ci && npm run build && npm test && node scripts/deploy-docs.mjs"]
+    env: ["CLOUD_BUILD=1", "COMMIT_SHA=$COMMIT_SHA"]
+timeout: 900s
+options:
+  logging: CLOUD_LOGGING_ONLY
