@@ -385,7 +385,7 @@ ${preloads(page, theme, assets)}<link rel="stylesheet" href="${assets}/bitlariat
         <li class="nav-item"><a class="nav-link" href="${prefix}getting-started/introduction.html">Docs</a></li>
         <li class="nav-item"><a class="nav-link" href="${prefix}getting-started/no-javascript.html">No JS</a></li>
         <li class="nav-item"><a class="nav-link" href="${prefix}customize/theming.html">Theming</a></li>
-        <li class="nav-item"><span class="nav-link disabled">v${pkg.version} · Bootstrap ${bsVersion}</span></li>
+        <li class="nav-item"><span class="navbar-text">v${pkg.version} · Bootstrap ${bsVersion}</span></li>
       </ul>
     </div>
   </div>
