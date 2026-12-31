@@ -19,7 +19,28 @@ const dryRun = process.argv.includes("--dry-run");
 
 const config = {
   headers: [
-    { glob: "**", headers: { "Cache-Control": "max-age=600" } },
+    {
+      glob: "**",
+      headers: {
+        "Cache-Control": "max-age=600",
+        // The docs run no JavaScript. The iframe is the one YouTube example on the ratio page.
+        "Content-Security-Policy": [
+          "default-src 'none'",
+          "style-src 'self' 'unsafe-inline'",
+          "img-src 'self' data:",
+          "font-src 'self' data:",
+          "frame-src https://www.youtube.com",
+          "form-action 'self'",
+          "base-uri 'none'",
+          "frame-ancestors 'self'",
+        ].join("; "),
+        "X-Frame-Options": "SAMEORIGIN",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+        "Cross-Origin-Opener-Policy": "same-origin",
+      },
+    },
     { glob: "**/*.woff2", headers: { "Cache-Control": "max-age=604800" } },
   ],
 };
